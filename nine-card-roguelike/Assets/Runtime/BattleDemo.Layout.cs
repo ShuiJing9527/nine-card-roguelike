@@ -12,16 +12,23 @@ namespace Qiling
         {
             public RectTransform body, below, above, avatar;
             public Image hp;
+            public Image portrait;
             public Text name, life, state, intent, progress;
             public RectTransform statusIcons;
             public GameObject selected;
+            public Outline targetOutline;
         }
         readonly List<UnitView> unitViews = new List<UnitView>();
         readonly List<HandCardInteraction> handInteractions = new List<HandCardInteraction>();
         readonly List<RectTransform> slotRoots = new List<RectTransform>();
         readonly List<Text> cardKinds = new List<Text>(), cardTraits = new List<Text>();
+        readonly Dictionary<Graphic, Color> battlePanelColors = new Dictionary<Graphic, Color>();
+        readonly Dictionary<RectTransform, Vector2> bookPanelPositions = new Dictionary<RectTransform, Vector2>();
+        Image paperConfirmImage;
+        Sprite originalConfirmSprite;
+        bool UsesPaperCards => Storybook?.paperCards == true && catalog.weapons[selectedWeapon].id == "猎弓";
         GameObject hoverPanel, settingsPanel, previewPanel;
-        Text hoverText, settingsSummary;
+        Text hoverText, settingsSummary, sequenceHeading;
         Button confirmButton;
         Func<string> hoverContent;
         Func<bool> hoverValid;
@@ -47,58 +54,119 @@ namespace Qiling
         {
             foreach (var graphic in parent.GetComponentsInChildren<Graphic>()) graphic.raycastTarget = false;
         }
-        void Border(Transform parent, float width, float height, Color color, float thickness = 2)
+        void Border(Transform parent, float width, float height, Color color, float thickness = 2, bool visible = true)
         {
-            Box(parent, "Border Top", 0, 0, width, thickness, color);
-            Box(parent, "Border Bottom", 0, height - thickness, width, thickness, color);
-            Box(parent, "Border Left", 0, 0, thickness, height, color);
-            Box(parent, "Border Right", width - thickness, 0, thickness, height, color);
+            BorderEdge(parent, "Border Top", 0, 0, width, thickness, color, visible);
+            BorderEdge(parent, "Border Bottom", 0, height - thickness, width, thickness, color, visible);
+            BorderEdge(parent, "Border Left", 0, 0, thickness, height, color, visible);
+            BorderEdge(parent, "Border Right", width - thickness, 0, thickness, height, color, visible);
+        }
+        void BorderEdge(Transform parent, string name, float x, float y, float width, float height, Color color, bool visible)
+        {
+            var edge = Box(parent, name, x, y, width, height, color);
+            edge.GetComponent<Image>().raycastTarget = false;
+            edge.gameObject.SetActive(visible);
         }
         void BuildBattlePage()
         {
             NewPage(1920, 1080); var page = uiPage.transform;
             unitViews.Clear(); unitLabels.Clear(); unitBars.Clear(); targetButtons.Clear(); cardButtons.Clear(); cardLabels.Clear(); slotLabels.Clear(); slotRoots.Clear(); cardKinds.Clear(); cardTraits.Clear(); handInteractions.Clear();
             detailText = previewText = null; showSettings = showPreview = battlePaused = false;
-            Box(page, "Battle Header", 0, 0, 1920, 142, new Color(.025f, .045f, .075f, .97f));
-            Label(page, "器灵战斗", 28, 17, 285, 50, 36, gold);
-            Label(page, catalog.encounters[selectedEncounter].title, 30, 80, 285, 32, 22, muted);
-            Label(page, "公共行动轴", 355, 11, 220, 29, 21, gold);
+            var header = Box(page, "Battle Header", 0, 0, 1920, 142, new Color(.055f, .06f, .047f, .96f));
+            var title = Label(page, UsesFirstEncounterBackdrop ? "秩序之地" : "器灵战斗", 28, 17, 285, 50, 36, gold);
+            var subtitle = Label(page, catalog.encounters[selectedEncounter].title, 30, 80, 285, 32, 22, muted);
+            var railTitle = Label(page, "公共行动轴", 355, 11, 220, 29, 21, gold);
             var rail = Box(page, "Shared Action Rail", RailStart, 76, RailLength, 4, gold); rail.GetComponent<Image>().raycastTarget = false;
             for (int i = 0; i <= 4; i++)
             {
-                Box(page, "Progress Tick", RailStart + RailLength * i / 4, 69, 2, 18, muted).GetComponent<Image>().raycastTarget = false;
-                Label(page, i == 4 ? "100% 行动" : (i * 25) + "%", RailStart - 18 + RailLength * i / 4, 110, 130, 28, 18, muted);
+                var tick = Box(page, "Progress Tick", RailStart + RailLength * i / 4, 69, 2, 18, muted);
+                tick.GetComponent<Image>().raycastTarget = false;
+                var label = Label(page, i == 4 ? "100% 行动" : (i * 25) + "%", RailStart - 18 + RailLength * i / 4, 110, 130, 28, 18, muted);
+                tick.gameObject.SetActive(!UsesDaylight);
+                label.gameObject.SetActive(!UsesDaylight);
             }
-            Button(page, "自由重铸", 1515, 25, 180, 54, OpenTraitEditor, new Color(.23f, .2f, .31f), 22);
-            Button(page, "设置", 1708, 25, 102, 54, OpenSettings, null, 22);
+            var controlTint = new Color(.15f, .17f, .155f);
+            var reforge = Button(page, "自由重铸（锁定）", 1515, 25, 180, 54, OpenTraitEditor, new Color(.23f, .2f, .31f), 22);
+            var settings = Button(page, "设置", 1708, 25, 102, 54, OpenSettings, null, 22);
+            ApplyBattlePanelColor(reforge.image, controlTint);
+            ApplyBattlePanelColor(settings.image, controlTint);
             var pause = Button(page, "暂停", 1822, 25, 76, 54, () => { battlePaused = !battlePaused; dirty = true; }, null, 19);
+            ApplyBattlePanelColor(pause.image, controlTint);
             pause.gameObject.name = "Pause Battle";
+            if (UsesDaylight) StyleDaylightHeader(header, title, subtitle, railTitle, rail, reforge, settings, pause);
 
             for (int i = 0; i < battle.Units.Count; i++) BuildUnitView(i);
 
-            Box(page, "Hand Backdrop", 0, 816, 1920, 264, new Color(.025f, .045f, .075f, .95f));
+            var handBackdrop = Box(page, "Hand Backdrop", 0, 816, 1920, 264, new Color(.047f, .049f, .039f, .92f));
+            if (UsesDaylight) ApplyBattlePanelColor(handBackdrop.GetComponent<Image>(), Color.clear);
             turnLabel = Label(page, "", 470, 615, 980, 38, 27, gold); if (Fresh(turnLabel.transform)) turnLabel.alignment = TextAnchor.MiddleCenter;
             phaseLabel = Label(page, "", 490, 651, 940, 30, 19, muted); if (Fresh(phaseLabel.transform)) phaseLabel.alignment = TextAnchor.MiddleCenter;
-            Label(page, "排谱", 330, 709, 100, 37, 25, gold);
+            if (Storybook?.paperCards == true)
+            {
+                MoveBookLabel(turnLabel.rectTransform, 638);
+                MoveBookLabel(phaseLabel.rectTransform, 665);
+            }
+            sequenceHeading = Label(page, "排谱", 330, 709, 100, 37, 25, gold);
+            if (UsesDaylight) StyleDaylightSequenceHeading();
             for (int i = 0; i < 5; i++)
             {
                 int index = i;
-                var slot = Box(page, "Slot " + i, 450 + i * 202, 690, 190, 120, new Color(.065f, .115f, .17f, .98f)); slotRoots.Add(slot);
-                Border(slot, 190, 120, i == 0 ? gold : new Color(.24f, .37f, .48f));
+                var slot = Box(page, "Slot " + i, 450 + i * 202, 690, 190, 120, Color.clear); slotRoots.Add(slot);
+                Border(slot, 190, 120, i == 0 ? new Color(.84f, .68f, .42f, .62f) : new Color(.72f, .72f, .64f, .4f));
+                slot.GetComponent<Image>().raycastTarget = true;
                 slotLabels.Add(Label(slot, "", 10, 8, 170, 68, 20, i == 0 ? gold : ink));
                 Button(slot, "←", 8, 84, 39, 28, () => { }, null, 17);
                 Button(slot, "移除", 53, 84, 84, 28, () => { }, null, 17);
                 Button(slot, "→", 143, 84, 39, 28, () => { }, null, 17);
                 BindSlotHover(slot.gameObject.GetOrAdd<BattleHover>(), index, 460 + index * 165, 278);
+                if (UsesDaylight) StyleDaylightSlot(slot, slotLabels[index], index);
             }
             BuildFanHand(page);
-            Button(page, "查看完整战斗日志", 22, 1004, 195, 50, ShowLog, null, 19);
-            Button(page, "出招预览", 1680, 864, 215, 48, OpenPreview, null, 22);
+            var logButton = Button(page, "查看完整战斗日志", 22, 1004, 195, 50, ShowLog, null, 19);
+            var previewButton = Button(page, "出招预览", 1680, 864, 215, 48, OpenPreview, null, 22);
+            ApplyBattlePanelColor(logButton.image, controlTint);
+            ApplyBattlePanelColor(previewButton.image, controlTint);
             confirmButton = Button(page, "确认出招", 1665, 928, 235, 70, Confirm, new Color(.32f, .39f, .22f), 29);
-            Button(page, "清空", 1700, 1012, 165, 43, ClearComposition, null, 22);
+            ApplyBattlePanelColor(confirmButton.image, new Color(.2f, .255f, .212f));
+            if (Storybook?.confirmPlate != null)
+            {
+                paperConfirmImage = confirmButton.image;
+                originalConfirmSprite = paperConfirmImage.sprite;
+                paperConfirmImage.sprite = Storybook.confirmPlate;
+                paperConfirmImage.color = Color.white;
+                ApplyBattlePanelColor(confirmButton.GetComponentInChildren<Text>(), new Color(.12f,.075f,.036f));
+            }
+            var clearButton = Button(page, "清空", 1700, 1012, 165, 43, ClearComposition, null, 22);
+            ApplyBattlePanelColor(clearButton.image, controlTint);
             notice = Label(page, "", 260, 1055, 1355, 25, 17, gold); if (Fresh(notice.transform)) notice.alignment = TextAnchor.MiddleCenter;
+            if (UsesDaylight) StyleDaylightControls(logButton, previewButton, clearButton);
             CreateHoverPanel(page);
             renderedSequence = null; Refresh();
+        }
+        void ApplyBattlePanelColor(Graphic graphic, Color color)
+        {
+            if (Storybook?.mutedPanels != true || graphic == null) return;
+            battlePanelColors.TryAdd(graphic, graphic.color);
+            graphic.color = color;
+        }
+        void RestoreBattlePanelColors()
+        {
+            RestoreDaylightLayout();
+            foreach (var pair in battlePanelColors)
+                if (pair.Key != null) pair.Key.color = pair.Value;
+            battlePanelColors.Clear();
+            foreach (var pair in bookPanelPositions)
+                if (pair.Key != null) pair.Key.anchoredPosition = pair.Value;
+            bookPanelPositions.Clear();
+            if (paperConfirmImage != null) paperConfirmImage.sprite = originalConfirmSprite;
+            paperConfirmImage = null;
+            originalConfirmSprite = null;
+        }
+        void MoveBookLabel(RectTransform label, float top)
+        {
+            var position = label.anchoredPosition;
+            bookPanelPositions[label] = position;
+            label.anchoredPosition = new Vector2(position.x, -top);
         }
         bool sequenceLocked;
         int committedSerial = -1;
@@ -108,7 +176,7 @@ namespace Qiling
         public IReadOnlyList<string> CurrentHand => catalog.weapons[selectedWeapon].cards.Where(id => !sequence.Contains(id)).ToList().AsReadOnly();
         bool CanEditComposition
         {
-            get { SyncCompositionTurn(); return battle != null && !sequenceLocked && !PresentationBusy && !battle.Finished && battle.Active == battle.Player; }
+            get { SyncCompositionTurn(); return battle != null && !OpeningBook && !battlePaused && !sequenceLocked && !PresentationBusy && !battle.Finished && battle.Active == battle.Player; }
         }
         void BeforeCardMove()
         {
@@ -148,8 +216,8 @@ namespace Qiling
                 float edge = hand.face.rect.width * .5f + 20;
                 hand.Arrange(visible.Count == 9 ? hand.AuthoredPosition : center + new Vector2(offset * spacing, -Mathf.Abs(offset) * rise),
                     visible.Count == 9 ? hand.AuthoredAngle : -offset * angleStep, order,
-                    visible.Count == 9 ? hand.AuthoredBandMin : order == 0 ? -edge : -spacing * .5f,
-                    visible.Count == 9 ? hand.AuthoredBandMax : order == visible.Count - 1 ? edge : spacing * .5f);
+                    visible.Count == 9 && !UsesDaylight ? hand.AuthoredBandMin : order == 0 ? -edge : -spacing * .5f,
+                    visible.Count == 9 && !UsesDaylight ? hand.AuthoredBandMax : order == visible.Count - 1 ? edge : spacing * .5f);
                 string cardId = hand.CardId;
                 button.onClick.AddListener(() => { if (HoverScopeValid(hand, generation, run)) AddCard(cardId); });
                 BindHandHover(hand, cardId, catalog.weapons[selectedWeapon].id, Mathf.Clamp(hand.face.anchoredPosition.x - 230, 28, 1410), 360);
@@ -191,10 +259,22 @@ namespace Qiling
             select.GetComponentInChildren<Text>().enabled = false; targetButtons.Add(select);
             var frame = Box(view.body, "Selected Target", 0, 0, 240, 225); Border(frame, 240, 225, gold, 2); Decorative(frame); view.selected = frame.gameObject;
             view.below = Box(page, "Unit Info " + index, 0, 0, 320, 126, new Color(.025f, .045f, .075f, .86f));
+            view.targetOutline = view.below.GetComponent<Outline>();
+            if (Storybook?.paperCards == true)
+            {
+                view.targetOutline = view.below.gameObject.GetOrAdd<Outline>();
+                view.targetOutline.effectColor = new Color(.99f,.72f,.36f,.90f);
+                view.targetOutline.effectDistance = new Vector2(2,-2);
+            }
+            if (view.targetOutline != null) view.targetOutline.enabled = false;
             view.name = Label(view.below, "", 8, 3, 304, 30, 22); if (Fresh(view.name.transform)) view.name.alignment = TextAnchor.MiddleCenter;
             var health = Box(view.below,"Health Bar",10,37,300,26);
-            Box(health, "Life Track", 0, 0, 300, 22, new Color(.2f, .11f, .12f));
+            var track = Box(health, "Life Track", 0, 0, 300, 22, new Color(.2f, .11f, .12f));
+            ApplyBattlePanelColor(track.GetComponent<Image>(), new Color(.18f, .14f, .125f));
             view.hp = Box(health, "Life Fill", 0, 0, 300, 22, new Color(.19f, .66f, .4f)).GetComponent<Image>();
+            bool paper = Storybook?.paperCards == true;
+            ApplyBattlePanelColor(view.hp, paper ? new Color(.58f,.19f,.12f) : new Color(.31f,.43f,.33f));
+            if (paper) ApplyBattlePanelColor(view.below.GetComponent<Image>(), new Color(.18f,.126f,.077f,.55f));
             view.life = Label(health, "", 0, -2, 300, 26, 20); if (Fresh(view.life.transform)) view.life.alignment = TextAnchor.MiddleCenter;
             view.state = Label(view.below, "", 10, 65, 300, 56, 18, muted); if (Fresh(view.state.transform)) view.state.alignment = TextAnchor.UpperCenter;
             view.statusIcons=Box(view.below,"Status Icons",6,128,310,28);
@@ -203,53 +283,84 @@ namespace Qiling
             view.below.GetComponent<Image>().raycastTarget = true;
             BindUnitHover(view.below.gameObject.GetOrAdd<BattleHover>(), unit, unit.player ? 60 : 1380, 220);
             view.above = Box(page, "Intent " + index, 0, 0, 320, 66, new Color(.025f, .045f, .075f, .87f));
+            if (paper) ApplyBattlePanelColor(view.above.GetComponent<Image>(), new Color(.13f,.086f,.052f,.74f));
             view.intent = Label(view.above, "", 10, 6, 300, 58, 20, unit.player ? blue : gold); if (Fresh(view.intent.transform)) view.intent.alignment = TextAnchor.MiddleCenter; Decorative(view.above);
             view.avatar = Box(page, "Action Avatar " + index, 0, 0, 44, 44);
             var portrait = unit.player ? catalog.weapons[selectedWeapon].portrait : catalog.monsters.Find(m => m.id == unit.monsterId).portrait;
-            var picture = Box(view.avatar,"Portrait",0,0,44,44).gameObject.GetOrAdd<Image>(); if (portrait != null) picture.sprite = portrait; picture.preserveAspect = true; picture.enabled = picture.sprite != null;
+            string presentationId = unit.player ? catalog.weapons[selectedWeapon].id : unit.monsterId;
+            var encounterPortrait = Storybook?.UnitPortrait(presentationId);
+            portrait = UsesDaylight && (presentationId is "猎弓" or "普通史莱姆" or "彩虹史莱姆")
+                ? encounterPortrait : encounterPortrait ?? portrait;
+            var picture = Box(view.avatar,"Portrait",0,0,44,44).gameObject.GetOrAdd<Image>();
+            view.portrait = picture;
+            picture.sprite = portrait; picture.preserveAspect = true; picture.enabled = portrait != null;
             var fallback = view.avatar.gameObject.GetOrAdd<BattlePortrait>(); fallback.color = UnitColor(unit); fallback.enabled = !picture.enabled;
 
             var mark = Label(view.avatar, unit.player ? catalog.weapons[selectedWeapon].title.Last().ToString() : unit.title.Substring(0, 1), 0, 0, 44, 44, 21); if (Fresh(mark.transform)) mark.alignment = TextAnchor.MiddleCenter;
+            mark.enabled = !picture.enabled;
             view.progress = Label(view.avatar, "", -28, -22, 110, 22, 15); if (Fresh(view.progress.transform)) view.progress.alignment = TextAnchor.MiddleCenter;
             BindUnitHover(view.avatar.gameObject.GetOrAdd<BattleHover>(), unit, 720, 165);
+            if (UsesDaylight) StyleDaylightUnit(view, health, track, picture, unit.player);
         }
         Color UnitColor(Combatant u) => viewConfig != null && viewConfig.units.Exists(v=>v.id==(u.player?u.title:u.monsterId)) ? viewConfig.units.Find(v=>v.id==(u.player?u.title:u.monsterId)).color : u.player ? blue : u.monsterId == "彩虹史莱姆" ? new Color(.67f, .48f, .85f) : u.monsterId == "熔岩史莱姆" ? new Color(.88f, .36f, .18f) : new Color(.3f, .72f, .48f);
         void BuildFanHand(Transform page)
         {
             var faces = Box(page, "Hand Faces", 0, 0, 1920, 1080);
             var hits = Box(page, "Hand Hit Regions", 0, 0, 1920, 1080);
+            var weapon = catalog.weapons[selectedWeapon];
+            var storybook = weapon.id == "猎弓" ? Storybook : null;
             for (int i = 0; i < 9; i++)
             {
-                int index = i; var card = CurrentCard(catalog.weapons[selectedWeapon].cards[i]); var skill = catalog.Skill(card.skill);
+                int index = i; var card = CurrentCard(weapon.cards[i]); var skill = catalog.Skill(card.skill);
                 float x = 310 + i * 155, y = 945 + Mathf.Abs(i - 4) * 3, angle = (4 - i) * 2;
                 var face = Box(faces, "Card Face " + i, x, y, 170, 220, new Color(.065f, .12f, .18f));
-                if (Fresh(face)) face.pivot = new Vector2(.5f, .5f); Border(face, 170, 220, TypeColor(card.match));
-                var title = Label(face, "", 9, 8, 152, 50, 21); if (Fresh(title.transform)) title.alignment = TextAnchor.UpperCenter; cardLabels.Add(title);
-                var kind = Label(face, "", 7, 57, 156, 27, 16, TypeColor(card.match)); if (Fresh(kind.transform)) kind.alignment = TextAnchor.MiddleCenter; cardKinds.Add(kind);
+                if (Fresh(face)) face.pivot = new Vector2(.5f, .5f);
                 var original = catalog.Card(card.id);
-                var icon = Box(face, "Replaceable Skill Icon", 36, 89, 98, 68).gameObject.GetOrAdd<Image>();
-                var art = original.art != null ? original.art : skill.icon;
-                if (art != null) icon.sprite = art; icon.preserveAspect = true; icon.enabled = icon.sprite != null;
-                var placeholder = Box(face, "Placeholder Art", 34, 89, 102, 66, new Color(.13f, .22f, .3f)); placeholder.gameObject.SetActive(!icon.enabled);
-                var glyph = Label(placeholder, skill.title.Substring(0, 1), 1, 2, 100, 62, 40, TypeColor(card.match)); if (Fresh(glyph.transform)) glyph.alignment = TextAnchor.MiddleCenter;
-                if (original.frame != null) face.GetComponent<Image>().sprite = original.frame;
-                else if (viewConfig != null && viewConfig.cardFrame != null) face.GetComponent<Image>().sprite = viewConfig.cardFrame;
-                var typeIcon = Box(face,"Type Icon",142,60,22,22).gameObject.GetOrAdd<Image>();
-                var typeStyle = viewConfig != null ? viewConfig.types.Find(t=>t.id == card.match.ToString()) : null;
-                if(original.typeIcon != null) typeIcon.sprite = original.typeIcon; else if(typeStyle?.icon != null) typeIcon.sprite = typeStyle.icon;
-                typeIcon.enabled = typeIcon.sprite != null;
-
-                var traits = Label(face, "", 10, 164, 150, 31, 16); if (Fresh(traits.transform)) traits.alignment = TextAnchor.MiddleCenter; cardTraits.Add(traits);
-                var traitIcons=Box(face,"Trait Icons",46,198,80,20); RefreshTraitIcons(traitIcons,card); Decorative(face);
+                var backing = face.GetComponent<Image>();
+                backing.sprite = storybook?.cardFrame ?? original.frame ?? viewConfig?.cardFrame ?? backing.sprite;
+                Border(face, 170, 220, TypeColor(card.match), visible: backing.sprite == null);
+                var title = CardFaceLabel(face, 10, 136, 150, 24, 20, 13, ink); cardLabels.Add(title);
+                var kind = Label(face, "", 10, 161, 150, 18, 15, TypeColor(card.match)); if (Fresh(kind.transform)) kind.alignment = TextAnchor.MiddleCenter; cardKinds.Add(kind);
+                var icon = Box(face, "Replaceable Skill Icon", 16, 16, 138, 107).gameObject.GetOrAdd<Image>();
+                var art = card.skill == original.skill && original.art != null ? original.art : skill.icon;
+                if (storybook == null) icon.sprite = art ?? viewConfig?.FallbackCardArt(card.match);
+                else if (card.skill != original.skill && skill.icon != null) icon.sprite = skill.icon;
+                else icon.sprite = storybook.cardIllustrations?.Find(entry => entry.id == skill.id)?.icon
+                        ?? (skill.id == "连射" ? storybook.rapidVolley : skill.icon);
+                icon.preserveAspect = true; icon.enabled = icon.sprite != null;
+                var placeholder = Box(face, "Placeholder Art", 16, 16, 138, 107, new Color(.13f, .22f, .3f)); placeholder.gameObject.SetActive(storybook == null && !icon.enabled);
+                var glyph = Label(placeholder, skill.title.Substring(0, 1), 1, 2, 136, 103, 40, TypeColor(card.match)); if (Fresh(glyph.transform)) glyph.alignment = TextAnchor.MiddleCenter;
+                var traits = CardFaceLabel(face, 11, 181, 148, 29, 14, 11, muted); cardTraits.Add(traits);
+                if (UsesPaperCards)
+                {
+                    ApplyBattlePanelColor(title, new Color(.14f,.08f,.04f));
+                    ApplyBattlePanelColor(traits, new Color(.23f,.135f,.066f));
+                }
+                Decorative(face);
                 var hit = Box(hits, "Hand Card " + i, x, y, i == 0 || i == 8 ? 210 : 155, 380, Color.clear); if (Fresh(hit)) hit.pivot = new Vector2(.5f, .5f);
                 var button = hit.gameObject.GetOrAdd<Button>(); button.onClick.RemoveAllListeners(); button.targetGraphic = hit.GetComponent<Image>(); button.transition = Selectable.Transition.None;
                 var navigation = button.navigation; navigation.mode = Navigation.Mode.None; button.navigation = navigation;
                 cardButtons.Add(button);
                 var interaction = hit.gameObject.GetOrAdd<HandCardInteraction>(); interaction.face = face; interaction.index = i; interaction.config = viewConfig; interaction.angle = Fresh(face) ? angle : face.localEulerAngles.z;
                 if (Fresh(hit)) { if (i == 0) interaction.bandMin = -105; if (i == 8) interaction.bandMax = 105; }
-                interaction.CardId = card.id; interaction.Initialize(); handInteractions.Add(interaction);
-                BindHandHover(interaction, card.id, catalog.weapons[selectedWeapon].id, Mathf.Clamp(x - 230, 28, 1410), 360);
+                interaction.CardId = card.id;
+                interaction.Initialize();
+                if (UsesDaylight) StyleDaylightCard(face, hit, title, kind, icon, traits, interaction, i);
+                handInteractions.Add(interaction);
+                BindHandHover(interaction, card.id, weapon.id, Mathf.Clamp(x - 230, 28, 1410), 360);
             }
+        }
+        Text CardFaceLabel(Transform face, int x, int y, int width, int height, int size, int minimumSize, Color color)
+        {
+            var label = Label(face, "", x, y, width, height, size, color);
+            if (Fresh(label.transform))
+            {
+                label.alignment = TextAnchor.MiddleCenter;
+                label.resizeTextForBestFit = true;
+                label.resizeTextMinSize = minimumSize;
+                label.resizeTextMaxSize = size;
+            }
+            return label;
         }
         Color TypeColor(MatchType type) => viewConfig != null && viewConfig.types.Exists(t=>t.id == type.ToString()) ? viewConfig.types.Find(t=>t.id == type.ToString()).color : type == MatchType.Offense ? gold : type == MatchType.Survival ? new Color(.31f, .79f, .72f) : new Color(.74f, .52f, .95f);
         string CardDescription(string id)
@@ -265,7 +376,8 @@ namespace Qiling
             u=DisplayUnit(u);
             int waiting = battle.Waiting.IndexOf(u.id);
             string order = !u.Alive ? "已倒下" : battle.Active == u ? "正在行动" : waiting >= 0 ? "实际等待队列第" + (waiting + 1) + "位" : "自然跑条中";
-            return $"{u.title} [{u.id}] {(u.backRow ? "后排" : "前排")}\n生命 {u.hp}/{u.panel.hp} / 护盾 {u.shield}\n行动进度 {u.progress:F2}% / 速度 {u.Stat(Attribute.Speed):F2}\n{order}（头像竖向错位仅用于避让）\n物攻 {u.Stat(Attribute.Attack):F2} / 特攻 {u.Stat(Attribute.SpecialAttack):F2}\n物防 {u.Stat(Attribute.Defense):F2} / 特防 {u.Stat(Attribute.SpecialDefense):F2}\n{battle.Intent(u)}\n\n" + string.Join("\n", u.states.Select(s => $"{KindName(s.kind)} {StateValue(s)} " + (s.remaining > 0 ? $"剩余{s.remaining}回合（持有者行动结束计时，施加/刷新当次跳过）" : "无回合倒计时") + (s.pending ? "（待定）" : "")));
+            string spacing = UsesDaylight ? "（相近头像沿行动轴避让）" : "（头像竖向错位仅用于避让）";
+            return $"{u.title} [{u.id}] {(u.backRow ? "后排" : "前排")}\n生命 {u.hp}/{u.panel.hp} / 护盾 {u.shield}\n行动进度 {u.progress:F2}% / 速度 {u.Stat(Attribute.Speed):F2}\n{order}{spacing}\n物攻 {u.Stat(Attribute.Attack):F2} / 特攻 {u.Stat(Attribute.SpecialAttack):F2}\n物防 {u.Stat(Attribute.Defense):F2} / 特防 {u.Stat(Attribute.SpecialDefense):F2}\n{battle.Intent(u)}\n\n" + string.Join("\n", u.states.Select(s => $"{KindName(s.kind)} {StateValue(s)} " + (s.remaining > 0 ? $"剩余{s.remaining}回合（持有者行动结束计时，施加/刷新当次跳过）" : "无回合倒计时") + (s.pending ? "（待定）" : "")));
         }
         void CreateHoverPanel(Transform page)
         {
@@ -387,10 +499,9 @@ namespace Qiling
                 var u = DisplayUnit(battle.Units[i]); var view = unitViews[i];
                 if (i < stageObjects.Count && stageObjects[i] != null)
                 {
-                    var renderers = stageObjects[i].GetComponentsInChildren<Renderer>();
-                    var bounds = new Bounds(stageObjects[i].transform.position, Vector3.one);
-                    if (renderers.Length > 0) { bounds = renderers[0].bounds; foreach (var r in renderers.Skip(1)) bounds.Encapsulate(r.bounds); }
-                    var rig = stageObjects[i].GetComponent<UnitPresentation>();
+                    var obj = stageObjects[i];
+                    var rig = obj.GetComponent<UnitPresentation>();
+                    var bounds = UnitBodyBounds(obj, rig) ?? new Bounds(obj.transform.position, Vector3.one);
                     Vector2 foot = Project(rig != null && rig.healthAnchor != null ? rig.healthAnchor.position : bounds.center - Vector3.up * bounds.extents.y, page, camera);
                     Vector2 head = Project(bounds.center + Vector3.up * bounds.extents.y, page, camera);
                     float x = Mathf.Clamp(foot.x, 180, 1740);
@@ -398,15 +509,26 @@ namespace Qiling
                     view.above.anchoredPosition = new Vector2(x - 160, -Mathf.Clamp(head.y - (viewConfig != null ? viewConfig.intentOffset : 82), viewConfig != null ? viewConfig.intentVerticalRange.x : 160, viewConfig != null ? viewConfig.intentVerticalRange.y : 330));
                     if(rig!=null && rig.statusAnchor!=null) { var status=Project(rig.statusAnchor.position,page,camera); view.statusIcons.position=page.TransformPoint(new Vector3(status.x-page.rect.width/2,page.rect.height/2-status.y,0)); }
                     view.body.anchoredPosition = new Vector2(x - 120, -Mathf.Clamp(head.y - 8, 220, 330));
+                    if (UsesDaylight)
+                    {
+                        var mount = bookStage != null ? bookStage.UnitMount(i) : null;
+                        Vector2 ground = mount != null ? Project(mount.position, page, camera) : foot;
+                        PlaceDaylightUnit(view, Mathf.Clamp(ground.x, 180, 1740), ground, head);
+                    }
                 }
                 float progress = (float)BattleMath.Clamp(u.progress, 0, 100); int lane = 0;
                 for (int j = 0; j < i; j++) if (DisplayUnit(battle.Units[j]).Alive && Mathf.Abs((float)DisplayUnit(battle.Units[j]).progress - progress) < (viewConfig != null ? viewConfig.avatarSeparation : 7)) lane++;
                 float offset = lane == 0 ? 0 : lane % 2 == 1 ? -(viewConfig != null ? viewConfig.avatarLaneHeight : 44) : (viewConfig != null ? viewConfig.avatarLaneHeight : 44);
-                view.avatar.anchoredPosition = new Vector2(ActionRail.anchoredPosition.x + ActionRail.rect.width * progress / 100 - view.avatar.rect.width / 2, -(54 + offset));
-                view.avatar.gameObject.SetActive(u.Alive); view.body.gameObject.SetActive(u.Alive); view.below.gameObject.SetActive(true); view.above.gameObject.SetActive(u.Alive);
+                if (!UsesDaylight)
+                    view.avatar.anchoredPosition = new Vector2(ActionRail.anchoredPosition.x + ActionRail.rect.width * progress / 100 - view.avatar.rect.width / 2, -(54 + offset));
+                bool visible = u.Alive && !OpeningBook;
+                var phaseMotion = i < stageObjects.Count && stageObjects[i] != null ? stageObjects[i].GetComponent<UnitPresentation>()?.rainbowPhase : null;
+                view.avatar.gameObject.SetActive(visible); view.body.gameObject.SetActive(visible); view.below.gameObject.SetActive(!OpeningBook && (bookStage == null || u.Alive));
+                view.above.gameObject.SetActive(visible && (!UsesDaylight || !PresentationBusy || phaseMotion != null && phaseMotion.Transitioning));
                 view.progress.text = u.title + " " + progress.ToString("F0") + "%";
-                view.progress.gameObject.SetActive(!battle.Units.Any(other => other.id != u.id && DisplayUnit(other).Alive && Math.Abs(DisplayUnit(other).progress - u.progress) < 7));
+                view.progress.gameObject.SetActive(!UsesDaylight && !battle.Units.Any(other => other.id != u.id && DisplayUnit(other).Alive && Math.Abs(DisplayUnit(other).progress - u.progress) < 7));
             }
+            if (UsesDaylight) PlaceDaylightAvatars();
         }
         Vector2 Project(Vector3 world, RectTransform page, Camera camera)
         {
@@ -418,40 +540,88 @@ namespace Qiling
         {
             if (battle == null || turnLabel == null) return;
             SyncCompositionTurn(); RefreshCardZones();
-            turnLabel.text = PresentationBusy ? "出招逐段播放中 · 全场暂停" : battle.Finished ? battle.Won ? "胜利 · 全部敌人倒下" : "失败 · 器灵倒下" : battlePaused ? "战斗已暂停" : battle.Active == null ? "按速度自然跑条中" : battle.Active.player ? $"你的行动 · 总连锁：{sequence.Count} / 5" : battle.Active.title + "行动 · 全场暂停";
+            bool paper = bookStage != null;
+            bool composing = CanEditComposition;
+            var targetName = battle.Units.Find(u => u.id == (PresentationBusy?playbackTarget:targetId))?.title ?? "未选";
+            turnLabel.text = OpeningBook ? "展开战场…" : PresentationBusy ? "出招逐段播放中 · 全场暂停" : battle.Finished ? battle.Won ? "胜利 · 全部敌人倒下" : "失败 · 器灵倒下" : battlePaused ? "战斗已暂停" : battle.Active == null ? "按速度自然跑条中" : battle.Active.player ? $"你的行动 · 总连锁：{sequence.Count} / 5" : battle.Active.title + "行动 · 全场暂停";
+            if (paper && composing) turnLabel.text = $"你的行动 　目标：{targetName}　 连锁 {sequence.Count} / 5";
+            if (UsesDaylight && composing) turnLabel.text = $"当前目标：{targetName}　　总连锁：{sequence.Count} / 5";
+            if (paper && PresentationBusy) turnLabel.text = playbackTarget == null ? "出招演出中" : $"出招演出中 · {targetName}";
             var pause = uiPage.transform.Find("Pause Battle"); if (pause != null) pause.GetComponentInChildren<Text>().text = battlePaused ? "继续" : "暂停";
             List<Combatant> legal = sequence.Count > 0 ? battle.LegalTargets(battle.Player, catalog.Skill(CurrentCard(sequence[0]).skill)) : new List<Combatant>();
             for (int i = 0; i < unitViews.Count; i++)
             {
                 var u = DisplayUnit(battle.Units[i]); var view = unitViews[i];
                 view.name.text = u.title + " · " + (u.backRow ? "后排" : "前排") + (!u.Alive ? " [倒下]" : "");
-                view.life.text = $"{u.hp} / {u.panel.hp}"; view.hp.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, view.hp.transform.parent.GetComponent<RectTransform>().rect.width * (float)u.hp / u.panel.hp);
-                view.state.text = $"护盾 {u.shield}  ·  双防 {u.Stat(Attribute.Defense):F1}/{u.Stat(Attribute.SpecialDefense):F1}\n" + (u.states.Count == 0 ? "无状态" : string.Join("  ", u.states.Select(s => KindName(s.kind) + (s.reaction == null ? StateValue(s) : "") + (s.remaining > 0 ? $"({s.remaining})" : ""))));
+                view.life.text = $"{u.hp} / {u.panel.hp}";
+                float fillWidth = view.hp.transform.parent.GetComponent<RectTransform>().rect.width - (UsesDaylight ? 20 : 0);
+                view.hp.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, fillWidth * (float)u.hp / u.panel.hp);
+                var states = string.Join("  ", u.states.Select(s => KindName(s.kind) + (s.reaction == null ? StateValue(s) : "") + (s.remaining > 0 ? $"({s.remaining})" : "")));
+                view.state.text = paper ? (u.shield > 0 ? $"护盾 {u.shield}  " : "") + states
+                    : $"护盾 {u.shield}  ·  双防 {u.Stat(Attribute.Defense):F1}/{u.Stat(Attribute.SpecialDefense):F1}\n" + (u.states.Count == 0 ? "无状态" : states);
                 RefreshStatusIcons(view.statusIcons,u);
                 view.intent.text = u.player ? $"速度 {u.Stat(Attribute.Speed):F1} · {(battle.Active?.id == u.id ? "正在排谱" : "等待行动")}" : battle.Intent(u);
-                targetButtons[i].interactable = CanEditComposition && legal.Any(t=>t.id==u.id) && !battle.Finished; view.selected.SetActive((PresentationBusy?playbackTarget:targetId) == u.id && u.Alive);
-                if (i < stageObjects.Count && !PresentationBusy && presentationCursor >= battle.VisualEvents.Count) stageObjects[i].SetActive(u.Alive);
+                if (UsesDaylight && !u.player)
+                {
+                    var phase = battle.Data.monsters.Find(monster => monster.id == u.monsterId).phases[u.phase];
+                    view.intent.text = battle.Data.Skill(phase.skill).title;
+                    var phaseMotion = Rig(u.id)?.rainbowPhase;
+                    if (phaseMotion != null)
+                    {
+                        view.intent.text = phase.title + " · " + view.intent.text;
+                        view.portrait.color = phaseMotion.PortraitTint;
+                    }
+                }
+                targetButtons[i].interactable = CanEditComposition && legal.Any(t=>t.id==u.id) && !battle.Finished;
+                bool highlighted = (PresentationBusy?playbackTarget:targetId) == u.id && u.Alive;
+                if (UsesDaylight) view.life.color = highlighted ? new Color(.53f, .22f, .07f) : DaylightInk;
+                view.selected.SetActive(!paper && highlighted);
+                if (view.targetOutline != null) view.targetOutline.enabled = paper && highlighted;
+                if (i < stageObjects.Count && !PresentationBusy && presentationCursor >= battle.VisualEvents.Count)
+                {
+                    var obj = stageObjects[i];
+                    bool holdsDefeat = obj.GetComponent<UnitPresentation>()?.neutralIdle?.Defeated == true;
+                    obj.SetActive((u.Alive || holdsDefeat) && !OpeningBook);
+                }
             }
-            for (int i = 0; i < 5; i++)
+            sequenceHeading.gameObject.SetActive(composing);
+            for (int i = 0; i < slotRoots.Count; i++)
             {
-                slotLabels[i].text = i < sequence.Count ? $"{i + 1}号位{(i == 0 ? " · 主技能" : "")}\n{CurrentCard(sequence[i]).skill}\n{string.Join(" / ", CurrentCard(sequence[i]).traits)}" : $"{i + 1}号位{(i == 0 ? " · 主技能" : "")}\n点击手牌加入";
+                var slot = slotRoots[i];
+                slot.gameObject.SetActive(composing);
+                bool occupied = i < sequence.Count;
+                slot.GetComponent<Image>().raycastTarget = composing && occupied;
+                slotLabels[i].gameObject.SetActive(occupied || UsesDaylight);
+                if (!occupied && UsesDaylight) slotLabels[i].text = (i + 1).ToString();
+                if (occupied)
+                {
+                    var card = CurrentCard(sequence[i]);
+                    var skillTitle = catalog.Skill(card.skill).title;
+                    slotLabels[i].text = UsesDaylight ? $"{i + 1}号位 · {skillTitle}"
+                        : $"{i + 1}号位{(i == 0 ? " · 主技能" : "")}\n{skillTitle}\n{string.Join(" / ", card.traits.Select(id => catalog.Trait(id).title))}";
+                }
+                foreach (var button in slot.GetComponentsInChildren<Button>(true))
+                {
+                    button.gameObject.SetActive(occupied);
+                    button.interactable = composing && occupied;
+                }
             }
             for (int i = 0; i < 9; i++)
             {
-                var c = CurrentCard(catalog.weapons[selectedWeapon].cards[i]); var skill = catalog.Skill(c.skill); int slot = sequence.IndexOf(c.id);
-                cardLabels[i].text = $"{i + 1}. {c.skill}" + (slot >= 0 ? "\n[" + (slot + 1) + "号位]" : "");
-                cardKinds[i].text = MatchName(c.match) + " · " + DamageName(skill.damageType) + " · " + ReachName(skill.reach);
-                cardTraits[i].text = string.Join(" / ", c.traits);
-                RefreshTraitIcons(handInteractions[i].face.Find("Trait Icons") as RectTransform,c);
+                var c = CurrentCard(catalog.weapons[selectedWeapon].cards[i]); var skill = catalog.Skill(c.skill);
+                cardLabels[i].text = skill.title;
+                cardKinds[i].text = UsesDaylight && c.match == MatchType.Offense ? "攻击" : MatchName(c.match);
+                cardKinds[i].color = UsesPaperCards ? new Color(.28f,.16f,.08f) : TypeColor(c.match);
+                cardTraits[i].text = string.Join(" / ", c.traits.Select(id => catalog.Trait(id).title));
                 handInteractions[i].SetSelected(false); cardButtons[i].interactable=CanEditComposition && sequence.Count < 5;
             }
-            foreach(var slot in slotRoots) foreach(var button in slot.GetComponentsInChildren<Button>()) button.interactable=CanEditComposition && sequence.Count > slotRoots.IndexOf(slot);
             foreach(string title in new[]{"自由重铸","出招预览"}) { var obj=uiPage.transform.Find(title); if(obj!=null) obj.GetComponent<Button>().interactable=!PresentationBusy; }
             var clear = uiPage.transform.Find("清空"); if (clear != null) clear.GetComponent<Button>().interactable = CanEditComposition;
             string validation = sequence.Count > 0 ? battle.Validate(battle.Player, sequence, targetId) : null;
             notice.text = !string.IsNullOrEmpty(message) ? message : validation ?? "点击单位选择目标；悬停卡牌查看技能与词条。";
             confirmButton.interactable = validation == null && sequence.Count > 0 && !battle.Finished && battle.Active == battle.Player && CanEditComposition;
-            phaseLabel.text = (PresentationBusy?"本段目标：":"当前目标：") + (battle.Units.Find(u => u.id == (PresentationBusy?playbackTarget:targetId))?.title ?? "未选") + " · 近战优先前排，远程可选后排";
+            phaseLabel.gameObject.SetActive(!paper);
+            phaseLabel.text = (PresentationBusy?"本段目标：":"当前目标：") + targetName + " · 近战优先前排，远程可选后排";
             if (settingsSummary != null) SetScroll(settingsSummary, BattleStatistics());
         }
         string BattleStatistics() => $"seed={battle.Rng.Seed}  随机抽样{battle.Rng.Draws}  行动{battle.ActionSerial}\n计算伤害{battle.TotalCalculatedDamage} / 护盾吸收{battle.TotalShieldAbsorbed}\n实际扣血{battle.TotalHpDamage} / 过量{battle.TotalOverkill}\n暴击{battle.Criticals} / 格挡{battle.Blocks} / 闪避{battle.Dodges}\n\n按目标汇总\n{battle.DamageSummary()}";

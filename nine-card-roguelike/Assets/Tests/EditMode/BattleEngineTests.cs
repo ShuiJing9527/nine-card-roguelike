@@ -29,7 +29,7 @@ namespace Qiling.Tests
                 Assert.AreEqual(3, w.cards.Count(id => data.Card(id).match == MatchType.Survival)); Assert.AreEqual(3, w.cards.Count(id => data.Card(id).match == MatchType.Status));
                 foreach (var c in w.cards) { Assert.NotNull(data.Skill(data.Card(c).skill)); foreach (var t in data.Card(c).traits) Assert.NotNull(data.Trait(t)); }
             }
-            Assert.AreEqual(55, data.skills.Count); Assert.AreEqual(25, data.traits.Count(TraitSupport.Enabled)); Assert.AreEqual(.5, data.Trait("追击").rate);
+            Assert.AreEqual(109, data.skills.Count); Assert.AreEqual(25, data.traits.Count(TraitSupport.Enabled)); Assert.AreEqual(.5, data.Trait("追击").rate);
         }
         [Test] public void OneMainSkillMismatchOccupiesSlotAndTotalChainUsesAllCards()
         {
@@ -40,7 +40,7 @@ namespace Qiling.Tests
         }
         [Test] public void MainCardsOwnTraitUsesSlotOneAndActualSequenceLength()
         {
-            var e = New(); var p = e.Plan(e.Player, Cards(0, 1)); Assert.AreEqual(1, p.chain); Assert.AreEqual(3, p.nativeSegments);
+            var e = New(); var p = e.Plan(e.Player, Cards(0, 1)); Assert.AreEqual(1, p.chain); Assert.AreEqual(2, p.nativeSegments);
             Assert.AreEqual(1, p.pursuits[0].count); Assert.AreEqual(.5, p.pursuits[0].coefficient, 1e-9);
         }
         [Test] public void PursuitCoefficientIsIndependentOfSlotAndCount()
@@ -64,7 +64,7 @@ namespace Qiling.Tests
                 Assert.AreEqual(.5,group.CoefficientAt(2),1e-9);
             }
             var rapid=e.Plan(e.Player,Cards(0,1,2,3,4,5));
-            Assert.AreEqual(7,rapid.nativeSegments); Assert.AreEqual(.5,rapid.pursuits[0].baseCoefficient,1e-9);
+            Assert.AreEqual(20,rapid.nativeSegments); Assert.AreEqual(.5,rapid.pursuits[0].baseCoefficient,1e-9);
             var target=e.Units[1]; target.hp=target.panel.hp=10000; p.crit=0;
             e.Execute(e.Player,p,target.id);
             var hits=e.Damage.Where(d=>d.label.StartsWith("追击[")).ToArray();
@@ -142,9 +142,9 @@ namespace Qiling.Tests
         [Test] public void BonusIsSingleShareAcrossNativeSegmentsAndNotCoefficientPoints()
         {
             var e = New(); var p = e.Plan(e.Player, Cards(0, 1, 2, 3, 4, 6));
-            Assert.AreEqual(7, p.nativeSegments); Assert.AreEqual(3 * 4 + 8 * 5 * .6, p.bonus, 1e-9);
+            Assert.AreEqual(20, p.nativeSegments); Assert.AreEqual(3 * 4 + 8 * 5 * .6, p.bonus, 1e-9);
             Turn(e); e.Execute(e.Player, p, "enemy0");
-            Assert.IsTrue(e.Log.Any(x => x.Contains("原生") && x.Contains("加值5.14")));
+            Assert.IsTrue(e.Log.Any(x => x.Contains("原生") && x.Contains("加值1.80")));
             Assert.IsTrue(e.Log.Any(x => x.Contains("追击[") && x.Contains("加值0.00")));
         }
         [Test] public void SweepSplitsBonusAcrossActualNativeTargets()
@@ -247,17 +247,20 @@ namespace Qiling.Tests
             e.Execute(e.Player, e.Plan(e.Player, Cards(0, 7)), target.id);
             Assert.AreEqual(1, e.Dodges); Assert.AreEqual(5, target.State(EffectKind.Block).value); Assert.AreEqual(20, target.shield); Assert.IsNull(target.State(EffectKind.Poison));
         }
-        [Test] public void SevenNativeSegmentsConsumeFiveBlocksAndEachRemainingSegmentRounds()
+        [Test] public void RapidVolleyNativeAndPursuitShotsConsumeBlocksInSlotOrder()
         {
             var e = New(); var target = e.Units[1]; target.hp = target.panel.hp = 1000; e.Player.panel.crit = 0;
             target.states.Add(new BattleState { kind = EffectKind.Block, value = 5 }); e.Execute(e.Player, e.Plan(e.Player, Cards(0, 1, 2, 3, 4, 6)), target.id);
-            Assert.AreEqual(5, e.Blocks); Assert.AreEqual(2, e.Log.Count(x => x.Contains("原生 →") && x.Contains("系数"))); Assert.IsNull(target.State(EffectKind.Block));
+            Assert.AreEqual(5, e.Blocks);
+            Assert.AreEqual(16, e.Damage.Count(hit => hit.label == "原生" && !hit.blocked));
+            Assert.IsTrue(e.Damage.Single(hit => hit.label.StartsWith("追击[")).blocked);
+            Assert.IsNull(target.State(EffectKind.Block));
         }
         [Test] public void AmplificationIsRelativeAndDoesNotIncreaseShieldCoefficientsOrNegativeCosts()
         {
             var e = New(); var dodge = e.Plan(e.Player, Cards(0, 5)); Assert.AreEqual(.05, dodge.amplify, 1e-9);
             Turn(e); e.Confirm(Cards(0, 5), "player"); Assert.AreEqual(.105, e.Player.State(EffectKind.Evade).value, 1e-9);
-            var shield = e.Plan(e.Player, Cards(0, 4, 5)); Assert.AreEqual(0, shield.amplify); Assert.IsTrue(shield.traitHints[1].Contains("无概率"));
+            var shield = e.Plan(e.Player, Cards(0, 4, 5)); Assert.AreEqual(0, shield.amplify); Assert.IsTrue(shield.traitHints[1].Contains("无适用概率"));
         }
         [Test] public void ReflectionReadsAbsorbedShieldPlusActualHpAndCannotReflectRecursively()
         {
@@ -288,7 +291,7 @@ namespace Qiling.Tests
         [Test] public void GuardCannotSelectSelfButItsTraitWorksInLaterSlot()
         {
             var e = New(4); Turn(e); Assert.IsTrue(e.Validate(e.Player, Cards(4, 5), "player").Contains("没有另一名"));
-            var p = e.Plan(e.Player, Cards(4, 7, 5)); Assert.IsTrue(p.traitHints[1].Contains("无概率")); // fixed defense is not a percentage.
+            var p = e.Plan(e.Player, Cards(4, 7, 5)); Assert.IsTrue(p.traitHints[1].Contains("无适用概率")); // fixed defense is not a percentage.
             p = e.Plan(e.Player, Cards(4, 5, 1)); Assert.AreEqual(.05, p.amplify, 1e-9);
         }
         [Test] public void PreviewUsesSameDamageButNeverMutatesBattleOrRandom()

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-30 00:43:21Z" end-time="2026-10-30 00:44:07Z" duration="46.831139">
+  <test-suite type="TestSuite" id="1000" name="nine-card-roguelike" fullname="nine-card-roguelike" runstate="Runnable" testcasecount="264" result="Passed" start-time="2026-10-30 00:43:21Z" end-time="2026-10-30 00:44:07Z" duration="46.831139" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1287" name="Qiling.Tests.EditMode.dll" fullname="C:/YY/Card/nine-card-roguelike/Validation/CalibrationSandbox/UnityProject/Library/ScriptAssemblies/Qiling.Tests.EditMode.dll" runstate="Runnable" testcasecount="264" result="Passed" start-time="2026-10-30 00:43:21Z" end-time="2026-10-30 00:44:07Z" duration="46.821168" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15892" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1288" name="Qiling" fullname="Qiling" runstate="Runnable" testcasecount="264" result="Passed" start-time="2026-10-30 00:43:21Z" end-time="2026-10-30 00:44:07Z" duration="46.816909" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1289" name="Tests" fullname="Qiling.Tests" runstate="Runnable" testcasecount="264" result="Passed" start-time="2026-10-30 00:43:21Z" end-time="2026-10-30 00:44:07Z" duration="46.812859" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1133" name="EnemyCalibrationTests" fullname="Qiling.Tests.EnemyCalibrationTests" classname="Qiling.Tests.EnemyCalibrationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-30 00:43:21Z" end-time="2026-10-30 00:44:07Z" duration="46.805816" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1135" name="ActionClassificationNeverCountsNonDamagingPreparationAsAnAttack" fullname="Qiling.Tests.EnemyCalibrationTests.ActionClassificationNeverCountsNonDamagingPreparationAsAnAttack" methodname="ActionClassificationNeverCountsNonDamagingPreparationAsAnAttack" classname="Qiling.Tests.EnemyCalibrationTests" runstate="Runnable" seed="1835411848" result="Passed" start-time="2026-10-30 00:43:21Z" end-time="2026-10-30 00:43:21Z" duration="0.022111" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1134" name="CompareIndependentEnemyCandidatesWithFrozenLegalBuilds" fullname="Qiling.Tests.EnemyCalibrationTests.CompareIndependentEnemyCandidatesWithFrozenLegalBuilds" methodname="CompareIndependentEnemyCandidatesWithFrozenLegalBuilds" classname="Qiling.Tests.EnemyCalibrationTests" runstate="Runnable" seed="1193446965" result="Passed" start-time="2026-10-30 00:43:21Z" end-time="2026-10-30 00:44:07Z" duration="46.760210" asserts="0">
+              <properties>
+                <property name="Timeout" value="1800000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Trials=1920 Output=C:/YY/Card/nine-card-roguelike/Validation/EnemyCalibration/LowBudget
+]]></output>
+            </test-case>
+            <test-case id="1136" name="DefenseDriverDoesNotValueCleansingWhenThereIsNoDebuff" fullname="Qiling.Tests.EnemyCalibrationTests.DefenseDriverDoesNotValueCleansingWhenThereIsNoDebuff" methodname="DefenseDriverDoesNotValueCleansingWhenThereIsNoDebuff" classname="Qiling.Tests.EnemyCalibrationTests" runstate="Runnable" seed="196795016" result="Passed" start-time="2026-10-30 00:44:07Z" end-time="2026-10-30 00:44:07Z" duration="0.010051" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/student/AppData/LocalLow/DefaultCompany/nine-card-roguelike\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -17,6 +17,21 @@ namespace Qiling
         public float clockScale = 5;
         public float enemyActionDelay = .8f;
         public GameObject backgroundPrefab;
+        GameObject firstEncounterBackdrop, defaultFloor;
+        PopupBookStage bookStage;
+        bool OpeningBook => bookStage != null && bookStage.IsOpening;
+        FirstEncounterArt Storybook
+        {
+            get
+            {
+                var art = viewConfig?.ActiveStorybook;
+                if (art?.daylight == true && catalog.weapons[selectedWeapon].id != "猎弓") art = viewConfig.storybook;
+                return selectedEncounter == 0 && art?.enabled == true ? art : null;
+            }
+        }
+        GameObject EncounterBackdrop => Storybook?.backdrop ?? viewConfig?.firstEncounterBackdrop;
+        bool UsesFirstEncounterBackdrop => selectedEncounter == 0 && backgroundPrefab == null
+            && viewConfig?.backgroundPrefab == null && EncounterBackdrop != null;
         Canvas canvas;
         RectTransform root;
         Font font;
@@ -153,6 +168,7 @@ namespace Qiling
         }
         void NewPage(float width = 1600, float height = 1000)
         {
+            RestoreBattlePanelColors();
             InvalidateHoverBindings(); ResetPresentation();
             if (uiPage != null)
             {
@@ -197,31 +213,50 @@ namespace Qiling
             Button(page, "词条测试", 690, 570, 190, 65, OpenTraitEditor, new Color(.28f, .23f, .39f), 24);
             Button(page, "导出测试配置", 900, 570, 195, 65, ExportLog, null, 21);
             Button(page, "开始战斗", 1120, 570, 355, 65, StartBattle, new Color(.23f, .42f, .36f), 27);
+            Button(page,"整备 / 换卡 / 成长",1120,490,355,55,OpenPreparation,null,23);
             selectionNotice = Label(page, message, 70, 640, 1450, 27, 18, gold);
             var notes = ScrollText(page, 70, 670, 1400, 270, 20);
             SetScroll(notes, "本版测试边界\n" + string.Join("\n", catalog.pending.Select(x => "• " + x)));
         }
         void StartBattle()
         {
+            if(showTraitEditor||preparationView!=null){message="请先保存并返回，再开始战斗。";return;}
             int seed; if (!int.TryParse(seedText, out seed)) { seedText = "20261020"; seed = 20261020; }
             var profile = CurrentProfile;
-            battle = new BattleEngine(catalog, seed, profile); battle.Start(selectedWeapon, selectedEncounter);
+            if(debugSession.useCandidateEncounters&&(trainingConfig==null||!trainingConfig.candidates.Any(c=>c.level==(profile.enhancements?.Count??0)))){message="此强化次数没有候选遭遇配置，请返回整备关闭候选或配置该阶段。";if(selectionNotice!=null)selectionNotice.text=message;return;}
+            bool animateOpening = battle == null;
+            ResetPresentation();if(trainingBattleData!=null)Destroy(trainingBattleData);
+            var data=catalog;
+            if(debugSession.useCandidateEncounters&&trainingConfig!=null){trainingBattleData=trainingConfig.Candidate(catalog,profile.enhancements?.Count??0);data=trainingBattleData;}
+            battle = new BattleEngine(data, seed, profile); battle.Start(selectedWeapon, selectedEncounter);
             sequenceLocked = false; committedSerial = -1;
             sequence = new List<string>(profile.sequence); targetId = profile.target; ChooseDefaultTarget(); detailIndex = 0;
-            showAllLogs = false; showTraitEditor = false; message = "已加载测试词条与最近排谱；点击词条测试可免费修改。";
-            SaveProfiles(); BuildBattlePage(); SpawnUnits(); dirty = true;
+            showAllLogs = false; showTraitEditor = false; message = "已加载整备配置与最近排谱；开战后主技能和词条锁定，返回选择界面可修改。";
+            SaveProfiles(); BuildBattlePage(); SpawnUnits(animateOpening); dirty = true;
         }
-        void SpawnUnits()
+        void SpawnUnits(bool animateOpening = true)
         {
             ClearUnitVisuals();
+            var stageCamera = Camera.main;
+            if (UsesFirstEncounterBackdrop && stageCamera != null)
+            {
+                firstEncounterBackdrop = Instantiate(EncounterBackdrop, stageCamera.transform, false);
+                bookStage = firstEncounterBackdrop.GetComponent<PopupBookStage>();
+                defaultFloor = stage.transform.Find("3D Background Replacement Anchor")?.gameObject;
+                if (defaultFloor != null && defaultFloor.activeSelf) defaultFloor.SetActive(false);
+                else defaultFloor = null;
+            }
             for (int i = 0; i < battle.Units.Count; i++)
             {
                 var u = battle.Units[i]; GameObject prefab = u.player ? catalog.weapons[selectedWeapon].visualPrefab : catalog.monsters.Find(x => x.id == u.monsterId).visualPrefab;
+                prefab = Storybook?.UnitPrefab(u.player ? catalog.weapons[selectedWeapon].id : u.monsterId) ?? prefab;
                 if (prefab == null && viewConfig != null) prefab = u.player ? viewConfig.playerPlaceholder : viewConfig.enemyPlaceholder;
                 var obj = prefab != null ? Instantiate(prefab) : GameObject.CreatePrimitive(u.player ? PrimitiveType.Capsule : PrimitiveType.Sphere);
                 obj.name = u.title + " [Visual Replacement]"; obj.transform.SetParent(stage.transform);
                 // Place units in the upper third of the view; front/back remain explicit in UI and world depth.
-                obj.transform.position = unitPositions != null && i < unitPositions.Length && unitPositions[i] != null ? unitPositions[i].position : u.player ? new Vector3(-5f, 1.1f, 2f) : new Vector3(2.4f + (i - 1) * 3.1f, .8f, u.backRow ? 3f : 2f);
+                var bookMount = bookStage != null ? bookStage.UnitMount(i) : null;
+                var mount = bookMount ?? (unitPositions != null && i < unitPositions.Length ? unitPositions[i] : null);
+                obj.transform.position = mount != null ? mount.position : u.player ? new Vector3(-5f, 1.1f, 2f) : new Vector3(2.4f + (i - 1) * 3.1f, .8f, u.backRow ? 3f : 2f);
                 if (!u.player && prefab == null) obj.transform.localScale = new Vector3(u.monsterId == "彩虹史莱姆" ? 2.2f : 1.45f, u.monsterId == "彩虹史莱姆" ? 1.8f : 1f, 1.4f);
                 if (prefab == null)
                 {
@@ -229,7 +264,16 @@ namespace Qiling
                     unitMaterials.AddRange(obj.GetComponentsInChildren<Renderer>().Select(r => r.sharedMaterial));
                 }
                 var visual = obj.GetComponent<UnitPresentation>(); if (visual == null) visual = obj.AddComponent<UnitPresentation>(); visual.Initialize();
+                visual.rainbowPhase?.SetPhase(u.phase, true);
+                visual.painted?.SetPhase(u.phase, true);
+                if (bookMount != null && visual.groundAnchor != null)
+                    obj.transform.position += bookMount.position - visual.groundAnchor.position;
                 stageObjects.Add(obj);
+            }
+            if (animateOpening && Application.isPlaying && bookStage != null)
+            {
+                bookStage.Begin(() => { dirty = true; Refresh(); });
+                if (OpeningBook) Refresh();
             }
         }
         static string MatchName(MatchType type) => type == MatchType.Offense ? "攻势" : type == MatchType.Survival ? "生存" : type == MatchType.Status ? "状态" : type == MatchType.Universal ? "通用" : type == MatchType.Pending ? "待定" : "攻势/生存";
@@ -239,6 +283,10 @@ namespace Qiling
         {
             switch (kind)
             {
+                case EffectKind.NextReduction:return "下次减伤";case EffectKind.DirectReduction:return "直接减伤";case EffectKind.SpecialReduction:return "特伤减免";
+                case EffectKind.SpeedDown:return "减速";case EffectKind.SpecialAttackDown:return "特攻封锁";case EffectKind.ArmorBreak:return "破甲(降幅待定)";
+                case EffectKind.ImmunityCharges:return "避厄次数";case EffectKind.Taunt:return "挑衅";case EffectKind.EnchantShock:return "雷霆附锋";
+                case EffectKind.Shock:return "感电";case EffectKind.Resonance:return "共鸣";case EffectKind.Pressure:return "牵制";case EffectKind.Charge:return "蓄力";case EffectKind.Watch:return "警戒";case EffectKind.Guard:return "守护";
                 case EffectKind.Poison: return "中毒"; case EffectKind.Burn: return "灼伤"; case EffectKind.Bleed: return "流血(待定)"; case EffectKind.Block: return "招架"; case EffectKind.Weakness: return "虚弱"; case EffectKind.Evade: return "闪避"; case EffectKind.ShieldBoost: return "护盾强化"; case EffectKind.Reflect: return "棘甲"; case EffectKind.DebuffImmune: return "减益免疫"; case EffectKind.AttackUp: return "物攻↑/反击"; case EffectKind.SpecialAttackUp: return "特攻↑"; case EffectKind.SpeedPercent: case EffectKind.SpeedUp: return "速度↑"; case EffectKind.DefensePercent: case EffectKind.DefenseUp: return "物防变动"; case EffectKind.SpecialDefensePercent: case EffectKind.SpecialDefenseUp: return "特防变动"; case EffectKind.MeleeReduction: return "近战减伤"; default: return kind.ToString();
             }
         }
@@ -246,6 +294,10 @@ namespace Qiling
         {
             switch (state.kind)
             {
+                case EffectKind.Charge:return "下次行动释放";case EffectKind.Watch:return "敌行动后反应";
+                case EffectKind.Guard:return state.charges>100000?"保护中":"余"+state.charges+"段";
+                case EffectKind.EnchantShock:return "感电"+state.secondaryDuration+"回合";
+                case EffectKind.NextReduction:case EffectKind.DirectReduction:case EffectKind.SpecialReduction:case EffectKind.SpeedDown:case EffectKind.SpecialAttackDown:case EffectKind.Pressure:return state.value.ToString("0.#%");
                 case EffectKind.SpeedPercent: case EffectKind.DefensePercent: case EffectKind.SpecialDefensePercent:
                 case EffectKind.Evade: case EffectKind.CritUp: case EffectKind.MeleeReduction: case EffectKind.Reflect:
                     return state.value.ToString("0.#%");
@@ -274,7 +326,7 @@ namespace Qiling
         void ChooseDefaultTarget()
         {
             if (sequence.Count == 0) { targetId = null; return; }
-            var skill = catalog.Skill(catalog.Card(sequence[0]).skill); var legal = battle.LegalTargets(battle.Player, skill);
+            var skill = catalog.Skill(CurrentCard(sequence[0]).skill); var legal = battle.LegalTargets(battle.Player, skill);
             if (!legal.Any(u => u.id == targetId)) targetId = legal.FirstOrDefault()?.id;
         }
         void Confirm()
@@ -291,16 +343,23 @@ namespace Qiling
         void UpdateDetail()
         {
             var card = CurrentCard(catalog.weapons[selectedWeapon].cards[detailIndex]); var skill = catalog.Skill(card.skill);
-            SetScroll(detailText, $"{skill.title}\n{MatchName(card.match)} / {DamageName(skill.damageType)} / {ReachName(skill.reach)}\n\n{skill.description}\n\n" + string.Join("\n\n", card.traits.Select(id => { var t = catalog.Trait(id); return $"词条：{t.title}〔{MatchName(t.match)}〕\n{t.description}\n{t.note}"; })) + "\n\n" + skill.note);
+            SetScroll(detailText, $"{skill.title}\n{MatchName(card.match)} / {DamageName(skill.damageType)} / {ReachName(skill.reach)}\n\n{skill.description}\n\n" + string.Join("\n\n", card.traits.Select(id => { var t = catalog.Trait(id); return $"词条：{t.title}〔{MatchName(t.match)}〕\n{t.description}\n{t.note}"; })) + "\n\n" + SkillSupport.Limits(skill));
         }
         void Update()
         {
+            if (OpeningBook) return;
             SyncCompositionTurn(); UpdateHover(); TickPresentation();
-            if (battle == null || showAllLogs || showTraitEditor || showSettings || showPreview || battlePaused) { if (battle != null && dirty && !showAllLogs && !showTraitEditor) { Refresh(); dirty = false; } return; }
+            if (battle == null || showAllLogs || showTraitEditor || showSettings || showPreview || battlePaused ||preparationView!=null) { if (battle != null && dirty && !showAllLogs && !showTraitEditor) { Refresh(); dirty = false; } return; }
             string before = battle.ActiveId; int serial = battle.ActionSerial;
             if (!battle.Finished)
             {
-                if (!PresentationBusy && battle.Active == null) battle.Advance(Time.unscaledDeltaTime * clockScale);
+                if (!PresentationBusy && battle.Active == null)
+                {
+                    // A charged attack can resolve inside Advance when its owner becomes ready.
+                    // Capture before that transition just as for a manual confirmation.
+                    if(battle.Units.Any(u=>u.states.Any(s=>s.kind==EffectKind.Charge)))PreparePresentation();
+                    battle.Advance(Time.unscaledDeltaTime * clockScale);
+                }
                 if (!PresentationBusy && battle.Active != null && !battle.Active.player)
                 {
                     if (before != battle.ActiveId) nextEnemyTime = Time.unscaledTime + enemyActionDelay;
@@ -321,9 +380,18 @@ namespace Qiling
         }
         void ClearUnitVisuals()
         {
+            bookStage = null;
+            if (firstEncounterBackdrop != null)
+            {
+                firstEncounterBackdrop.SetActive(false);
+                DisposeView(firstEncounterBackdrop);
+                firstEncounterBackdrop = null;
+            }
+            if (defaultFloor != null) defaultFloor.SetActive(true);
+            defaultFloor = null;
             foreach (var obj in stageObjects) if (obj != null) DisposeView(obj); stageObjects.Clear();
             foreach (var mat in unitMaterials) { generatedMaterials.Remove(mat); if (mat != null) Destroy(mat); } unitMaterials.Clear();
         }
-        void OnDestroy() { InvalidateHoverBindings(); ResetPresentation(); if(fallbackMotion!=null) Destroy(fallbackMotion); foreach (var mat in generatedMaterials) if (mat != null) Destroy(mat); }
+        void OnDestroy() { InvalidateHoverBindings(); ResetPresentation(); ClearUnitVisuals(); if(fallbackMotion!=null) Destroy(fallbackMotion); foreach (var mat in generatedMaterials) if (mat != null) Destroy(mat); }
     }
 }

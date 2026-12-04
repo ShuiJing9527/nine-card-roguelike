@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-29 02:00:02Z" end-time="2026-10-29 02:00:03Z" duration="0.1055529">
+  <test-suite type="TestSuite" id="1000" name="nine-card-roguelike" fullname="nine-card-roguelike" runstate="Runnable" testcasecount="138" result="Passed" start-time="2026-10-29 02:00:02Z" end-time="2026-10-29 02:00:03Z" duration="0.105553" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1156" name="Qiling.Tests.EditMode.dll" fullname="C:/YY/Card/nine-card-roguelike/Validation/ExpansionSandbox/UnityProject/Library/ScriptAssemblies/Qiling.Tests.EditMode.dll" runstate="Runnable" testcasecount="138" result="Passed" start-time="2026-10-29 02:00:02Z" end-time="2026-10-29 02:00:03Z" duration="0.095367" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="22228" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1157" name="Qiling" fullname="Qiling" runstate="Runnable" testcasecount="138" result="Passed" start-time="2026-10-29 02:00:02Z" end-time="2026-10-29 02:00:03Z" duration="0.091193" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1158" name="Tests" fullname="Qiling.Tests" runstate="Runnable" testcasecount="138" result="Passed" start-time="2026-10-29 02:00:02Z" end-time="2026-10-29 02:00:03Z" duration="0.086894" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1133" name="ExpandedCoreTests" fullname="Qiling.Tests.ExpandedCoreTests" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-29 02:00:02Z" end-time="2026-10-29 02:00:03Z" duration="0.081331" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1139" name="PreparationLockAndGrowthRecordAreEnforced" fullname="Qiling.Tests.ExpandedCoreTests.PreparationLockAndGrowthRecordAreEnforced" methodname="PreparationLockAndGrowthRecordAreEnforced" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="2062606183" result="Passed" start-time="2026-10-29 02:00:02Z" end-time="2026-10-29 02:00:03Z" duration="0.038873" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1134" name="RecoveryUsesBeneficiaryMaxHpAndShieldSourceAttribute" fullname="Qiling.Tests.ExpandedCoreTests.RecoveryUsesBeneficiaryMaxHpAndShieldSourceAttribute" methodname="RecoveryUsesBeneficiaryMaxHpAndShieldSourceAttribute" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="1307394090" result="Passed" start-time="2026-10-29 02:00:03Z" end-time="2026-10-29 02:00:03Z" duration="0.011175" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1138" name="SpecialShieldImmunityAndArmorBreakPendingAreExplicit" fullname="Qiling.Tests.ExpandedCoreTests.SpecialShieldImmunityAndArmorBreakPendingAreExplicit" methodname="SpecialShieldImmunityAndArmorBreakPendingAreExplicit" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="998476442" result="Passed" start-time="2026-10-29 02:00:03Z" end-time="2026-10-29 02:00:03Z" duration="0.001958" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1135" name="SweepAndVolleyNativeSegmentsAndSelfAdvanceAreNotLost" fullname="Qiling.Tests.ExpandedCoreTests.SweepAndVolleyNativeSegmentsAndSelfAdvanceAreNotLost" methodname="SweepAndVolleyNativeSegmentsAndSelfAdvanceAreNotLost" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="185967493" result="Passed" start-time="2026-10-29 02:00:03Z" end-time="2026-10-29 02:00:03Z" duration="0.008461" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1137" name="TypedPoolsRestrictMixingAndMeleeShieldConsumesHalfPoints" fullname="Qiling.Tests.ExpandedCoreTests.TypedPoolsRestrictMixingAndMeleeShieldConsumesHalfPoints" methodname="TypedPoolsRestrictMixingAndMeleeShieldConsumesHalfPoints" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="442258138" result="Passed" start-time="2026-10-29 02:00:03Z" end-time="2026-10-29 02:00:03Z" duration="0.001078" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1136" name="UnblockableAndNextReductionUseTruePerSegmentResolution" fullname="Qiling.Tests.ExpandedCoreTests.UnblockableAndNextReductionUseTruePerSegmentResolution" methodname="UnblockableAndNextReductionUseTruePerSegmentResolution" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="953418555" result="Passed" start-time="2026-10-29 02:00:03Z" end-time="2026-10-29 02:00:03Z" duration="0.003666" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/student/AppData/LocalLow/DefaultCompany/nine-card-roguelike\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

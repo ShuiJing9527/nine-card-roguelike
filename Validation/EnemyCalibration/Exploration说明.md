@@ -1,0 +1,1 @@
+Pilot、Final、LowBudget、LowBudget15保留参数与驱动迭代的真实探索记录。最终主对照使用Verified；低预算使用LowBudgetVerified（5/10取LowBudget，15取LowBudget15）。所有推荐和交付统计见校准结果.md，不将旧驱动数据与正式对照混合。

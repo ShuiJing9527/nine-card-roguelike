@@ -16,7 +16,8 @@ namespace Qiling.Tests
         }
         BattleEngine Engine(DebugLoadout profile, int seed = 42)
         {
-            var e = new BattleEngine(data, seed, profile); e.Start(data.weapons.FindIndex(w => w.id == profile.weaponId), 0); e.Player.progress = 100; e.Advance(0); return e;
+            // Historical snapshot-isolation fixtures intentionally vary a draft. Normal gameplay is locked.
+            var e = new BattleEngine(data, seed, profile,lockPreparation:false); e.Start(data.weapons.FindIndex(w => w.id == profile.weaponId), 0); e.Player.progress = 100; e.Advance(0); return e;
         }
         [Test] public void CanUseDuplicateAndMismatchedTraitsWithoutChangingSkillOrCatalog()
         {
@@ -59,7 +60,8 @@ namespace Qiling.Tests
             var profile=Profile(); profile.Preset(data,profile.sequence,new[]{"锋锐"});
             profile.cards.Single(c=>c.cardId==profile.sequence[2]).traits=(reactionFirst?new[]{"连锁反应","追击"}:new[]{"追击","连锁反应"}).ToList();
             var e=Engine(profile); var p=e.Plan(e.Player,profile.sequence); var pursuit=p.pursuits.Single();
-            Assert.AreEqual(5,p.chain); Assert.AreEqual(7,p.nativeSegments); Assert.AreEqual(.6,p.nativeCoefficient);
+            Assert.AreEqual(5,p.chain); Assert.AreEqual(23,p.nativeSegments); Assert.AreEqual(.6,p.nativeCoefficient);
+            CollectionAssert.AreEqual(new[]{2,3,7,5,6},p.nativeSegmentsBySlot);
             CollectionAssert.AreEqual(new[]{1,2,6,4,5},p.currentChains);
             Assert.AreEqual(3,pursuit.slot); Assert.AreEqual(6,pursuit.currentChain); Assert.AreEqual(6,pursuit.count); Assert.AreEqual(.5,pursuit.coefficient);
             Assert.AreEqual(1.2,p.damageUp,1e-9); Assert.IsTrue(p.traitHints.Any(h=>h.StartsWith("3号位") && h.Contains("当前连锁6")));
@@ -123,21 +125,21 @@ namespace Qiling.Tests
             var copy = JsonUtility.FromJson<DebugSession>(JsonUtility.ToJson(s)); CollectionAssert.AreEqual(new[] { "追击", "锋锐", "穿甲" }, copy.ForWeapon(data, "猎弓").cards[0].traits);
             CollectionAssert.AreEqual(data.weapons[0].cards.Take(5), copy.ForWeapon(data, "猎弓").sequence);
         }
-        [TestCase(0, 66, 15)]
-        [TestCase(1, 56, 0)]
-        [TestCase(2, 146, 15)]
-        [TestCase(3, 300, 15)]
-        public void FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire(int build, int expected, int pursuitCount)
+        [TestCase(0, 105, 15)]
+        [TestCase(1, 160, 0)]
+        [TestCase(2, 250, 15)]
+        [TestCase(3, 495, 15)]
+        public void FourBuildsPreserveBaseVolleysAndApplyIndependentDamageTraits(int build, int expected, int pursuitCount)
         {
             string[][] variants = { new[] { "追击" }, new[] { "锋锐" }, new[] { "追击", "锋锐" }, new[] { "追击", "锋锐", "穿甲" } };
             var p = Profile(); Assert.IsNull(p.Preset(data, p.sequence, variants[build])); var e = Engine(p); e.Player.panel.crit = 0;
             var target = e.Units[1]; target.hp = target.panel.hp = 10000; target.panel.defense = 20;
-            var plan = e.Plan(e.Player, p.sequence); Assert.AreEqual(7, plan.nativeSegments); Assert.AreEqual(.6, plan.nativeCoefficient); Assert.AreEqual(4.2, plan.nativeTotal, 1e-9); Assert.AreEqual(pursuitCount, plan.pursuits.Sum(g => g.count));
+            var plan = e.Plan(e.Player, p.sequence); Assert.AreEqual(20, plan.nativeSegments); Assert.AreEqual(.6, plan.nativeCoefficient); Assert.AreEqual(12, plan.nativeTotal, 1e-9); Assert.AreEqual(pursuitCount, plan.pursuits.Sum(g => g.count));
             if (build != 1) for (int i = 0; i < 5; i++) { Assert.AreEqual(i + 1, plan.pursuits[i].count); for(int hit=0;hit<=i;hit++) Assert.AreEqual(.5,plan.pursuits[i].CoefficientAt(hit),1e-9); }
             if(build==3) Assert.AreEqual(.75,plan.physicalPen,1e-9); // Five penetration traits sum to 75%, effective defense 5, native hit 15.
-            e.Execute(e.Player, plan, target.id); Assert.AreEqual(expected, e.TotalCalculatedDamage); Assert.AreEqual(expected, e.TotalHpDamage); Assert.AreEqual(7 + pursuitCount, e.Damage.Count); Assert.AreEqual(0, e.TotalShieldAbsorbed);
+            e.Execute(e.Player, plan, target.id); Assert.AreEqual(expected, e.TotalCalculatedDamage); Assert.AreEqual(expected, e.TotalHpDamage); Assert.AreEqual(20 + pursuitCount, e.Damage.Count); Assert.AreEqual(0, e.TotalShieldAbsorbed);
         }
-        [Test] public void RepeatedBonusIsOnePoolSharedAcrossSevenNativeHitsOnly()
+        [Test] public void RepeatedBonusIsOnePoolSharedAcrossNativeHitsOnly()
         {
             var p = Profile(); p.Preset(data, p.sequence, "追击", "壁障", "壁障"); var e = Engine(p); e.Player.panel.crit = 0;
             var target = e.Units[1]; target.hp = target.panel.hp = 10000;

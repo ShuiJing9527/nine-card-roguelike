@@ -1,0 +1,35 @@
+{
+  "fps": 24,
+  "canvas": [
+    640,
+    480
+  ],
+  "pivot_bottom_left": [
+    340,
+    85
+  ],
+  "loop": false,
+  "hold_final": false,
+  "frames": [
+    {
+      "png": "hit_00.png",
+      "start_tick": 0,
+      "hold_ticks": 3
+    },
+    {
+      "png": "hit_01.png",
+      "start_tick": 3,
+      "hold_ticks": 3
+    },
+    {
+      "png": "hit_02.png",
+      "start_tick": 6,
+      "hold_ticks": 5
+    },
+    {
+      "png": "hit_00.png",
+      "start_tick": 11,
+      "hold_ticks": 8
+    }
+  ]
+}

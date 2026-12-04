@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-29 03:04:11Z" end-time="2026-10-29 03:04:14Z" duration="2.9146558">
+  <test-suite type="TestSuite" id="1048" name="nine-card-roguelike" fullname="nine-card-roguelike" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-29 03:04:11Z" end-time="2026-10-29 03:04:14Z" duration="2.914656" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1042" name="Qiling.Tests.PlayMode.dll" fullname="C:/YY/Card/nine-card-roguelike/Validation/ExpansionSandbox/UnityProject/Library/ScriptAssemblies/Qiling.Tests.PlayMode.dll" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-29 03:04:11Z" end-time="2026-10-29 03:04:14Z" duration="2.905815" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="544" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1043" name="Qiling" fullname="Qiling" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-29 03:04:11Z" end-time="2026-10-29 03:04:14Z" duration="2.903783" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1044" name="Tests" fullname="Qiling.Tests" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-10-29 03:04:11Z" end-time="2026-10-29 03:04:14Z" duration="2.902215" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1017" name="PreparationFlowTests" fullname="Qiling.Tests.PreparationFlowTests" classname="Qiling.Tests.PreparationFlowTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-29 03:04:11Z" end-time="2026-10-29 03:04:14Z" duration="2.899218" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1018" name="AllWeaponPoolsCanSwapApplyAndPersistNineActualEntities" fullname="Qiling.Tests.PreparationFlowTests.AllWeaponPoolsCanSwapApplyAndPersistNineActualEntities" methodname="AllWeaponPoolsCanSwapApplyAndPersistNineActualEntities" classname="Qiling.Tests.PreparationFlowTests" runstate="Runnable" seed="350776406" result="Passed" start-time="2026-10-29 03:04:11Z" end-time="2026-10-29 03:04:12Z" duration="0.809541" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="BundledVerifiedBuildsLoadFromNormalDropdownAndRemainLegal" fullname="Qiling.Tests.PreparationFlowTests.BundledVerifiedBuildsLoadFromNormalDropdownAndRemainLegal" methodname="BundledVerifiedBuildsLoadFromNormalDropdownAndRemainLegal" classname="Qiling.Tests.PreparationFlowTests" runstate="Runnable" seed="2094400843" result="Passed" start-time="2026-10-29 03:04:12Z" end-time="2026-10-29 03:04:13Z" duration="0.516547" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="GrowthBudgetSaveLoadAndCombatLockUseTheNormalScene" fullname="Qiling.Tests.PreparationFlowTests.GrowthBudgetSaveLoadAndCombatLockUseTheNormalScene" methodname="GrowthBudgetSaveLoadAndCombatLockUseTheNormalScene" classname="Qiling.Tests.PreparationFlowTests" runstate="Runnable" seed="1936812455" result="Passed" start-time="2026-10-29 03:04:13Z" end-time="2026-10-29 03:04:14Z" duration="1.262635" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="ReplacedMainSkillUsesItsConfiguredIconInsteadOfOldEntityArt" fullname="Qiling.Tests.PreparationFlowTests.ReplacedMainSkillUsesItsConfiguredIconInsteadOfOldEntityArt" methodname="ReplacedMainSkillUsesItsConfiguredIconInsteadOfOldEntityArt" classname="Qiling.Tests.PreparationFlowTests" runstate="Runnable" seed="887331837" result="Passed" start-time="2026-10-29 03:04:14Z" end-time="2026-10-29 03:04:14Z" duration="0.295194" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/student/AppData/LocalLow/DefaultCompany/nine-card-roguelike\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

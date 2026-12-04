@@ -22,6 +22,10 @@ namespace Qiling
         public int remaining, appliedAction, resilience;
         public bool negative, rangedOnly, pending;
         public ActionPlan reaction;
+        public ActionPlan charged;
+        public string linkedTarget;
+        public int charges,secondaryDuration,lastTrigger=-1;
+        public bool undispellable;
         public BattleState Copy() => (BattleState)MemberwiseClone();
     }
     public sealed class Combatant
@@ -30,6 +34,7 @@ namespace Qiling
         public bool player, backRow, freezeProtection;
         public Panel panel;
         public int hp, shield, phase, actions;
+        public ShieldMode shieldMode;
         public double progress, selfProgress;
         public List<BattleState> states = new List<BattleState>();
         public bool Alive => hp > 0;
@@ -41,14 +46,16 @@ namespace Qiling
             switch (a)
             {
                 case Attribute.Attack: return Math.Max(0, panel.attack + Sum(EffectKind.AttackUp)) * weak;
-                case Attribute.SpecialAttack: return Math.Max(0, panel.specialAttack + Sum(EffectKind.SpecialAttackUp)) * weak;
+                case Attribute.SpecialAttack: return Math.Max(0, panel.specialAttack + Sum(EffectKind.SpecialAttackUp)) * weak*Math.Max(0,1-Sum(EffectKind.SpecialAttackDown));
                 case Attribute.Defense: return Math.Max(0, (panel.defense + Sum(EffectKind.DefenseUp)) * (1 + Sum(EffectKind.DefensePercent)));
                 case Attribute.SpecialDefense: return Math.Max(0, (panel.specialDefense + Sum(EffectKind.SpecialDefenseUp)) * (1 + Sum(EffectKind.SpecialDefensePercent)));
-                case Attribute.Speed: return Math.Max(0, (panel.speed + Sum(EffectKind.SpeedUp)) * (1 + Sum(EffectKind.SpeedPercent)));
+                case Attribute.Speed: return Math.Max(0, (panel.speed + Sum(EffectKind.SpeedUp)) * (1 + Sum(EffectKind.SpeedPercent)) * Math.Max(0,1-Sum(EffectKind.SpeedDown)));
                 case Attribute.MaxHp: return panel.hp;
                 case Attribute.LostHp: return panel.hp - hp;
                 case Attribute.Shield: return shield;
                 case Attribute.BothAttack: return Stat(Attribute.Attack) + Stat(Attribute.SpecialAttack);
+                case Attribute.AttackDefense:return Stat(Attribute.Attack)+Stat(Attribute.Defense);
+                case Attribute.AttackSpeed:return Stat(Attribute.Attack)+Stat(Attribute.Speed);
                 default: return 0;
             }
         }
@@ -70,9 +77,11 @@ namespace Qiling
     {
         public SkillDef skill;
         public int chain, nativeSegments;
+        public int[] nativeSegmentsBySlot = Array.Empty<int>();
         public double nativeCoefficient, nativeTotal, bonus, damageUp, physicalPen, specialPen, crit, critDamage, amplify, fixedUp, extend;
         public double criticalPen, bypass;
         public bool isMirror;
+        public bool releasing;
         public List<ConditionalBonus> conditionalBonuses = new List<ConditionalBonus>();
         public List<MirrorGroup> mirrors = new List<MirrorGroup>();
         public int extraStacks;
@@ -97,21 +106,24 @@ namespace Qiling
             switch (a)
             {
                 case Attribute.Attack: return "物攻"; case Attribute.SpecialAttack: return "特攻"; case Attribute.Defense: return "物防"; case Attribute.SpecialDefense: return "特防";
-                case Attribute.Speed: return "速度"; case Attribute.MaxHp: return "最大生命"; case Attribute.LostHp: return "已损失生命"; case Attribute.Shield: return "当前护盾"; default: return "物攻＋特攻";
+                case Attribute.Speed: return "速度"; case Attribute.MaxHp: return "最大生命"; case Attribute.LostHp: return "已损失生命"; case Attribute.Shield: return "当前护盾"; case Attribute.AttackDefense:return "物攻＋物防";case Attribute.AttackSpeed:return "物攻＋速度";default: return "物攻＋特攻";
             }
         }
         public static double Clamp(double v, double min, double max) => Math.Max(min, Math.Min(max, v));
         public static int Round(double v) => (int)Math.Floor(v + .5 + 1e-9);
         public static bool Matches(MatchType trait, MatchType main) => trait == MatchType.Universal || trait == main || trait == MatchType.OffenseSurvival && (main == MatchType.Offense || main == MatchType.Survival);
         public static bool IsFixed(EffectDef e) => e.kind == EffectKind.Shield || e.kind == EffectKind.Heal || !e.percent && !e.negative && (e.kind == EffectKind.AttackUp || e.kind == EffectKind.SpecialAttackUp || e.kind == EffectKind.DefenseUp || e.kind == EffectKind.SpecialDefenseUp || e.kind == EffectKind.SpeedUp);
-        public static DamageQuote Quote(RuleSettings rules, Combatant actor, Combatant target, ActionPlan plan, double coefficient, double allocatedBonus, double resource, bool critical)
+        public static bool Amplifiable(EffectDef e,SkillDef skill)=>e.percent && (!e.negative || !e.toCaster && (skill.target==TargetMode.Enemy||skill.target==TargetMode.FrontRow||skill.target==TargetMode.AllEnemies));
+        public static DamageQuote Quote(RuleSettings rules, Combatant actor, Combatant target, ActionPlan plan, double coefficient, double allocatedBonus, double resource, bool critical,double guardReduction=0)
         {
             double defense = target.Stat(plan.skill.damageType == DamageType.Special ? Attribute.SpecialDefense : Attribute.Defense);
             double pen = (plan.skill.damageType == DamageType.Special ? plan.specialPen : plan.physicalPen) + (critical ? plan.criticalPen : 0);
             pen = Clamp(pen,0,rules.penetrationCap);
-            double damageUp = plan.damageUp + plan.conditionalBonuses.Where(c=>c.Applies(target)).Sum(c=>c.amount);
+            double damageUp = plan.damageUp + plan.conditionalBonuses.Where(c=>c.Applies(target)).Sum(c=>c.amount)+(plan.skill.condition=="debuff"&&target.states.Any(s=>s.negative)?plan.skill.conditionRate.At(plan.chain):0);
             double effective = defense * (1 - Clamp(pen, 0, rules.penetrationCap));
             double reduction = plan.skill.reach == Reach.Melee ? Clamp(target.Sum(EffectKind.MeleeReduction), 0, rules.sustainedReductionCap) : 0;
+            reduction=Clamp(reduction+target.Sum(EffectKind.DirectReduction)+(plan.skill.damageType==DamageType.Special?target.Sum(EffectKind.SpecialReduction):0)+guardReduction,0,rules.sustainedReductionCap);
+            reduction=Clamp(reduction+target.Sum(EffectKind.NextReduction),0,rules.combinedReductionCap);
             double raw = (actor.Stat(plan.skill.attribute) * coefficient + allocatedBonus + resource) * rules.defenseConstant / (rules.defenseConstant + effective) * (1 + damageUp) * (critical ? plan.critDamage : 1) * (1 - reduction);
             return new DamageQuote { damage = Math.Max(1, Round(raw)), defense = defense, effectiveDefense = effective, raw = raw, reduction = reduction, penetration = pen, damageUp = damageUp };
         }
@@ -121,24 +133,26 @@ namespace Qiling
     {
         public EffectKind kind; public string key, source; public double value;
         public int remaining; public bool pending, negative, reaction;
+        public int charges,secondaryDuration;
     }
     [Serializable] public sealed class VisualUnitFrame
     {
         public string id; public int hp, shield, phase, actions; public double progress;
+        public ShieldMode shieldMode;
         public Panel panel; public List<VisualStateFrame> states;
-        public static VisualUnitFrame Capture(Combatant u) => new VisualUnitFrame { id=u.id,hp=u.hp,shield=u.shield,phase=u.phase,actions=u.actions,progress=u.progress,panel=u.panel.Copy(),
-            states=u.states.Select(s=>new VisualStateFrame { kind=s.kind,key=s.key,source=s.source,value=s.value,remaining=s.remaining,pending=s.pending,negative=s.negative,reaction=s.reaction!=null }).ToList() };
+        public static VisualUnitFrame Capture(Combatant u) => new VisualUnitFrame { id=u.id,hp=u.hp,shield=u.shield,shieldMode=u.shieldMode,phase=u.phase,actions=u.actions,progress=u.progress,panel=u.panel.Copy(),
+            states=u.states.Select(s=>new VisualStateFrame { kind=s.kind,key=s.key,source=s.source,value=s.value,remaining=s.remaining,charges=s.charges,secondaryDuration=s.secondaryDuration,pending=s.pending,negative=s.negative,reaction=s.reaction!=null }).ToList() };
         public Combatant Apply(Combatant source)
         {
-            var u=source.Copy(); u.hp=hp; u.shield=shield; u.phase=phase; u.actions=actions; u.progress=progress; u.panel=panel.Copy();
-            u.states=states.Select(s=>new BattleState { kind=s.kind,key=s.key,source=s.source,value=s.value,remaining=s.remaining,pending=s.pending,negative=s.negative,reaction=s.reaction?new ActionPlan():null }).ToList(); return u;
+            var u=source.Copy(); u.hp=hp; u.shield=shield;u.shieldMode=shieldMode; u.phase=phase; u.actions=actions; u.progress=progress; u.panel=panel.Copy();
+            u.states=states.Select(s=>new BattleState { kind=s.kind,key=s.key,source=s.source,value=s.value,remaining=s.remaining,charges=s.charges,secondaryDuration=s.secondaryDuration,pending=s.pending,negative=s.negative,reaction=s.reaction?new ActionPlan():null }).ToList(); return u;
         }
     }
     [Serializable] public sealed class BattleVisualEvent
     {
         public VisualNode node;
         public string actor, target, skill, segment, flightFrom;
-        public int action, damage, shield, calculated, overkill, amount, eventIndex, playbackGroup, damageIndex=-1;
+        public int action, damage, shield, calculated, overkill, amount, eventIndex, playbackGroup, chainSlot, damageIndex=-1;
         public bool critical, dodged, blocked;
         public List<VisualUnitFrame> units;
     }
@@ -146,11 +160,11 @@ namespace Qiling
     {
         int nextPlaybackGroup;
         public readonly List<BattleVisualEvent> VisualEvents = new List<BattleVisualEvent>();
-        void Visual(VisualNode node, string actor, string target, string skill, string segment = "", DamageRecord record = null, int amount=0, string flightFrom=null)
+        void Visual(VisualNode node, string actor, string target, string skill, string segment = "", DamageRecord record = null, int amount=0, string flightFrom=null, int chainSlot=0)
         {
             if (PreviewMode) return;
-            VisualEvents.Add(new BattleVisualEvent { node=node, actor=actor, target=target, skill=skill, segment=segment, action=ActionSerial,
-                damage=record?.hpLost ?? 0, shield=record?.absorbed ?? 0, calculated=record?.calculated ?? 0, overkill=record?.overkill ?? 0, amount=amount,
+            VisualEvents.Add(new BattleVisualEvent { node=node, actor=actor, target=target, skill=skill, segment=segment, action=ActionSerial, chainSlot=chainSlot,
+                damage=record?.hpLost ?? 0, shield=record?.shieldSpent ?? 0, calculated=record?.calculated ?? 0, overkill=record?.overkill ?? 0, amount=amount,
                 damageIndex=record!=null?Damage.IndexOf(record):-1,eventIndex=VisualEvents.Count,flightFrom=flightFrom??actor,
                 critical=record?.critical ?? false, dodged=record?.dodged ?? false, blocked=record?.blocked ?? false,
                 units=Units.Select(VisualUnitFrame.Capture).ToList() });
@@ -175,18 +189,21 @@ namespace Qiling
         public Combatant Active => Units.Find(x => x.id == ActiveId);
         public bool Finished => !Units.Any(x => x.player && x.Alive) || !Units.Any(x => !x.player && x.Alive);
         public bool Won => Units.Any(x => x.player && x.Alive) && !Units.Any(x => !x.player && x.Alive);
-        public BattleEngine(BattleCatalog data, int seed, DebugLoadout configuration = null)
+        readonly bool lockPreparation;
+        public BattleEngine(BattleCatalog data, int seed, DebugLoadout configuration = null,bool lockPreparation=true)
         {
-            Data = data; Rng = new BattleRandom(seed);
+            Data = data; Rng = new BattleRandom(seed);this.lockPreparation=lockPreparation;
             if (configuration != null) { string error = configuration.Validate(data); if (error != null) throw new ArgumentException(error); loadout = configuration.Copy(); }
         }
         public CardDef Card(string id, DebugLoadout configuration = null)
         {
             var original = Data.Card(id); var entry = (configuration ?? loadout)?.cards.Find(c => c.cardId == id);
-            return new CardDef { id = original.id, skill = original.skill, match = original.match, traits = new List<string>(entry?.traits ?? original.traits) };
+            string skill=string.IsNullOrEmpty(entry?.skill)?original.skill:entry.skill;
+            return new CardDef { id = original.id, skill = skill, match = skill==original.skill?original.match:Data.Skill(skill).match, traits = new List<string>(entry?.traits ?? original.traits) };
         }
         public string ApplyLoadout(DebugLoadout configuration)
         {
+            if(lockPreparation && Replay!=null)return "开战后整备已锁定，请返回选择界面修改并重新开战。";
             if (IsResolving || Active != null && !Active.player && !Finished) return "仅开战前、玩家排谱时或战斗结束后可应用；本次可保存供下次开战使用。";
             string error = configuration.Validate(Data); if (error != null) return error;
             if (configuration.weaponId != Player.title) return "不能应用其他武器的配置。";
@@ -200,7 +217,9 @@ namespace Qiling
             if (loadout != null && loadout.weaponId != w.id) throw new ArgumentException("配置与开战武器不一致");
             loadout = loadout ?? DebugLoadout.Initial(Data, w.id);
             Replay = new BattleReplay { seed = Rng.Seed, encounter = encounter, weaponId = w.id, initial = loadout.Copy() };
-            Units.Add(new Combatant { id = "player", title = w.title, player = true, panel = w.panel.Copy(), hp = w.panel.hp });
+            var panel=w.panel.Copy();foreach(var step in loadout.enhancements)step.Apply(panel);
+            Units.Add(new Combatant { id = "player", title = w.title, player = true, panel = panel, hp = panel.hp });
+            Write($"强化{loadout.enhancements.Count}次；词条预算[{loadout.budget}]，奇物0；"+string.Join("；",loadout.enhancements.Select((s,k)=>$"第{k+1}次 {s.Description()}")));
             int i = 0;
             foreach (var spawn in Data.encounters[encounter].enemies)
             {
@@ -221,6 +240,8 @@ namespace Qiling
             {
                 if (enemies.Any(x => !x.backRow)) enemies.RemoveAll(x => x.backRow);
             }
+            if(skill.target==TargetMode.Enemy && (skill.pattern==Pattern.Single||skill.pattern==Pattern.Multi||skill.pattern==Pattern.Charge))
+            {var taunt=actor.State(EffectKind.Taunt);if(taunt!=null && enemies.Any(u=>u.id==taunt.source))enemies.RemoveAll(u=>u.id!=taunt.source);}
             return enemies;
         }
         public string Validate(Combatant actor, IReadOnlyList<string> cards, string target)
@@ -230,12 +251,14 @@ namespace Qiling
             if (cards.Distinct().Count() != cards.Count) return "同一实体卡不能重复使用。";
             var weapon = Data.weapons.Find(x => x.id == actor.title);
             if (weapon == null || cards.Any(c => !weapon.cards.Contains(c))) return "不能使用其他武器的实体卡。";
-            var skill = Data.Skill(Data.Card(cards[0]).skill);
+            var skill = Data.Skill(Card(cards[0]).skill);
             var legal = LegalTargets(actor, skill);
             if (legal.Count == 0) return "无法施放：没有另一名己方单位。此卡仍可在后续槽位提供词条。";
             if (!legal.Any(x => x.id == target)) return "请选择合法目标（近战优先前排）。";
+            string expanded=ExpandedValidation(actor,skill,legal.Find(u=>u.id==target));if(expanded!=null)return expanded;
             // Unspecified repeat magnitudes must not silently become official stacking rules.
             if (skill.pattern == Pattern.Counter && actor.states.Any(x => x.reaction != null)) return "待定：反击姿态重复处理未确认，请等待原姿态结束。";
+            if(skill.pattern==Pattern.Watch&&actor.states.Any(x=>x.reaction!=null))return "待定：多反应姿态并存/重复尚未确认，请等待原姿态结束。";
             foreach (var e in skill.effects)
             {
                 if (!e.HasDuration || e.stacking || e.kind == EffectKind.Evade || e.kind == EffectKind.CritUp || e.kind == EffectKind.Burn || e.kind == EffectKind.DebuffImmune) continue;
@@ -254,6 +277,7 @@ namespace Qiling
             p.sourceLoadout = (configuration ?? loadout)?.Copy();
             if (skill.pattern == Pattern.Bounce) p.nativeSegments = LegalTargets(actor, skill).Count >= 2 ? 1 + n : 1;
             p.nativeTotal = skill.pattern == Pattern.Bounce ? p.nativeCoefficient + (p.nativeSegments - 1) * skill.bounceCoefficient : p.nativeCoefficient * p.nativeSegments;
+            if(skill.missingHpCoefficient>0){p.nativeCoefficient+=actor.Stat(Attribute.LostHp)/Math.Max(1,actor.panel.hp)*skill.missingHpCoefficient;p.nativeTotal=p.nativeCoefficient*p.nativeSegments;}
             if (skill.damageType == DamageType.Physical) p.physicalPen = skill.penetration.At(n); else p.specialPen = skill.penetration.At(n);
             for (int i = 0; i < cards.Count; i++)
             {
@@ -270,19 +294,19 @@ namespace Qiling
                     var t = Data.Trait(tid); bool matched = BattleMath.Matches(t.match, main.match);
                     string reason = !TraitSupport.Enabled(t) ? TraitSupport.Status(t) + "：" + TraitSupport.Reason(t) : !matched ? "类型不匹配" : null;
                     bool attack = p.nativeCoefficient > 0;
-                    bool amount = skill.effects.Any(e => e.kind == EffectKind.Shield || e.kind == EffectKind.Heal);
+                    bool amount = skill.effects.Any(e => e.kind == EffectKind.Shield || e.kind == EffectKind.Heal)||skill.resourceHeal.At(n)>0;
                     if (reason == null)
                     {
                         switch (t.id)
                         {
                             case "连锁收益": case "连锁蓄势": case "连锁协奏": case "同调": case "交织":
-                                reason = GainActive(t.id,i,x,cards) ? "有效（只放大本卡其他词条）" : "条件未触发，不提供放大"; break;
+                                reason = GainActive(t.id,i,x,cards,p.sourceLoadout) ? "有效（只放大本卡其他词条）" : "条件未触发，不提供放大"; break;
                             case "连锁反应": break; // Already resolved in the isolated pre-pass; never amplified.
                             case "锋锐": if (attack) p.damageUp += z * t.rate; else reason = "无直接伤害字段"; break;
                             case "强化":
                                 if (attack) p.damageUp += z * t.rate;
-                                if (skill.effects.Any(BattleMath.IsFixed)) p.fixedUp += z * .1;
-                                if (!attack && !skill.effects.Any(BattleMath.IsFixed)) reason = "无直接伤害或固定量字段";
+                                if (skill.effects.Any(BattleMath.IsFixed)||skill.resourceHeal.At(n)>0) p.fixedUp += z * .1;
+                                if (!attack && !skill.effects.Any(BattleMath.IsFixed)&&skill.resourceHeal.At(n)<=0) reason = "无直接伤害或固定量字段";
                                 break;
                             case "穿甲": if (attack && skill.damageType == DamageType.Physical) p.physicalPen += z * t.rate; else reason = "无物理伤害字段"; break;
                             case "破魔": if (attack && skill.damageType == DamageType.Special) p.specialPen += z * t.rate; else reason = "无特殊伤害字段"; break;
@@ -302,7 +326,7 @@ namespace Qiling
                             case "灵动": if (attack || amount) p.bonus += actor.Stat(Attribute.Speed) * z * t.rate; else reason = "无伤害/护盾/恢复字段"; break;
                             case "顽强": if (attack || amount) p.bonus += actor.panel.hp * z * t.rate; else reason = "无伤害/护盾/恢复字段"; break;
                             case "深化": if (skill.effects.Any(e => e.stacking)) p.extraStacks += BattleMath.Round(z); else reason = "无可叠层状态字段"; break;
-                            case "增幅": if (skill.effects.Any(e => e.percent && !e.negative) || skill.critBonus.At(n) > 0) p.amplify += z * t.rate; else reason = "无概率/比例/推条字段"; break;
+                            case "增幅": if (skill.effects.Any(e => BattleMath.Amplifiable(e,skill)) || skill.critBonus.At(n) > 0||skill.repeatChance.At(n)>0) p.amplify += z * t.rate; else reason = "无适用概率/属性百分比/减伤/推条字段（不放大吸血或盾伤增伤）"; break;
                             case "延续":
                                 if (skill.HasDuration || skill.effects.Any(e => e.HasDuration))
                                 {
@@ -318,9 +342,18 @@ namespace Qiling
                 }
             }
             p.bypass = BattleMath.Clamp(p.bypass,0,1);
+            ConfigureRapidStages(p, skill, p.currentChains);
             p.crit = BattleMath.Clamp(p.crit + skill.critBonus.At(n) * p.amplify, 0, Data.rules.critCap);
             p.physicalPen = BattleMath.Clamp(p.physicalPen, 0, Data.rules.penetrationCap); p.specialPen = BattleMath.Clamp(p.specialPen, 0, Data.rules.penetrationCap);
             return p;
+        }
+        static void ConfigureRapidStages(ActionPlan plan, SkillDef skill, IEnumerable<int> chains)
+        {
+            if (skill.id != "连射" || plan.chain == 0) return;
+            // The configured base is the first slot's count. Growth begins on the second.
+            plan.nativeSegmentsBySlot = chains.Select(chain => Math.Max(1, (int)skill.segments.At(Math.Max(0, chain - 1)))).ToArray();
+            plan.nativeSegments = plan.nativeSegmentsBySlot.Sum();
+            plan.nativeTotal = plan.nativeCoefficient * plan.nativeSegments;
         }
         string PursuitInheritance(ActionPlan p) => $"追击继承：计算属性[{BattleMath.AttributeName(p.skill.attribute)}]、{p.skill.damageType}伤害与{p.skill.reach}射程；主技能内置穿透{p.skill.penetration.At(p.chain):P2}、内置暴击率加值{p.skill.critBonus.At(p.chain):P2}作用于追击；最终增伤{p.damageUp:P2}、物穿{p.physicalPen:P2}、特穿{p.specialPen:P2}、暴击率{p.crit:P2}、暴击倍率{p.critDamage:F3}。不继承主技能伤害系数/段数、附带状态/控制、词条属性加值或消耗资源加值，不再生成追击。";
         public void Advance(double dt)
@@ -353,6 +386,7 @@ namespace Qiling
                 if (freeze != null && freeze.source == ActiveId) Unfreeze(u);
             }
             Write("开始行动：" + Active.title + "；全场自然跑条暂停");
+            ReleaseCharge(Active);
         }
         public void EnemyAction()
         {
@@ -369,7 +403,7 @@ namespace Qiling
             string error = Validate(Player, cards, target); if (error != null) return error;
             if (IsResolving) return "出招结算中，不能再次确认。";
             Replay.steps.Add(new ReplayStep { kind = "action", action = ActionSerial, cards = cards.ToList(), target = target });
-            Write("排谱：" + string.Join(" → ", cards.Select(id => Data.Skill(Data.Card(id).skill).title)) + "；目标=" + Units.Find(x => x.id == target).title);
+            Write("排谱：" + string.Join(" → ", cards.Select(id => Data.Skill(Card(id).skill).title)) + "；目标=" + Units.Find(x => x.id == target).title);
             IsResolving = true;
             try { Execute(Player, Plan(Player, cards), target); EndAction(Player); return null; }
             finally { IsResolving = false; }
@@ -379,6 +413,10 @@ namespace Qiling
             public string bounceFrom;
             public HashSet<string> reacted = new HashSet<string>(), effects = new HashSet<string>();
             public Dictionary<string, double> pushed = new Dictionary<string, double>();
+            public HashSet<string> stanceTargets=new HashSet<string>();
+            public Combatant actualTarget;
+            public double guardReduction;
+            public int amountTargets=1;
         }
         Combatant RandomTarget(List<Combatant> targets) => targets.Count == 0 ? null : targets[PreviewMode ? 0 : Rng.Index(targets.Count)];
         public void Execute(Combatant actor, ActionPlan plan, string targetId)
@@ -390,6 +428,10 @@ namespace Qiling
             try {
             Write(actor.title + " 施放 " + skill.title + $"，总连锁{plan.chain}；加值{plan.bonus:F2}，增伤{plan.damageUp:P0}");
             foreach (var hint in plan.traitHints) Write(hint);
+            if(skill.pattern==Pattern.Charge&&!plan.releasing)
+            {actor.states.Add(new BattleState{kind=EffectKind.Charge,key=skill.id+":蓄力",source=actor.id,charged=plan,linkedTarget=targetId,appliedAction=ActionSerial});Write("开始蓄力：固定等待下次正常行动；延续不延长等待。"+skill.note);Visual(VisualNode.StateChanged,actor.id,actor.id,skill.id,"蓄力");return;}
+            if(skill.pattern==Pattern.Watch)
+            {actor.states.Add(new BattleState{kind=EffectKind.Watch,key=skill.id+":警戒",source=actor.id,reaction=plan,remaining=plan.Duration(skill.BaseDuration(plan.chain)),appliedAction=ActionSerial});Write("进入警戒："+plan.DurationDescription(skill.BaseDuration(plan.chain)));return;}
             Write($"原生计划{plan.nativeSegments}段/每目标，总系数{plan.nativeTotal:P3}；追击{plan.pursuits.Sum(g => g.count)}段；攻击属性[{BattleMath.AttributeName(skill.attribute)}]={actor.Stat(skill.attribute):F3}；暴击率{plan.crit:P2} 暴击倍率{plan.critDamage:F3}");
             foreach (var g in plan.pursuits) Write("追击组：" + g.Description());
             if (plan.pursuits.Count > 0) Write(PursuitInheritance(plan));
@@ -402,7 +444,7 @@ namespace Qiling
             var legal = LegalTargets(actor, skill); var target = legal.Find(x => x.id == targetId);
             if (target == null) return;
             bool damaging = plan.nativeCoefficient > 0;
-            var nativeTargets = skill.pattern == Pattern.Sweep || skill.target == TargetMode.AllAllies ? new List<Combatant>(legal) : new List<Combatant> { target };
+            var nativeTargets = skill.pattern==Pattern.SplitRanks?SplitTargets(actor,target):skill.pattern == Pattern.Sweep || skill.target == TargetMode.AllAllies || !damaging && (skill.target==TargetMode.AllEnemies||skill.target==TargetMode.FrontRow) ? new List<Combatant>(legal) : new List<Combatant> { target };
             int total = plan.nativeSegments * nativeTargets.Count;
             double allocation = total > 0 ? plan.bonus / total : 0;
             if (damaging) Write($"属性加值分摊：整次{plan.bonus:F3} ÷（实际原生目标{nativeTargets.Count} × 每目标原生段数{plan.nativeSegments}）= {plan.bonus:F3} ÷ {total} = 每段{allocation:F4}（不含追击/落地）。");
@@ -412,90 +454,114 @@ namespace Qiling
                 int consumed = BattleMath.Round(actor.shield * skill.shieldCost); actor.shield -= consumed; resource = consumed * skill.shieldResource;
                 Visual(VisualNode.Shield,actor.id,actor.id,skill.id,"碎盾消耗",amount:-consumed);
                 Write($"碎盾一次消耗{consumed}护盾，原生段资源加值{resource:F2}；追击不复制。");
+                if(skill.resourceHeal.At(plan.chain)>0)HealExpanded(actor,actor,BattleMath.Round(consumed*skill.resourceHeal.At(plan.chain)*(1+plan.fixedUp)+plan.bonus),skill.id,"舍盾按实际消耗值治疗");
             }
-            if (damaging)
+            if (damaging && plan.nativeSegmentsBySlot.Length > 0)
             {
-                foreach (var original in nativeTargets)
-                {
-                    int nativeGroup = ++nextPlaybackGroup;
-                    var current = original;
-                    for (int i = 0; i < plan.nativeSegments && actor.Alive; i++)
-                    {
-                        var available = LegalTargets(actor, skill);
-                        if (skill.pattern == Pattern.Bounce && i > 0)
-                        {
-                            available.RemoveAll(x => x == current); current = RandomTarget(available);
-                            if (current == null) { Write("弹射停止：没有另一名合法目标。"); break; }
-                            Write("弹射换目标 → " + current.title);
-                        }
-                        else if (current == null || !current.Alive || !available.Contains(current))
-                        {
-                            current = RandomTarget(available); if (current == null) break;
-                            Write("死亡转火 → " + current.title + "；重新读取防御");
-                        }
-                        double coeff = skill.pattern == Pattern.Bounce && i > 0 ? skill.bounceCoefficient : plan.nativeCoefficient;
-                        bool hit = Hit(actor, current, plan, coeff, allocation, i == 0 ? resource : 0, i == 0 ? "原生" : skill.pattern == Pattern.Bounce ? "弹射" : "原生", ctx, nativeGroup);
-                        if (hit && current.Alive)
-                        {
-                            foreach (var e in skill.effects.Where(e => e.onHit))
-                            {
-                                string key = current.id + ":" + e.kind;
-                                if (ctx.effects.Add(key)) ApplyEffect(actor, current, plan, e, ctx);
-                            }
-                            if (i == 0 && skill.landingCoefficient > 0 && Data.rules.enableLandingTest && current.Alive)
-                            {
-                                Write($"挑飞落地测试：第二段{skill.landingCoefficient:P2}，独立命中/暴击/格挡/闪避，不模拟碰撞另一敌人；不分配词条加值。");
-                                Hit(actor, current, plan, skill.landingCoefficient, 0, 0, "落地测试", ctx);
-                            }
-                        }
-                    }
-                    target = current;
-                }
-                foreach (var group in plan.pursuits)
-                {
-                    int pursuitGroup = ++nextPlaybackGroup;
-                    for (int i = 0; i < group.count && actor.Alive; i++)
-                    {
-                        legal = LegalTargets(actor, skill);
-                        if (target == null || !target.Alive || !legal.Contains(target))
-                        {
-                            target = RandomTarget(legal); if (target == null) break; Write("追击死亡转火 → " + target.title);
-                        }
-                        Hit(actor, target, plan, group.CoefficientAt(i), 0, 0, $"追击[{group.slot}号位 {i + 1}/{group.count}]", ctx, pursuitGroup);
-                    }
-                }
+                for (int i = 0; i < plan.nativeSegmentsBySlot.Length && actor.Alive; i++)
+                    target = ExecuteDamageStage(actor, plan, target, new[] { target }, ctx, allocation, i == 0 ? resource : 0, i + 1);
             }
-            else foreach (var recipient in nativeTargets) foreach (var e in skill.effects.Where(e => !e.onHit)) ApplyEffect(actor, recipient, plan, e, ctx);
+            else if (damaging)
+                target = ExecuteDamageStage(actor, plan, target, nativeTargets, ctx, allocation, resource);
+            else {ctx.amountTargets=Math.Max(1,nativeTargets.Count);foreach (var recipient in nativeTargets) foreach (var e in skill.effects.Where(e => !e.onHit)) ApplyEffect(actor, recipient, plan, e, ctx);}
             ExecuteMirrors(actor,plan,targetId,ctx);
             } finally { Visual(VisualNode.CastEnd,actor.id,targetId,skill.id,plan.isMirror?"镜像":""); }
         }
-        bool Hit(Combatant actor, Combatant target, ActionPlan plan, double coefficient, double bonus, double resource, string segment, CastContext ctx, int playbackGroup = 0)
+
+        Combatant ExecuteDamageStage(Combatant actor, ActionPlan plan, Combatant target, IEnumerable<Combatant> nativeTargets,
+            CastContext ctx, double allocation, double resource, int slot = 0)
+        {
+            var skill = plan.skill;
+            int segments = slot == 0 ? plan.nativeSegments : plan.nativeSegmentsBySlot[slot - 1];
+            foreach (var original in nativeTargets)
+            {
+                int nativeGroup = ++nextPlaybackGroup;
+                var current = original;
+                int count=segments;
+                for (int i = 0; i < count && actor.Alive; i++)
+                {
+                    var available = skill.pattern==Pattern.SplitRanks?Units.Where(u=>u.Alive&&u.player!=actor.player).ToList():LegalTargets(actor, skill);
+                    if(skill.pattern==Pattern.RandomRepeat||skill.pattern==Pattern.RandomVolley) {current=RandomTarget(available);if(current==null)break;Write("随机原生段实际目标 → "+current.title);}
+                    else if (skill.pattern == Pattern.Bounce && i > 0)
+                    {
+                        available.RemoveAll(x => x == current); current = RandomTarget(available);
+                        if (current == null) { Write("弹射停止：没有另一名合法目标。"); break; }
+                        Write("弹射换目标 → " + current.title);
+                    }
+                    else if (current == null || !current.Alive || !available.Contains(current))
+                    {
+                        current = RandomTarget(available); if (current == null) break;
+                        Write("死亡转火 → " + current.title + "；重新读取防御");
+                    }
+                    double coeff = skill.pattern == Pattern.Bounce && i > 0 ? skill.bounceCoefficient : plan.nativeCoefficient;
+                    bool hit = Hit(actor, current, plan, coeff, skill.pattern==Pattern.RandomRepeat&&i>0?0:allocation, i == 0 ? resource : 0, i == 0 ? "原生" : skill.pattern == Pattern.Bounce ? "弹射" : "原生", ctx, nativeGroup, slot == 0 ? 1 : slot);
+                    var receiver=ctx.actualTarget??current;
+                    if (hit && receiver.Alive)
+                    {
+                        foreach (var e in skill.effects.Where(e => e.onHit))
+                        {
+                            string key = current.id + ":" + e.kind;
+                            if (ctx.effects.Add(key)) ApplyEffect(actor, e.toCaster?actor:receiver, plan, e, ctx);
+                        }
+                        if (i == 0 && skill.landingCoefficient > 0 && Data.rules.enableLandingTest && current.Alive)
+                        {
+                            Write($"挑飞落地测试：第二段{skill.landingCoefficient:P2}，独立命中/暴击/格挡/闪避，不模拟碰撞另一敌人；不分配词条加值。");
+                            Hit(actor, current, plan, skill.landingCoefficient, 0, 0, "落地测试", ctx);
+                        }
+                    }
+                    if(skill.pattern==Pattern.RandomRepeat && !PreviewMode && Rng.Next()<BattleMath.Clamp(skill.repeatChance.At(plan.chain)*(1+plan.amplify),0,Data.rules.repeatCap))count++;
+                }
+                target = current;
+            }
+            if (slot == 0 || slot == plan.nativeSegmentsBySlot.Length)
+                foreach(var effect in skill.effects.Where(e=>!e.onHit&&e.toCaster))ApplyEffect(actor,actor,plan,effect,ctx);
+            foreach (var group in plan.pursuits.Where(group => slot == 0 || group.slot == slot))
+            {
+                int pursuitGroup = ++nextPlaybackGroup;
+                for (int i = 0; i < group.count && actor.Alive; i++)
+                {
+                    var legal = LegalTargets(actor, skill);
+                    if (target == null || !target.Alive || !legal.Contains(target))
+                    {
+                        target = RandomTarget(legal); if (target == null) break; Write("追击死亡转火 → " + target.title);
+                    }
+                    Hit(actor, target, plan, group.CoefficientAt(i), 0, 0, $"追击[{group.slot}号位 {i + 1}/{group.count}]", ctx, pursuitGroup, group.slot);
+                }
+            }
+            return target;
+        }
+        bool Hit(Combatant actor, Combatant target, ActionPlan plan, double coefficient, double bonus, double resource, string segment, CastContext ctx, int playbackGroup = 0, int chainSlot = 1)
         {
             if (!target.Alive) return false;
+            target=GuardReceiver(target,plan,ctx);
             if(plan.isMirror) segment="镜像·"+segment;
-            var record = new DamageRecord { action = ActionSerial, source = actor.id, target = target.id, label = segment, skill = plan.skill.id, mirror=plan.isMirror, bypassRatio=plan.bypass, attackAttribute = actor.Stat(plan.skill.attribute), coefficient = coefficient, bonus = bonus, resource = resource, damageUp = plan.damageUp, critRate = plan.crit, critMultiplier = plan.critDamage, defense = target.Stat(plan.skill.damageType == DamageType.Special ? Attribute.SpecialDefense : Attribute.Defense), penetration = plan.skill.damageType == DamageType.Special ? plan.specialPen : plan.physicalPen };
+            var record = new DamageRecord { action = ActionSerial, source = actor.id, target = target.id, label = segment, skill = plan.skill.id,direct=true,damageType=plan.skill.damageType,reach=plan.skill.reach,shieldMultiplier=1+plan.skill.shieldDamageBonus.At(plan.chain), mirror=plan.isMirror, bypassRatio=plan.bypass, attackAttribute = actor.Stat(plan.skill.attribute), coefficient = coefficient, bonus = bonus, resource = resource, damageUp = plan.damageUp, critRate = plan.crit, critMultiplier = plan.critDamage, defense = target.Stat(plan.skill.damageType == DamageType.Special ? Attribute.SpecialDefense : Attribute.Defense), penetration = plan.skill.damageType == DamageType.Special ? plan.specialPen : plan.physicalPen };
             record.effectiveDefense = record.defense * (1 - record.penetration);
             foreach(var condition in plan.conditionalBonuses) Write($"{segment} 条件词条{condition.id}[{condition.slot}号位/当前连锁{condition.currentChain}] → {target.title} HP{target.hp}/{target.panel.hp}：{(condition.Applies(target)?"生效":"未触发")} 增伤{(condition.Applies(target)?condition.amount:0):P2}");
             int visualStart = VisualEvents.Count;
             try {
-            Visual(VisualNode.Launch,actor.id,target.id,plan.skill.id,segment,flightFrom:plan.skill.pattern==Pattern.Bounce && segment.EndsWith("弹射")?ctx.bounceFrom:actor.id);
+            Visual(VisualNode.Launch,actor.id,target.id,plan.skill.id,segment,
+                flightFrom:plan.skill.pattern==Pattern.Bounce && segment.EndsWith("弹射")?ctx.bounceFrom:actor.id, chainSlot:chainSlot);
             if(plan.skill.pattern==Pattern.Bounce) ctx.bounceFrom=target.id;
             double evade = BattleMath.Clamp(target.Sum(EffectKind.Evade), 0, Data.rules.evadeCap);
             if (!PreviewMode && evade > 0 && Rng.Next() < evade) { Dodges++; record.dodged = true; Damage.Add(record); Visual(VisualNode.Impact,actor.id,target.id,plan.skill.id,segment,record); Write($"{segment} → {target.title} 闪避；不消耗格挡/护盾。"); return false; }
             var block = target.states.Find(s => s.kind == EffectKind.Block && s.value > 0 && (!s.rangedOnly || plan.skill.reach == Reach.Ranged));
-            if (block != null && !PreviewMode)
+            if (block != null && !PreviewMode && !plan.skill.unblockable)
             {
                 block.value--; Blocks++; record.blocked = true; Damage.Add(record); Write($"{segment} → {target.title} 格挡，剩余{block.value}；未命中，无附带效果。");
                 if (block.value <= 0) target.states.Remove(block); Visual(VisualNode.Impact,actor.id,target.id,plan.skill.id,segment,record); React(actor, target, ctx); return false;
             }
             bool critical = !PreviewMode && plan.crit > 0 && Rng.Next() < plan.crit;
             if (critical) Criticals++;
-            var q = BattleMath.Quote(Data.rules, actor, target, plan, coefficient, bonus, resource, critical);
+            var q = BattleMath.Quote(Data.rules, actor, target, plan, coefficient, bonus, resource, critical,ctx.guardReduction);
             record.critical = critical; record.unrounded = q.raw; record.penetration=q.penetration; record.damageUp=q.damageUp; record.effectiveDefense=q.effectiveDefense; record.defense=q.defense;
             if(plan.criticalPen>0) Write($"裂隙：{(critical?"暴击生效":"非暴击不生效")}，对应额外穿透{(critical?plan.criticalPen:0):P2}；最终对应穿透{q.penetration:P2}（共用上限{Data.rules.penetrationCap:P0}）");
             Write($"{segment} → {target.title} 系数{coefficient:P2} 加值{bonus:F2} 资源{resource:F2} 防御{q.defense:F2}→{q.effectiveDefense:F2} {(critical ? "暴击 " : "")}减伤{q.reduction:P0} 伤害{q.damage}（原值{q.raw:F3}）");
             Write($"逐段核对：攻击属性{record.attackAttribute:F3} 穿透{record.penetration:P2} 有效防御{q.effectiveDefense:F3} 增伤{q.damageUp:P2} 暴击率{plan.crit:P2} 倍率{(critical ? plan.critDamage : 1):F3}");
             int actual = ApplyDamage(target, q.damage, segment, record);
+            AfterExpandedHit(actor,target,plan,ctx,actual);
+            target.states.RemoveAll(s=>s.kind==EffectKind.NextReduction);
+            if(!segment.Contains("追击") && plan.skill.lifeSteal.At(plan.chain)>0) HealExpanded(actor,actor,BattleMath.Round(record.hpLost*plan.skill.lifeSteal.At(plan.chain)),plan.skill.id,"汲取实际扣血（增幅不提高吸血比例）");
             var reflect = target.State(EffectKind.Reflect);
             if (reflect != null && actual > 0 && actor.Alive && (target.Alive || Data.rules.reflectAfterDeath))
             {
@@ -516,7 +582,7 @@ namespace Qiling
         }
         void React(Combatant attacker, Combatant defender, CastContext ctx)
         {
-            var stance = defender.states.Find(s => s.reaction != null);
+            var stance = defender.states.Find(s => s.reaction != null&&s.kind==EffectKind.AttackUp);
             if (stance == null || !defender.Alive || !attacker.Alive || ctx.reacted.Contains(defender.id)) return;
             var p = Plan(defender, stance.reaction.sourceCards, null, stance.reaction.sourceLoadout);
             // Counter skill targets self while setting stance; reaction explicitly uses melee enemy selection.
@@ -537,7 +603,7 @@ namespace Qiling
                     current = RandomTarget(LegalTargets(defender, melee)); if (current == null) break;
                     Write("反击追击死亡转火 → " + current.title);
                 }
-                Hit(defender, current, p, g.CoefficientAt(i), 0, 0, $"反击追击[{g.slot}号位 {i + 1}/{g.count}]", ctx, pursuitGroup);
+                Hit(defender, current, p, g.CoefficientAt(i), 0, 0, $"反击追击[{g.slot}号位 {i + 1}/{g.count}]", ctx, pursuitGroup, g.slot);
             }
         }
         }
@@ -546,8 +612,17 @@ namespace Qiling
             amount = Math.Max(0, amount);
             record = record ?? new DamageRecord { action = ActionSerial, target = target.id, label = label, source = "状态/间接" };
             record.bypass = BattleMath.Round(amount * BattleMath.Clamp(record.bypassRatio,0,1)); record.bypassHpLost = Math.Min(target.hp,record.bypass);
-            int absorbed = Math.Min(target.shield, amount-record.bypass); target.shield -= absorbed;
+            int remainder=amount-record.bypass,absorbed=0,spent=0,extra=0;
+            bool eligible=target.shieldMode!=ShieldMode.SpecialOnly || record.direct&&record.damageType==DamageType.Special;
+            if(eligible)
+            {
+                if(target.shieldMode==ShieldMode.MeleeEfficient && record.direct&&record.reach==Reach.Melee) {absorbed=Math.Min(remainder,target.shield*2);spent=(int)Math.Ceiling(absorbed*.5);}
+                else if(record.shieldMultiplier>1 && record.direct) {int baseAbsorbed=Math.Min(remainder,(int)Math.Ceiling(target.shield/record.shieldMultiplier));spent=Math.Min(target.shield,BattleMath.Round(baseAbsorbed*record.shieldMultiplier));absorbed=baseAbsorbed;extra=spent-baseAbsorbed;}
+                else {absorbed=Math.Min(target.shield,remainder);spent=absorbed;}
+            }
+            target.shield-=spent;record.shieldSpent=spent;record.shieldExtra=extra;
             int lost = Math.Min(target.hp, amount - absorbed); target.hp -= lost;
+            absorbed+=extra;amount+=extra;
             TotalHpDamage += lost; TotalShieldAbsorbed += absorbed;
             int excess = amount - absorbed - lost; TotalCalculatedDamage += amount; TotalOverkill += excess;
             record.calculated = amount; record.absorbed = absorbed; record.hpLost = lost; record.overkill = excess; Damage.Add(record);
@@ -558,23 +633,26 @@ namespace Qiling
             if (total == null) { total = new TargetDamageSummary { target = target.id }; TargetTotals.Add(total); }
             total.calculated += amount; total.absorbed += absorbed; total.hpLost += lost; total.overkill += excess;
             Write($"{label} → {target.title} 计算伤害{amount} 护盾吸收{absorbed} 实际扣除生命{lost} 过量伤害{excess}；HP {target.hp}/{target.panel.hp} 盾{target.shield}");
+            if(spent!=absorbed||extra>0)Write($"盾点实际消耗{spent}，吸收伤害{absorbed}，额外盾伤{extra}；盾增伤不转移到生命。");
             if (!target.Alive) { Waiting.Remove(target.id); Write(target.title + " 倒下"); }
+            ShockAfterDamage(target,absorbed+lost);
             return absorbed + lost;
         }
         void ApplyEffect(Combatant actor, Combatant target, ActionPlan plan, EffectDef e, CastContext ctx)
         {
             try {
             double value = e.value.At(plan.chain);
-            if (e.percent && !e.negative) value *= 1 + plan.amplify;
+            if (BattleMath.Amplifiable(e,plan.skill)) value *= 1 + plan.amplify;
             if (BattleMath.IsFixed(e)) value *= 1 + plan.fixedUp;
             if (e.stacking) value += plan.extraStacks;
             if (e.kind == EffectKind.Shield || e.kind == EffectKind.Heal)
             {
-                value = actor.Stat(e.attribute) * value + plan.bonus;
+                value = (e.targetAttribute?target:actor).Stat(e.attribute) * value + plan.bonus/Math.Max(1,ctx.amountTargets);
                 if (e.kind == EffectKind.Shield)
                 {
                     int shield = Math.Max(0, BattleMath.Round(value * (1 + target.Sum(EffectKind.ShieldBoost) * .1)));
-                    target.shield += shield; Visual(VisualNode.Shield,actor.id,target.id,plan.skill.id,"获得护盾",amount:shield); Write(target.title + " 获得护盾 " + shield + "，合计" + target.shield);
+                    if(target.shield>0&&target.shieldMode!=plan.skill.shieldMode){Write("限制：混合盾池扣除顺序待定，本次不施加新盾种。");return;}
+                    target.shieldMode=plan.skill.shieldMode;target.shield += shield; Visual(VisualNode.Shield,actor.id,target.id,plan.skill.id,"获得护盾",amount:shield); Write(target.title + " 获得护盾 " + shield + "，合计" + target.shield+"，盾种"+target.shieldMode);
                 }
                 else
                 {
@@ -585,10 +663,12 @@ namespace Qiling
             }
             if (e.kind == EffectKind.Cleanse)
             {
-                var debuffs = target.states.Where(s => s.negative).ToList(); if (!PreviewMode) Rng.Shuffle(debuffs);
-                foreach (var state in debuffs.Take((int)value)) { target.states.Remove(state); Write(target.title + " 移除减益全部层数：" + state.kind); }
+                var debuffs = target.states.Where(s => s.negative&&!s.undispellable).ToList(); if (!PreviewMode) Rng.Shuffle(debuffs);
+                foreach (var state in debuffs.Take((int)value)) { if(state.kind==EffectKind.Freeze)Unfreeze(target);else target.states.Remove(state); Write(target.title + " 移除减益全部层数：" + state.kind); }
                 return;
             }
+            if((e.kind==EffectKind.SpeedDown&&target.Sum(EffectKind.SpeedPercent)!=0)||(e.kind==EffectKind.SpeedPercent&&target.Sum(EffectKind.SpeedDown)!=0)||(e.kind==EffectKind.SpecialAttackDown&&target.State(EffectKind.Weakness)!=null)||(e.kind==EffectKind.Weakness&&target.State(EffectKind.SpecialAttackDown)!=null))
+            {Write("限制：速度增减/虚弱与特攻封锁的组合顺序待定，本次不施加该状态；直接伤害正常。");return;}
             if (e.kind == EffectKind.Push || e.kind == EffectKind.Advance)
             {
                 double used; ctx.pushed.TryGetValue(target.id, out used);
@@ -596,13 +676,17 @@ namespace Qiling
                 Write($"{e.kind}即时行动条：基础{e.value.At(plan.chain):P2}，增幅{plan.amplify:P2}，上限内实际{allowed:P2}；与速度百分比/持续时间分开。");
                 Push(target, (e.kind == EffectKind.Advance ? 1 : -1) * allowed * 100); return;
             }
-            if (e.kind == EffectKind.Guard) { Write("无法施放：没有其他己方单位；守护多单位接口待接入。"); return; }
+            if (e.kind == EffectKind.Guard) {actor.states.Add(new BattleState{kind=e.kind,key=plan.skill.id+":守护",source=actor.id,linkedTarget=target.id,value=value,charges=plan.skill.id=="援护"?plan.chain:int.MaxValue,remaining=plan.Duration(e.BaseDuration(plan.chain)),appliedAction=ActionSerial});Write("守护基本单体转移已生效；"+plan.skill.note);return;}
+            if(e.negative && target.shield>0&&target.shieldMode==ShieldMode.SpecialOnly){Write("抗魔屏障存在：免疫本次减益施加");return;}
+            var immunity=target.State(EffectKind.ImmunityCharges);
+            if(e.negative&&immunity!=null&&immunity.value>0){immunity.value--;if(immunity.value<=0)target.states.Remove(immunity);Write("避厄之风：按本次Effect施加事件消耗1次免疫，剩余"+immunity.value);return;}
             if (e.negative && target.State(EffectKind.DebuffImmune) != null) { Write(target.title + " 免疫减益：" + e.kind); return; }
             if (e.kind == EffectKind.Freeze && target.freezeProtection) { Write(target.title + " 解控保护，免疫冻结"); return; }
             var key = plan.skill.id + ":" + e.kind;
             int basisDuration = e.BaseDuration(plan.chain);
+            if(e.kind==EffectKind.Taunt)basisDuration=1+(plan.chain-1)/3;
             int duration = plan.Duration(basisDuration);
-            if (e.HasDuration) Write(target.title + " " + e.kind + $" 主技能总连锁{plan.chain}，基础持续公式{e.duration}＋{e.durationPerChain}×总连锁；" + plan.DurationDescription(basisDuration));
+            if (e.HasDuration) Write(target.title + " " + e.kind + $" 主技能总连锁{plan.chain}，基础持续公式{e.duration}＋{e.durationPerChain}×总连锁"+(e.durationStepEvery>0?$"＋floor((总连锁−1)/{e.durationStepEvery})":"")+"；" + plan.DurationDescription(basisDuration));
             if (e.kind == EffectKind.SpeedPercent)
                 Write($"速度百分比增益：总连锁{plan.chain}，基础比例{e.value.At(plan.chain):P2} × (1＋增幅{plan.amplify:P2})＝{value:P2}；按(基础速度＋点数增益)×(1＋百分比增益总和)计算，不增加速度点数。");
             // Same status from different sources shares one poison/burn/weakness pool.
@@ -619,7 +703,7 @@ namespace Qiling
             }
             else
             {
-                target.states.Add(new BattleState { kind = e.kind, key = key, source = actor.id, value = value, remaining = duration, appliedAction = ActionSerial, negative = e.negative, rangedOnly = e.rangedOnly, pending = e.pending, note = e.note });
+                target.states.Add(new BattleState { kind = e.kind, key = key, source = actor.id, value = value, remaining = duration,secondaryDuration=plan.Duration(e.secondaryDurationPerChain*plan.chain),undispellable=e.undispellable, appliedAction = ActionSerial, negative = e.negative, rangedOnly = e.rangedOnly, pending = e.pending, note = e.note });
                 Write(target.title + $" 获得{e.kind}：值{value:F2} 持续{duration}" + (e.pending ? " 【待定：仅记录】" : ""));
             }
             if (e.kind == EffectKind.SpeedPercent) Write(target.title + $" 速度面板：基础{target.panel.speed:F3}，点数增益{target.Sum(EffectKind.SpeedUp):F3}，百分比增益总和{target.Sum(EffectKind.SpeedPercent):P2} → 实际速度{target.Stat(Attribute.Speed):F3}");
@@ -656,6 +740,7 @@ namespace Qiling
                 s.remaining--; Write(actor.title + " 状态计时 " + s.key + $"：持有者[{actor.id}]行动结束 {before}→{s.remaining}回合");
                 if (s.remaining == 0) { actor.states.Remove(s); Write(actor.title + " 状态解除 " + s.key); }
             }
+            if(!actor.player)WatchEnemyEnd(actor);
             actor.actions++; actor.progress = actor.selfProgress; actor.selfProgress = 0; actor.freezeProtection = false;
             if (!actor.player && actor.Alive)
             {
@@ -683,7 +768,7 @@ namespace Qiling
         public string Intent(Combatant u)
         {
             if (u.player) return ActiveId == u.id ? "排谱中（全场暂停）" : "等待自然跑条";
-            var m = Data.monsters.Find(x => x.id == u.monsterId); var phase = m.phases[u.phase]; return phase.title + " / 下次：" + phase.skill;
+            var m = Data.monsters.Find(x => x.id == u.monsterId); var phase = m.phases[u.phase]; return phase.title + " / 下次：" + Data.Skill(phase.skill).title;
         }
         public string Preview(IReadOnlyList<string> cards, string target)
         {
@@ -691,9 +776,11 @@ namespace Qiling
             var plan = Plan(Player, cards); string validation = Validate(Player, cards, target);
             var clone = new BattleEngine(Data, Rng.Seed, loadout) { PreviewMode = true, ActiveId = ActiveId, ActionSerial = ActionSerial, Units = Units.Select(x => x.Copy()).ToList() };
             var before = clone.Units.ToDictionary(x => x.id, x => x.hp);
-            if (validation == null) clone.Execute(clone.Player, clone.Plan(clone.Player, cards), target);
+            if (validation == null) {var sample=clone.Plan(clone.Player,cards);sample.releasing=sample.skill.pattern==Pattern.Charge;clone.Execute(clone.Player,sample,target);}
             var lines = new List<string> { $"主技能：{plan.skill.title}  总连锁：{plan.chain} / 5", "示例口径：不暴击、不闪避、不格挡；计入护盾。随机弹射/死亡转火仅示例，不保证伤害。预览不消耗正式随机数。", plan.skill.description, $"攻击属性[{BattleMath.AttributeName(plan.skill.attribute)}]={Player.Stat(plan.skill.attribute):F3}\n原生计划：{plan.nativeSegments}段/每目标；单目标总系数{plan.nativeTotal:P3}；属性加值整次{plan.bonus:F3}\n追击合计{plan.pursuits.Sum(g => g.count)}段", $"增伤+{plan.damageUp:P2} 物穿{plan.physicalPen:P2} 特穿{plan.specialPen:P2} 暴击率{plan.crit:P2} / 暴击倍率{plan.critDamage:F3}", string.Join("\n", plan.traitHints) };
             double ordinaryPen=plan.skill.damageType==DamageType.Special?plan.specialPen:plan.physicalPen;
+            if(plan.skill.pattern==Pattern.Charge)lines.Add("蓄力本次只准备、即时伤害0；下方为假定当前面板不变的下次释放示例，不预测未来属性、状态与目标变化。"+plan.skill.note);
+            if(plan.skill.pattern==Pattern.RandomRepeat)lines.Add($"乱射示例仅首个必定段；续射概率{BattleMath.Clamp(plan.skill.repeatChance.At(plan.chain)*(1+plan.amplify),0,Data.rules.repeatCap):P2}，正式无硬箭数上限；随机续射不保证收益。");
             foreach (int basis in plan.skill.effects.Where(e => e.HasDuration).Select(e => e.BaseDuration(plan.chain)).Concat(plan.skill.HasDuration ? new[]{plan.skill.BaseDuration(plan.chain)} : Array.Empty<int>()).Distinct())
                 lines.Add(plan.DurationDescription(basis));
             if (plan.skill.landingCoefficient > 0) lines.Add($"落地追加段（不含在上方原生计划系数中）：{(Data.rules.enableLandingTest ? "开启" : "关闭")}，系数{plan.skill.landingCoefficient:P2}；首段命中且目标存活时独立结算一次，不提高首段系数补偿；碰撞另一个敌人的交互仍待定。");
@@ -715,7 +802,7 @@ namespace Qiling
                 lines.AddRange(clone.Log.Where(s => s.Contains("转火") || s.Contains("分摊") || s.Contains("条件词条") || s.Contains("贯通：") || s.Contains("镜像")));
             }
             lines.Add("预览共用正式计算器；按不暴击、不闪避、不格挡示例，计入护盾与当前防御/减伤。随机弹射/死亡转火仅取首个合法目标示例，反击按该示例模拟；实际命中、暴击与转火独立判定，不保证上述扣血。预览不消耗战斗随机数。");
-            if (!string.IsNullOrEmpty(plan.skill.note)) lines.Add(plan.skill.note);
+            if (!string.IsNullOrEmpty(SkillSupport.Limits(plan.skill))) lines.Add(SkillSupport.Limits(plan.skill));
             return string.Join("\n\n", lines);
         }
         public string DamageSummary() => TargetTotals.Count == 0 ? "尚无伤害记录。" : string.Join("\n", TargetTotals.Select(s => $"{Units.Find(u => u.id == s.target)?.title} [{s.target}]：计算伤害{s.calculated} / 护盾吸收{s.absorbed} / 实际扣除生命{s.hpLost} / 过量伤害{s.overkill}"));

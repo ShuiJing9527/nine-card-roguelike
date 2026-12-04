@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-29 01:18:08Z" end-time="2026-10-29 01:18:50Z" duration="41.7807303">
+  <test-suite type="TestSuite" id="1000" name="nine-card-roguelike" fullname="nine-card-roguelike" runstate="Runnable" testcasecount="132" result="Passed" start-time="2026-10-29 01:18:08Z" end-time="2026-10-29 01:18:50Z" duration="41.780730" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1149" name="Qiling.Tests.EditMode.dll" fullname="C:/YY/Card/nine-card-roguelike/Validation/FixedBuildSandbox/UnityProject/Library/ScriptAssemblies/Qiling.Tests.EditMode.dll" runstate="Runnable" testcasecount="132" result="Passed" start-time="2026-10-29 01:18:08Z" end-time="2026-10-29 01:18:50Z" duration="41.770685" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18484" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1150" name="Qiling" fullname="Qiling" runstate="Runnable" testcasecount="132" result="Passed" start-time="2026-10-29 01:18:08Z" end-time="2026-10-29 01:18:50Z" duration="41.766580" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1151" name="Tests" fullname="Qiling.Tests" runstate="Runnable" testcasecount="132" result="Passed" start-time="2026-10-29 01:18:08Z" end-time="2026-10-29 01:18:50Z" duration="41.762768" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1133" name="FixedBuildStrategyTests" fullname="Qiling.Tests.FixedBuildStrategyTests" classname="Qiling.Tests.FixedBuildStrategyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-29 01:18:08Z" end-time="2026-10-29 01:18:50Z" duration="41.757900" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1135" name="ConfirmedCounterNameAndIndirectDefenseShieldHealingLinksAreReal" fullname="Qiling.Tests.FixedBuildStrategyTests.ConfirmedCounterNameAndIndirectDefenseShieldHealingLinksAreReal" methodname="ConfirmedCounterNameAndIndirectDefenseShieldHealingLinksAreReal" classname="Qiling.Tests.FixedBuildStrategyTests" runstate="Runnable" seed="629656537" result="Passed" start-time="2026-10-29 01:18:08Z" end-time="2026-10-29 01:18:09Z" duration="0.261698" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1134" name="LegalFixedNineCardBuildsCompareStrategiesRealEncountersAndDurableTargets" fullname="Qiling.Tests.FixedBuildStrategyTests.LegalFixedNineCardBuildsCompareStrategiesRealEncountersAndDurableTargets" methodname="LegalFixedNineCardBuildsCompareStrategiesRealEncountersAndDurableTargets" classname="Qiling.Tests.FixedBuildStrategyTests" runstate="Runnable" seed="1919865280" result="Passed" start-time="2026-10-29 01:18:09Z" end-time="2026-10-29 01:18:48Z" duration="38.955753" asserts="0">
+              <properties>
+                <property name="Timeout" value="900000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Trials=2400; fixed configs=36; output=C:/YY/Card/nine-card-roguelike/Validation/FixedBuildStrategies/confirm
+]]></output>
+            </test-case>
+            <test-case id="1136" name="SpearAttackAndSpeedContributionsAreSeparatedOnResearchCopiesOnly" fullname="Qiling.Tests.FixedBuildStrategyTests.SpearAttackAndSpeedContributionsAreSeparatedOnResearchCopiesOnly" methodname="SpearAttackAndSpeedContributionsAreSeparatedOnResearchCopiesOnly" classname="Qiling.Tests.FixedBuildStrategyTests" runstate="Runnable" seed="470418919" result="Passed" start-time="2026-10-29 01:18:48Z" end-time="2026-10-29 01:18:50Z" duration="2.524779" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/student/AppData/LocalLow/DefaultCompany/nine-card-roguelike\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

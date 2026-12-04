@@ -1,0 +1,209 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 312b60917fed0c84bb79e3c0501b5273, type: 3}
+  m_Name: PiercingMotion
+  m_EditorClassIdentifier: 
+  attackState: Attack
+  hitState: Hit
+  deathState: Death
+  idleState: Idle
+  attackClip: {fileID: 0}
+  hitClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  windup: 0.69
+  travel: 0.18
+  hitDuration: 0.12
+  recovery: 0.31
+  deathDuration: 0.32
+  effectLifetime: 0.35
+  segmentInterval: 0.07
+  projectileSpeed: 23
+  minimumTravel: 0.27
+  maximumTravel: 0.43
+  simultaneousSegments: 0
+  segmentsPerBatch: 8
+  batchInterval: 0.065
+  sequentialTimingScale: 0.72
+  batchProjectileSpacing: 0.1
+  meleeProjectile: 0
+  alignProjectileToScreenPath: 1
+  moveCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  projectileCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  segmentMotionDistance: 0.06
+  segmentSwing: 5
+  attackSwing: -7
+  lungeDistance: -0.06
+  hitDistance: 0.11
+  hitScale: 0.9
+  projectileArc: 0
+  windupSquash: 0.065
+  landingSquash: 0
+  hopHeight: 0
+  hopStopDistance: 1.25
+  landingEffect: {fileID: 0}
+  deathEffect: {fileID: 1001, guid: feb203fc058e500fad1c9425e525aff3, type: 3}
+  followupDraw: 0.2
+  paperVolley: 0
+  volleyInterval: 0.08
+  minimumVolleyInterval: 0.035
+  volleyWindow: 0.64
+  fanSpread: 0.65
+  fanEffect: {fileID: 0}
+  absorbEffect: {fileID: 0}
+  poisonTickEffect: {fileID: 0}
+  absorbSound: {fileID: 0}
+  poisonTickSound: {fileID: 0}
+  castAnchor: 0
+  hopDiveStretch: 0
+  stompHeight: 0
+  stompLiftTime: 0
+  stompHoldTime: 0
+  stompDropTime: 0
+  phaseCharge: 0
+  launchEffect: {fileID: 0}
+  frameWindup: heavy
+  frameRelease: loose-heavy
+  frameRecovery: lower
+  contactHold: 0
+  contactSettle: 0
+  returnHopHeight: 0
+  returnSettle: 0
+  contactStretch: 0
+  groundedPushTime: 0
+  groundedPushDistance: 0
+  groundedPushStretch: 0
+  projectileTint: {r: 1, g: 1, b: 1, a: 1}
+  impactTint: {r: 1, g: 1, b: 1, a: 1}
+  projectileScale: {x: 1, y: 1, z: 1}
+  effectScale: {x: 1, y: 1, z: 1}
+  projectileRotation: {x: 0, y: 0, z: 0}
+  deathScale: {x: 0, y: 0, z: 0}
+  hitShakeFrequency: 19
+  hitCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  healTint: {r: 0.3, g: 1, b: 0.5, a: 1}
+  shieldTint: {r: 0.3, g: 0.75, b: 1, a: 1}
+  dodgeTint: {r: 0.75, g: 0.85, b: 1, a: 1}
+  blockTint: {r: 0.6, g: 0.8, b: 1, a: 1}
+  healEffect: {fileID: 0}
+  shieldEffect: {fileID: 0}
+  dodgeEffect: {fileID: 0}
+  blockEffect: {fileID: 695308245672521271, guid: 4663d43b314f1cf4487956aedd072ee9, type: 3}
+  healSound: {fileID: 0}
+  shieldSound: {fileID: 0}
+  dodgeSound: {fileID: 0}
+  blockSound: {fileID: 8300000, guid: 43d9ded9786352b44b7341d620790b19, type: 3}
+  placeholderProjectile: {r: 1, g: 0.75, b: 0.3, a: 1}
+  hitTint: {r: 1, g: 0.79, b: 0.57, a: 1}
+  castEffect: {fileID: 0}
+  projectile: {fileID: 2750165717735568414, guid: 7341b355c9c138944820b1adfa54509f, type: 3}
+  impactEffect: {fileID: 7129309626336873671, guid: 60199a841b1790e46b26989e588ffb4f, type: 3}
+  endEffect: {fileID: 0}
+  castSound: {fileID: 8300000, guid: 53b9bf3ad69c9b54f8d686de8eee9477, type: 3}
+  launchSound: {fileID: 8300000, guid: 5d27120f0e2de4046819527b9b3273a9, type: 3}
+  impactSound: {fileID: 8300000, guid: 1934d3804fc7e534191997fb21bdbd90, type: 3}
+  endSound: {fileID: 0}
+  volume: 0.7
+  shakeAmplitude: 0
+  shakeDuration: 0.08
+  shakeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

@@ -25,7 +25,7 @@ put('扰乱射击',1,effects=[eff('Push',p=.05,onHit=True,percent=True)])
 put('鹰眼校准',effects=[eff('AttackUp',p=1,duration=2)])
 put('劈山斩',4,.15)
 put('横扫千军',1.35,.15,pattern='Sweep')
-put('迎击架势',2,.15,pattern='Counter',duration=1)
+put('招架反击',2,.15,pattern='Counter',duration=1)
 put('架剑防御',effects=[eff('Shield',1.5,.2,attribute='Defense'),eff('Block',1,duration=1)])
 put('重整旗鼓',effects=[eff('Heal',.2,.08,attribute='LostHp')])
 put('破缚',effects=[eff('Cleanse',p=1),eff('Block',1,duration=1)])
@@ -71,9 +71,9 @@ for row in sheet('12'):
 for row in sheet('13'):
  c=cells(row)
  if not c.get('B','').isdigit(): continue
- name=c['C']; s=S[name]; s.update(description=c['G'],damageType=damage[c['D']],reach=reach[c['E']])
+ name='招架反击' if c['C']=='迎击架势' else c['C']; s=S[name]; s.update(description=c['G'],damageType=damage[c['D']],reach=reach[c['E']])
  s['target']='OtherAlly' if name=='挺身守护' else 'Ally' if name in targetAlly else 'FrontRow' if name in ['横扫千军','压阵'] else 'AllEnemies' if s['pattern']=='Sweep' else 'Enemy' if s['coefficient']['basis'] or name in enemyChange else 'Self'
- if name=='迎击架势': s['target']='Self'
+ if name=='招架反击': s['target']='Self'
  card=dict(id=c['A']+'_'+c['B'],skill=name,match=match[c['F']],traits=[c['H']]); cards.append(card)
  next(w for w in weapons if w['id']==c['A'])['cards'].append(card['id'])
 S['迅攻架势']['description']='自身物攻提高 总连锁数点；速度提高 总连锁数×3%，持续2回合。物攻为固定点数，速度为百分比增益。'
@@ -120,5 +120,7 @@ def encode(x):
 out=encode(out)
 from chain_growth_rules import apply_confirmed_growth
 apply_confirmed_growth(out)
+from expanded_rules import build as apply_expanded_skills
+apply_expanded_skills(out)
 (ROOT/'nine-card-roguelike/Assets/Data/InitialRules.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
 print('Generated',len(weapons),'weapons',len(cards),'cards',len(S),'skills',len(traits),'traits')

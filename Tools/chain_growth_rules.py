@@ -20,6 +20,12 @@ def extension_buffs():
             for name,target,effects,description in entries]
 
 def apply_confirmed_growth(data):
+    for skill in data['skills']:
+        if skill['id']=='迎击架势': skill['id']='招架反击'; skill['title']='招架反击'
+        for field in ('description','note'):
+            if skill.get(field): skill[field]=skill[field].replace('迎击架势','招架反击')
+    for card in data['cards']:
+        if card['skill']=='迎击架势': card['skill']='招架反击'
     for extension in extension_buffs():
         if not any(s['id']==extension['id'] for s in data['skills']): data['skills'].append(extension)
     for skill in data['skills']:
@@ -86,6 +92,9 @@ def migrate(root):
         note=next(t['note'] for t in data['traits'] if t['id']=='延续')
         updated=re.sub(r'    note:.*?(?=\n    \w|\Z)',lambda m:'    note: '+quote(note),block,flags=re.S)
         text=text.replace(block,updated)
+    old=''.join('\\u%04X'%ord(c) for c in '迎击架势')
+    new=''.join('\\u%04X'%ord(c) for c in '招架反击')
+    text=text.replace(old,new).replace('迎击架势','招架反击')
     path.write_text(text,encoding='utf-8')
 
 if __name__=='__main__': migrate(Path(__file__).resolve().parents[1])

@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ff2216e8d7447e99594cc08396cb366, type: 3}
+  m_Name: LightSpiritActions
+  m_EditorClassIdentifier: 
+  strips:
+  - key: idle
+    frames:
+    - sprite: {fileID: 21300000, guid: f6609b4053f8467a80a0adb6433adb4f, type: 3}
+      seconds: 0.25
+    - sprite: {fileID: 21300000, guid: 1ad66680300b4fccac54a088e4b5f9b7, type: 3}
+      seconds: 0.166666667
+    - sprite: {fileID: 21300000, guid: 7b6c89e5381448d687ff4bc41382b4fc, type: 3}
+      seconds: 0.208333333
+    - sprite: {fileID: 21300000, guid: 40165c2ff5ba413f88d6e1e8d3cad879, type: 3}
+      seconds: 0.25
+    - sprite: {fileID: 21300000, guid: 04c99700cc7140ccbc4eb5f71806c064, type: 3}
+      seconds: 0.208333333
+    - sprite: {fileID: 21300000, guid: 6ca77a5a2cc74869a6be4d684c6eed7c, type: 3}
+      seconds: 0.25
+  - key: attack
+    frames:
+    - sprite: {fileID: 21300000, guid: 6d0c905baae04db59b18d269c8ec8165, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: 74016fb4cb9c4c80a6b95230715c5434, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: 97d97429aff1452b897e5de864b34164, type: 3}
+      seconds: 0.166666667
+    - sprite: {fileID: 21300000, guid: 8bb77e7f86534744b38b75b9a8092cb3, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 4eb34f2db46e4aa1adc3c02a277b720e, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: df351b169f9d4a3d9c487340e1d1a4d6, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 3999a6688a474dcd9aa1b567d96d8d8e, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 73eced55d50b4562badbe720888ee583, type: 3}
+      seconds: 0.208333333
+    launchPoint: {x: 1.418919, y: 1.081081}
+    releaseTime: 0.416666667
+  - key: hit
+    frames:
+    - sprite: {fileID: 21300000, guid: 87659ed77c6b41cea7885b2f520b4447, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 5031cbb00249413192cb4da8963a66ba, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: a446dd2abcb94e139e8df9ed09d52d0c, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: ce323196f5a04b248d6d63aebc56293a, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: 3c031a7b0a374d2db6d9acb8bc5838e9, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 0c72d19f459944d7bad96cd7ee327a54, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 385bf6989c8a4224a34bd9db97e34341, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 4bd5d5f1b9b14745ad9ee59cdf26454e, type: 3}
+      seconds: 0.166666667
+  - key: defeat
+    frames:
+    - sprite: {fileID: 21300000, guid: 224c83bd2b5a46d8ac52d86b58bbaceb, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: 5684d75ed016466b89da70f2da6e83d7, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: 862a5b6c7e264cf1b871d0f60af8c08a, type: 3}
+      seconds: 0.166666667
+    - sprite: {fileID: 21300000, guid: d285d8e3b0d0455f959ebd5c2060bc51, type: 3}
+      seconds: 0.208333333
+    - sprite: {fileID: 21300000, guid: a5880c0c70b745829b93b6e55d8e6b23, type: 3}
+      seconds: 0.208333333
+    - sprite: {fileID: 21300000, guid: 3560a985c72e4f10aeeb0399800a6d8a, type: 3}
+      seconds: 0.5
+    holdFinal: 1
+  - key: buff
+    frames:
+    - sprite: {fileID: 21300000, guid: 49e377fb3d56449b98cd6aeb58e79f9f, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: a3c5d877639246f19b4316a65606c20a, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: ace48254340042babd8278da087de603, type: 3}
+      seconds: 0.166666667
+    - sprite: {fileID: 21300000, guid: 24db48c0c1454568b349bc987bae3bd7, type: 3}
+      seconds: 0.208333333
+    - sprite: {fileID: 21300000, guid: 0bd525dbd1ca4478a2e64c952f19c429, type: 3}
+      seconds: 0.166666667
+    - sprite: {fileID: 21300000, guid: a4e86f8427b34f60b780cbd1e535338d, type: 3}
+      seconds: 0.166666667
+  - key: dodge
+    frames:
+    - sprite: {fileID: 21300000, guid: 4d60327ebfc5435fb98c8d77cf007c87, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 4323ece2604243f1a91dbe7c9eac925b, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 7eea16a440804b7192e0b545ddb18d7b, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 87ea6c5738644132832b22bf3916f13e, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 3af7f4e029e841d8a73b5810b43406ae, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: 6ee5246acff54f9d916beb2dd865e12d, type: 3}
+      seconds: 0.0833333333
+    - sprite: {fileID: 21300000, guid: e7774d9b729f4d45b2715ac1a50ee63f, type: 3}
+      seconds: 0.166666667
+  - key: guard
+    frames:
+    - sprite: {fileID: 21300000, guid: 8e65036b7e614ba0bb01f30a6a494942, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: d21a7defc5304aa2841ffec45751aceb, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: 680946f01a544434baec3bfdddf8f10a, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: 79ae45def95f4639a96eba9822078e7f, type: 3}
+      seconds: 0.166666667
+    - sprite: {fileID: 21300000, guid: 6565b323589e4c2ea4e70a09ca84811c, type: 3}
+      seconds: 0.333333333
+    - sprite: {fileID: 21300000, guid: 56a643ae63e542ccad8cf674232f2ca1, type: 3}
+      seconds: 0.166666667
+    - sprite: {fileID: 21300000, guid: afa1b9c300c341b698ff8b6779ec4730, type: 3}
+      seconds: 0.208333333

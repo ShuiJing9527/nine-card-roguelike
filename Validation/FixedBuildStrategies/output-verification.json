@@ -1,0 +1,16 @@
+{
+  "configs": 80,
+  "trials": 29184,
+  "actions": 100955,
+  "paired_payback_recomputed": 25344,
+  "checks": [
+    "9 unique cards; 1-3 implemented traits per card",
+    "original main skills unchanged; only rule-defined war replacement",
+    "configuration SHA256 matches all trials",
+    "every action uses 5 distinct owned card IDs",
+    "main skill matches actual first card",
+    "actual shield/heal totals match actions",
+    "monotonic damage timelines match final damage",
+    "payback independently recomputed over common observation window"
+  ]
+}

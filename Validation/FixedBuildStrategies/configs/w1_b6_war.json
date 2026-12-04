@@ -1,0 +1,241 @@
+{
+    "id": "w1_b6_war",
+    "weapon": "大剑",
+    "deck": "战意合法替换组",
+    "build": "分工暴击",
+    "hash": "78250c0a35a2b7f6b75a9dbedd76af27ad446d5309564078d4685134d98c6835",
+    "loadout": {
+        "weaponId": "大剑",
+        "cards": [
+            {
+                "cardId": "大剑_1",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "大剑_2",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "大剑_3",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "大剑_4",
+                "traits": [
+                    "强化",
+                    "壁障",
+                    "顽强"
+                ]
+            },
+            {
+                "cardId": "大剑_5",
+                "traits": [
+                    "强化",
+                    "壁障",
+                    "顽强"
+                ]
+            },
+            {
+                "cardId": "大剑_6",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "大剑_7",
+                "traits": [
+                    "强化",
+                    "延续",
+                    "连锁反应"
+                ]
+            },
+            {
+                "cardId": "扩展_大剑_战意",
+                "traits": [
+                    "增幅",
+                    "延续",
+                    "延续"
+                ]
+            },
+            {
+                "cardId": "大剑_9",
+                "traits": [
+                    "强化",
+                    "延续",
+                    "连锁反应"
+                ]
+            }
+        ],
+        "sequence": [],
+        "target": ""
+    },
+    "cards": [
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "大剑_1",
+            "skill": "劈山斩",
+            "match": 0,
+            "traits": [
+                "锋锐"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "大剑_2",
+            "skill": "横扫千军",
+            "match": 0,
+            "traits": [
+                "穿甲"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "大剑_3",
+            "skill": "招架反击",
+            "match": 0,
+            "traits": [
+                "破势"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "大剑_4",
+            "skill": "架剑防御",
+            "match": 1,
+            "traits": [
+                "壁障"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "大剑_5",
+            "skill": "重整旗鼓",
+            "match": 1,
+            "traits": [
+                "顽强"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "大剑_6",
+            "skill": "破缚",
+            "match": 1,
+            "traits": [
+                "延续"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "大剑_7",
+            "skill": "磐石之躯",
+            "match": 2,
+            "traits": [
+                "增幅"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "扩展_大剑_战意",
+            "skill": "战意",
+            "match": 2,
+            "traits": [
+                "破势"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "大剑_9",
+            "skill": "狂战之怒",
+            "match": 2,
+            "traits": [
+                "强化"
+            ]
+        }
+    ]
+}

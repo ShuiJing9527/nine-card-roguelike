@@ -1,0 +1,241 @@
+{
+    "id": "w3_b2_war",
+    "weapon": "长矛",
+    "deck": "战意合法替换组",
+    "build": "全攻双锋",
+    "hash": "4634a3e5ffc6ff8ddd187aeaf10d6f7879bff4900ea8efd20bda7fbd89190465",
+    "loadout": {
+        "weaponId": "长矛",
+        "cards": [
+            {
+                "cardId": "长矛_1",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "长矛_2",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "长矛_3",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "长矛_4",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "长矛_5",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "长矛_6",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "长矛_7",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "扩展_长矛_战意",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "长矛_9",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            }
+        ],
+        "sequence": [],
+        "target": ""
+    },
+    "cards": [
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "长矛_1",
+            "skill": "贯心刺",
+            "match": 0,
+            "traits": [
+                "锋锐"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "长矛_2",
+            "skill": "连环突刺",
+            "match": 0,
+            "traits": [
+                "穿甲"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "长矛_3",
+            "skill": "挑空刺",
+            "match": 0,
+            "traits": [
+                "追击"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "长矛_4",
+            "skill": "旋矛御箭",
+            "match": 1,
+            "traits": [
+                "延续"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "长矛_5",
+            "skill": "调息",
+            "match": 1,
+            "traits": [
+                "灵动"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "长矛_6",
+            "skill": "拒敌架势",
+            "match": 1,
+            "traits": [
+                "待定"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "长矛_7",
+            "skill": "裂伤刺",
+            "match": 2,
+            "traits": [
+                "深化"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "扩展_长矛_战意",
+            "skill": "战意",
+            "match": 2,
+            "traits": [
+                "破势"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "长矛_9",
+            "skill": "迅攻架势",
+            "match": 2,
+            "traits": [
+                "强化"
+            ]
+        }
+    ]
+}

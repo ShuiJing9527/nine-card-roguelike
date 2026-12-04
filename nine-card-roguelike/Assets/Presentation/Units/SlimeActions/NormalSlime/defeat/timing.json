@@ -1,0 +1,40 @@
+{
+  "fps": 24,
+  "canvas": [
+    640,
+    480
+  ],
+  "pivot_bottom_left": [
+    340,
+    85
+  ],
+  "loop": false,
+  "hold_final": true,
+  "frames": [
+    {
+      "png": "defeat_00.png",
+      "start_tick": 0,
+      "hold_ticks": 4
+    },
+    {
+      "png": "defeat_01.png",
+      "start_tick": 4,
+      "hold_ticks": 4
+    },
+    {
+      "png": "defeat_02.png",
+      "start_tick": 8,
+      "hold_ticks": 5
+    },
+    {
+      "png": "defeat_03.png",
+      "start_tick": 13,
+      "hold_ticks": 5
+    },
+    {
+      "png": "defeat_04.png",
+      "start_tick": 18,
+      "hold_ticks": 24
+    }
+  ]
+}

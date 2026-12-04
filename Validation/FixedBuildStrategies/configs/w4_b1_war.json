@@ -1,0 +1,241 @@
+{
+    "id": "w4_b1_war",
+    "weapon": "盾牌",
+    "deck": "战意合法替换组",
+    "build": "全攻连锁",
+    "hash": "e0c27f350c5bab8a7568221c734503bc1861f3e54d66bfb0d81697cb7bce730a",
+    "loadout": {
+        "weaponId": "盾牌",
+        "cards": [
+            {
+                "cardId": "盾牌_1",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "连锁反应"
+                ]
+            },
+            {
+                "cardId": "盾牌_2",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "连锁反应"
+                ]
+            },
+            {
+                "cardId": "盾牌_3",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "连锁反应"
+                ]
+            },
+            {
+                "cardId": "盾牌_4",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "连锁反应"
+                ]
+            },
+            {
+                "cardId": "盾牌_5",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "连锁反应"
+                ]
+            },
+            {
+                "cardId": "盾牌_6",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "连锁反应"
+                ]
+            },
+            {
+                "cardId": "盾牌_7",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "连锁反应"
+                ]
+            },
+            {
+                "cardId": "扩展_盾牌_战意",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "连锁反应"
+                ]
+            },
+            {
+                "cardId": "盾牌_9",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "连锁反应"
+                ]
+            }
+        ],
+        "sequence": [],
+        "target": ""
+    },
+    "cards": [
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "盾牌_1",
+            "skill": "盾击",
+            "match": 0,
+            "traits": [
+                "锋锐"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "盾牌_2",
+            "skill": "回旋飞盾",
+            "match": 0,
+            "traits": [
+                "穿甲"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "盾牌_3",
+            "skill": "碎盾冲击",
+            "match": 0,
+            "traits": [
+                "破势"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "盾牌_4",
+            "skill": "坚盾",
+            "match": 1,
+            "traits": [
+                "壁障"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "盾牌_5",
+            "skill": "挺身守护",
+            "match": 1,
+            "traits": [
+                "增幅"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "盾牌_6",
+            "skill": "护盾治疗",
+            "match": 1,
+            "traits": [
+                "顽强"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "盾牌_7",
+            "skill": "钢铁意志",
+            "match": 2,
+            "traits": [
+                "强化"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "扩展_盾牌_战意",
+            "skill": "战意",
+            "match": 2,
+            "traits": [
+                "破势"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "盾牌_9",
+            "skill": "护盾强化",
+            "match": 2,
+            "traits": [
+                "深化"
+            ]
+        }
+    ]
+}

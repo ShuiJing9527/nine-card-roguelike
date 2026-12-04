@@ -316,6 +316,8 @@ MonoBehaviour:
   clockScale: 5
   enemyActionDelay: 0.8
   backgroundPrefab: {fileID: 0}
+  preparationTemplate: {fileID: 618258912878258399, guid: dca4840700e0ab04b94e39d3e9fd6309, type: 3}
+  trainingConfig: {fileID: 11400000, guid: 9cc387d9180910146bedd891c54343d9, type: 2}
 --- !u!4 &874557714
 Transform:
   m_ObjectHideFlags: 0

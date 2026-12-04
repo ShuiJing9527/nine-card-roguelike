@@ -33,10 +33,13 @@ MonoBehaviour:
   player: {r: 0.26, g: 0.72, b: 0.88, a: 1}
   cardIdle: {r: 0.065, g: 0.12, b: 0.18, a: 1}
   cardSelected: {r: 0.16, g: 0.25, b: 0.3, a: 1}
-  cardFrame: {fileID: 0}
+  cardFrame: {fileID: 21300000, guid: a17eef13d9fc5b15b5b45c439183c00a, type: 3}
   buttonSprite: {fileID: 0}
   panelSprite: {fileID: 0}
   shieldIcon: {fileID: 0}
+  offenseCardArt: {fileID: 21300000, guid: 8d164b6ba9bc5109a3674a0760edafc6, type: 3}
+  survivalCardArt: {fileID: 21300000, guid: e36a8764707a5525a12c6b8e08a4387b, type: 3}
+  statusCardArt: {fileID: 21300000, guid: 0435e0fbde225b1881726d3a5312fe9e, type: 3}
   choiceBorderWidth: 2
   units:
   - id: "\u730E\u5F13"
@@ -275,6 +278,144 @@ MonoBehaviour:
   playerPlaceholder: {fileID: 8004989159151309483, guid: 73bc5f30bc6b2da40a7e0d8faae07261, type: 3}
   enemyPlaceholder: {fileID: 1264214129474091105, guid: 888948e247ef1514c90ff68a98dea42f, type: 3}
   backgroundPrefab: {fileID: 0}
+  firstEncounterBackdrop: {fileID: 1001, guid: 967a8f4530ec54bda73b44a0787cb422, type: 3}
+  daylightStorybook:
+    enabled: 1
+    backdrop: {fileID: 4048621376909266461, guid: 5a149c46287be67479870aa7d070c753, type: 3}
+    hunter: {fileID: 8400022243752616811, guid: 069ade17012c1624aa289047ffb6445a, type: 3}
+    commonSlime: {fileID: 1001, guid: 42d8982344fa44039622e06c8dc2d845, type: 3}
+    prismSlime: {fileID: 1001, guid: 7898da92676c4d8587084a303ecbb918, type: 3}
+    hunterPortrait: {fileID: 0}
+    commonSlimePortrait: {fileID: 0}
+    prismSlimePortrait: {fileID: 0}
+    cardFrame: {fileID: 21300000, guid: 141e18b3090039848a09464b3776cc0d, type: 3}
+    rapidVolley: {fileID: 21300000, guid: 0e4d8d9b2451d8a458f77d3a94548c49, type: 3}
+    mutedPanels: 1
+    paperCards: 1
+    confirmPlate: {fileID: 21300000, guid: 34ff0feae38e4bc41b171dbde1486f10, type: 3}
+    daylight: 1
+    signpost: {fileID: 21300000, guid: 21503b2b85f5f804f9179e7f150c1769, type: 3}
+    railPlate: {fileID: 21300000, guid: 90574e21868322f48ab566498e5954fa, type: 3}
+    slotPlate: {fileID: 21300000, guid: 43ea51ad707d1a04ca697efde4d3a3aa, type: 3}
+    intentPlate: {fileID: 21300000, guid: e4e63dcbc1d1d8b4b86607af43e92fb1, type: 3}
+    healthPlate: {fileID: 21300000, guid: 113b014d5dc8c4d4a9eb202ceb13238c, type: 3}
+    utilityPlate: {fileID: 21300000, guid: 5ef2aa968b00f9045b027f5e4452d671, type: 3}
+    daylightFont: {fileID: 12800000, guid: d6f727bdb729cdc4296a08514cdefdc6, type: 2}
+    cardIllustrations:
+    - id: "\u8FDE\u5C04"
+      icon: {fileID: 21300000, guid: 0e4d8d9b2451d8a458f77d3a94548c49, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: "\u7834\u98CE\u7BAD"
+      icon: {fileID: 21300000, guid: 3c2665c0537a9c749b4cae800fbb6114, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: "\u591A\u91CD\u626B\u5C04"
+      icon: {fileID: 21300000, guid: 575c2ba73f2e3284d8804b4aea74cff5, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: "\u75BE\u98CE\u62A4\u76FE"
+      icon: {fileID: 21300000, guid: 39a27b3534549fb459222c71b02892e5, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: "\u7075\u5DE7\u95EA\u907F"
+      icon: {fileID: 21300000, guid: 1a9997a800fbb2a41b61a899889886e2, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: "\u98CE\u4E4B\u9A71\u6563"
+      icon: {fileID: 21300000, guid: 455abfc335d11bb459a74fffe18734bd, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: "\u6BD2\u7BAD\u77E2"
+      icon: {fileID: 21300000, guid: f41859171de516545881e823dee15d31, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: "\u6270\u4E71\u5C04\u51FB"
+      icon: {fileID: 21300000, guid: dea20fc5e06ef3c46b628c0a4d2737ee, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: "\u9E70\u773C\u6821\u51C6"
+      icon: {fileID: 21300000, guid: 7ecdf2e12b189474b9672d3cdaaa1a7c, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    skillMotions:
+    - id: "\u7834\u98CE\u7BAD"
+      motion: {fileID: 11400000, guid: 78f928ba3883f9a4d888155f2392a9c1, type: 2}
+    - id: "\u591A\u91CD\u626B\u5C04"
+      motion: {fileID: 11400000, guid: 61206c86edf829f47ae9caaf5e45a9fe, type: 2}
+    - id: "\u6BD2\u7BAD\u77E2"
+      motion: {fileID: 11400000, guid: d911c8ed41296e94995b54965e56e3af, type: 2}
+    - id: "\u6270\u4E71\u5C04\u51FB"
+      motion: {fileID: 11400000, guid: 9227deb79a470d244b9e66f3aa7a9618, type: 2}
+    - id: "\u75BE\u98CE\u62A4\u76FE"
+      motion: {fileID: 11400000, guid: 85585ea5fec310045b0a08bd986de6b2, type: 2}
+    - id: "\u7075\u5DE7\u95EA\u907F"
+      motion: {fileID: 11400000, guid: cac5c12f17e4dba40948d3198550ad6e, type: 2}
+    - id: "\u98CE\u4E4B\u9A71\u6563"
+      motion: {fileID: 11400000, guid: d5e3c33b31d28da42aeb1671bdab182c, type: 2}
+    - id: "\u9E70\u773C\u6821\u51C6"
+      motion: {fileID: 11400000, guid: b1ee8221d577485489b85b2fcad09c5d, type: 2}
+    - id: "\u8679\u5149\u51DD\u805A"
+      motion: {fileID: 11400000, guid: d6b06a39c17fe0340bb0dbcb72bc16eb, type: 2}
+    - id: "\u8679\u5149\u55B7\u5C04"
+      motion: {fileID: 11400000, guid: d0005bb25ebef2249baaee2d5b08a6a5, type: 2}
+    - id: "\u8FDE\u5C04"
+      motion: {fileID: 11400000, guid: 20bfe06c50a72024b832ae1169107cf0, type: 2}
+  storybook:
+    enabled: 1
+    mutedPanels: 1
+    paperCards: 1
+    backdrop: {fileID: 1001, guid: 5220349b1aff5efe83b4bff3b64a43f0, type: 3}
+    hunter: {fileID: 1001, guid: e6c2e2ecf83a54abab742d21a87771a6, type: 3}
+    commonSlime: {fileID: 1001, guid: 42d8982344fa44039622e06c8dc2d845, type: 3}
+    prismSlime: {fileID: 1001, guid: 7898da92676c4d8587084a303ecbb918, type: 3}
+    hunterPortrait: {fileID: 21300000, guid: 9364ab2ccee25029bea6dc1b428214cb, type: 3}
+    commonSlimePortrait: {fileID: 21300000, guid: 6d8dc523c66e5b9cb2a067370101196c, type: 3}
+    prismSlimePortrait: {fileID: 21300000, guid: 3516740c0ecd56dc8c344e78a828733e, type: 3}
+    cardFrame: {fileID: 21300000, guid: 5d1bf7301f3f5d7696b02bc9aad03368, type: 3}
+    rapidVolley: {fileID: 21300000, guid: e611dd9828f9513d886ca243ce81fdb9, type: 3}
+    confirmPlate: {fileID: 21300000, guid: 5f6aefaefa6157b0bedc5c43bb82a651, type: 3}
+    cardIllustrations:
+    - id: 连射
+      icon: {fileID: 21300000, guid: e611dd9828f9513d886ca243ce81fdb9, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: 破风箭
+      icon: {fileID: 21300000, guid: b9fdba1e7cfe5455b9128cfec988202a, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: 多重扫射
+      icon: {fileID: 21300000, guid: e650f23a990f5aa7b6db46d235ff134d, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: 疾风护盾
+      icon: {fileID: 21300000, guid: f2ea3a292ce25dad82685005a72ed468, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: 灵巧闪避
+      icon: {fileID: 21300000, guid: 3217c7619c3a592d8ca5c944ae70b37c, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: 风之驱散
+      icon: {fileID: 21300000, guid: 52cb23cf11e953be9cd611895f3fbf9f, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: 毒箭矢
+      icon: {fileID: 21300000, guid: 94a6b9eb295b5454b52415c785c5edc1, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: 扰乱射击
+      icon: {fileID: 21300000, guid: 11214bc8d4bb5ccb80e435ff26c4f015, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    - id: 鹰眼校准
+      icon: {fileID: 21300000, guid: 23fb147fc8ae531084dccb4e11e3a738, type: 3}
+      color: {r: 1, g: 1, b: 1, a: 1}
+    skillMotions:
+    - id: 破风箭
+      motion: {fileID: 11400000, guid: e84ac462a31056caa910cbcde8b39f50, type: 2}
+    - id: 多重扫射
+      motion: {fileID: 11400000, guid: 37950c1b7d2359e3acaafae90cedff31, type: 2}
+    - id: 毒箭矢
+      motion: {fileID: 11400000, guid: 4eab9e34d2c3579cbf371cfb9387aee2, type: 2}
+    - id: 扰乱射击
+      motion: {fileID: 11400000, guid: b1daa53c47de5dc79d0add57f2afc64c, type: 2}
+  usePreviousStorybook: 0
+  previousStorybook:
+    enabled: 1
+    mutedPanels: 1
+    backdrop: {fileID: 1001, guid: 3742a87b33345cf2a9d4cd7e5fb12fb2, type: 3}
+    hunter: {fileID: 1001, guid: cd01714df68f5fc2a93ac48e36e5554e, type: 3}
+    commonSlime: {fileID: 1001, guid: 3a76e5cfa91c53528776dc09db22beaa, type: 3}
+    prismSlime: {fileID: 1001, guid: cc1e5da8024456d2ac36b690cd7943ce, type: 3}
+    hunterPortrait: {fileID: 21300000, guid: f3e5711a3d465862b99ae915d44fde5d, type: 3}
+    commonSlimePortrait: {fileID: 21300000, guid: b7ae286027e95011973fda9399d96570, type: 3}
+    prismSlimePortrait: {fileID: 21300000, guid: 525683f86d29557aafa3a283694e093d, type: 3}
+    cardFrame: {fileID: 21300000, guid: ddfa3f5d367f5f74a7b9c1ffd7e8a437, type: 3}
+    rapidVolley: {fileID: 21300000, guid: c28880b70f1e55ba876989a3554d60f3, type: 3}
   defaultSkill: {fileID: 11400000, guid: c766205298aade643bdaf787f4e28720, type: 2}
   avatarSeparation: 7
   avatarLaneHeight: 44

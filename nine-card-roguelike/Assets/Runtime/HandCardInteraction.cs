@@ -20,18 +20,24 @@ namespace Qiling
         bool raised;
         public bool Raised => raised;
         public string CardId { get; set; }
-        public Vector2 AuthoredPosition { get; private set; }
-        public float AuthoredAngle { get; private set; }
+        Vector2 authoredPosition;
+        float authoredAngle;
+        Vector2? layoutPosition;
+        float? layoutAngle;
+        public Vector2 AuthoredPosition => layoutPosition ?? authoredPosition;
+        public float AuthoredAngle => layoutAngle ?? authoredAngle;
         public float AuthoredBandMin { get; private set; }
         public float AuthoredBandMax { get; private set; }
         bool capturedPose;
-        public void Initialize()
+        public void Initialize(Vector2? positionOverride = null, float? angleOverride = null)
         {
             if (!capturedPose)
             {
-                AuthoredPosition = face.anchoredPosition; AuthoredAngle = Mathf.DeltaAngle(0, angle);
+                authoredPosition = face.anchoredPosition; authoredAngle = Mathf.DeltaAngle(0, angle);
                 AuthoredBandMin = bandMin; AuthoredBandMax = bandMax; baseScale = face.localScale; capturedPose = true;
             }
+            layoutPosition = positionOverride;
+            layoutAngle = angleOverride;
             Arrange(AuthoredPosition, AuthoredAngle, index, AuthoredBandMin, AuthoredBandMax);
         }
         public void CancelInteraction() { pulseActive = false; Restore(); }
@@ -69,7 +75,7 @@ namespace Qiling
         {
             if(face==null) return;
             if(value!=selected) { Play(value?config?.cardAddSound:config?.cardRemoveSound); selected=value; transition=0; pulseActive=true; }
-            var image=face.GetComponent<Image>(); if(image!=null && config!=null) image.color=selected?config.cardSelected:config.cardIdle;
+            var image=face.GetComponent<Image>(); if(image!=null && config!=null) image.color=image.sprite!=null?Color.white:selected?config.cardSelected:config.cardIdle;
         }
         void Play(AudioClip clip) { if(clip!=null) { var audio=GetComponentInParent<BattleDemo>().gameObject.GetOrAdd<AudioSource>(); audio.PlayOneShot(clip); } }
         void Update()

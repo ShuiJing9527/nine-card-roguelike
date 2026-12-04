@@ -1,0 +1,622 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bdd8a2ade6963a4496b2361db271941, type: 3}
+  m_Name: TrainingConfig
+  m_EditorClassIdentifier: 
+  assumptions: "\u6D4B\u8BD5\u5047\u8BBE\uFF1A4/5\u70B9\u540450%\uFF0C\u989D\u5916\u70B9\u5728\u751F\u547D/\u53CC\u653B/\u53CC\u9632/\u901F\u5EA6\u7B49\u6743\uFF1B\u4E0D\u4EE3\u8868\u5DF2\u786E\u5B9A\u6982\u7387\u3002\u8BCD\u6761\u9884\u7B97\u72EC\u7ACB\u4E8E\u5F3A\u5316\u6B21\u6570\uFF0C\u5947\u7269\u4E3A0\u3002\n\u3010\u5E38\u89C4\u5019\u9009\u6863\uFF1A15\u8BCD\u6761\u9884\u7B97\u5047\u8BBE\uFF0C\u83B7\u53D6\u8282\u594F\u672A\u5B9A\uFF1B\u4E0D\u968F\u8BCD\u6761\u9009\u62E9\u81EA\u52A8\u5207\u6362\u654C\u4EBA\u3002\u3011"
+  growth:
+  - weapon: "\u730E\u5F13"
+    seed: 20261000
+    steps:
+    - hp: 0
+      attack: 1
+      specialAttack: 2
+      defense: 0
+      specialDefense: 0
+      speed: 1
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 1
+      speed: 1
+    - hp: 1
+      attack: 2
+      specialAttack: 0
+      defense: 0
+      specialDefense: 0
+      speed: 1
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 1
+      specialDefense: 0
+      speed: 2
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 0
+      specialDefense: 0
+      speed: 3
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 0
+      specialDefense: 2
+      speed: 1
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 1
+      specialDefense: 0
+      speed: 2
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 1
+      speed: 1
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 0
+      specialDefense: 0
+      speed: 2
+    - hp: 0
+      attack: 3
+      specialAttack: 0
+      defense: 0
+      specialDefense: 1
+      speed: 1
+    - hp: 2
+      attack: 2
+      specialAttack: 0
+      defense: 0
+      specialDefense: 0
+      speed: 1
+    - hp: 1
+      attack: 1
+      specialAttack: 1
+      defense: 0
+      specialDefense: 0
+      speed: 1
+    - hp: 0
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 1
+      speed: 1
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 0
+      specialDefense: 0
+      speed: 2
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 1
+      specialDefense: 0
+      speed: 2
+  - weapon: "\u5927\u5251"
+    seed: 20261001
+    steps:
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 1
+      speed: 1
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 1
+    - hp: 0
+      attack: 3
+      specialAttack: 0
+      defense: 2
+      specialDefense: 0
+      speed: 0
+    - hp: 1
+      attack: 2
+      specialAttack: 0
+      defense: 2
+      specialDefense: 0
+      speed: 0
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 1
+      specialDefense: 1
+      speed: 1
+    - hp: 0
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 1
+      speed: 2
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 2
+      specialDefense: 0
+      speed: 0
+    - hp: 0
+      attack: 2
+      specialAttack: 1
+      defense: 2
+      specialDefense: 0
+      speed: 0
+    - hp: 0
+      attack: 1
+      specialAttack: 2
+      defense: 1
+      specialDefense: 0
+      speed: 1
+    - hp: 1
+      attack: 1
+      specialAttack: 1
+      defense: 1
+      specialDefense: 0
+      speed: 0
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 1
+      specialDefense: 2
+      speed: 0
+    - hp: 0
+      attack: 2
+      specialAttack: 0
+      defense: 2
+      specialDefense: 0
+      speed: 1
+    - hp: 1
+      attack: 2
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 0
+    - hp: 0
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 1
+      speed: 1
+    - hp: 0
+      attack: 1
+      specialAttack: 0
+      defense: 3
+      specialDefense: 0
+      speed: 0
+  - weapon: "\u6CD5\u6756"
+    seed: 20261002
+    steps:
+    - hp: 1
+      attack: 0
+      specialAttack: 1
+      defense: 0
+      specialDefense: 1
+      speed: 1
+    - hp: 0
+      attack: 0
+      specialAttack: 1
+      defense: 0
+      specialDefense: 3
+      speed: 0
+    - hp: 2
+      attack: 1
+      specialAttack: 1
+      defense: 0
+      specialDefense: 1
+      speed: 0
+    - hp: 0
+      attack: 0
+      specialAttack: 2
+      defense: 1
+      specialDefense: 1
+      speed: 1
+    - hp: 1
+      attack: 0
+      specialAttack: 1
+      defense: 0
+      specialDefense: 2
+      speed: 0
+    - hp: 1
+      attack: 1
+      specialAttack: 1
+      defense: 0
+      specialDefense: 2
+      speed: 0
+    - hp: 0
+      attack: 0
+      specialAttack: 1
+      defense: 1
+      specialDefense: 1
+      speed: 1
+    - hp: 0
+      attack: 0
+      specialAttack: 1
+      defense: 1
+      specialDefense: 3
+      speed: 0
+    - hp: 1
+      attack: 0
+      specialAttack: 2
+      defense: 1
+      specialDefense: 1
+      speed: 0
+    - hp: 0
+      attack: 0
+      specialAttack: 3
+      defense: 0
+      specialDefense: 1
+      speed: 1
+    - hp: 0
+      attack: 2
+      specialAttack: 1
+      defense: 1
+      specialDefense: 1
+      speed: 0
+    - hp: 1
+      attack: 1
+      specialAttack: 1
+      defense: 1
+      specialDefense: 1
+      speed: 0
+    - hp: 0
+      attack: 1
+      specialAttack: 2
+      defense: 0
+      specialDefense: 1
+      speed: 0
+    - hp: 1
+      attack: 0
+      specialAttack: 1
+      defense: 1
+      specialDefense: 1
+      speed: 0
+    - hp: 0
+      attack: 0
+      specialAttack: 2
+      defense: 1
+      specialDefense: 1
+      speed: 1
+  - weapon: "\u957F\u77DB"
+    seed: 20261003
+    steps:
+    - hp: 0
+      attack: 2
+      specialAttack: 1
+      defense: 1
+      specialDefense: 0
+      speed: 1
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 1
+    - hp: 0
+      attack: 1
+      specialAttack: 2
+      defense: 0
+      specialDefense: 1
+      speed: 1
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 1
+    - hp: 0
+      attack: 2
+      specialAttack: 0
+      defense: 0
+      specialDefense: 1
+      speed: 1
+    - hp: 0
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 2
+    - hp: 1
+      attack: 1
+      specialAttack: 1
+      defense: 0
+      specialDefense: 0
+      speed: 1
+    - hp: 0
+      attack: 1
+      specialAttack: 2
+      defense: 0
+      specialDefense: 1
+      speed: 1
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 0
+      specialDefense: 0
+      speed: 2
+    - hp: 0
+      attack: 2
+      specialAttack: 0
+      defense: 0
+      specialDefense: 0
+      speed: 3
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 0
+      specialDefense: 1
+      speed: 2
+    - hp: 0
+      attack: 2
+      specialAttack: 1
+      defense: 0
+      specialDefense: 0
+      speed: 2
+    - hp: 0
+      attack: 1
+      specialAttack: 1
+      defense: 1
+      specialDefense: 0
+      speed: 1
+    - hp: 0
+      attack: 2
+      specialAttack: 0
+      defense: 0
+      specialDefense: 1
+      speed: 1
+    - hp: 0
+      attack: 2
+      specialAttack: 0
+      defense: 0
+      specialDefense: 0
+      speed: 3
+  - weapon: "\u76FE\u724C"
+    seed: 20261004
+    steps:
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 2
+      specialDefense: 0
+      speed: 0
+    - hp: 1
+      attack: 0
+      specialAttack: 1
+      defense: 3
+      specialDefense: 0
+      speed: 0
+    - hp: 1
+      attack: 0
+      specialAttack: 0
+      defense: 2
+      specialDefense: 1
+      speed: 0
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 1
+    - hp: 1
+      attack: 0
+      specialAttack: 1
+      defense: 2
+      specialDefense: 1
+      speed: 0
+    - hp: 1
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 2
+    - hp: 1
+      attack: 2
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 1
+    - hp: 2
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 0
+    - hp: 1
+      attack: 0
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 2
+    - hp: 1
+      attack: 0
+      specialAttack: 0
+      defense: 2
+      specialDefense: 0
+      speed: 1
+    - hp: 1
+      attack: 0
+      specialAttack: 1
+      defense: 2
+      specialDefense: 0
+      speed: 0
+    - hp: 2
+      attack: 0
+      specialAttack: 1
+      defense: 1
+      specialDefense: 0
+      speed: 1
+    - hp: 2
+      attack: 0
+      specialAttack: 0
+      defense: 2
+      specialDefense: 1
+      speed: 0
+    - hp: 2
+      attack: 1
+      specialAttack: 0
+      defense: 1
+      specialDefense: 0
+      speed: 0
+    - hp: 2
+      attack: 0
+      specialAttack: 2
+      defense: 1
+      specialDefense: 0
+      speed: 0
+  candidates:
+  - level: 0
+    title: "\u5019\u90090\uFF1A\u4FDD\u6301\u539F\u59CB\u9762\u677F"
+    notes: 
+    hp: 60
+    bossHp: 440
+    attack: 6
+    specialAttack: 2
+    defense: 5
+    specialDefense: 3
+    speed: 6
+    bossAttack: 18
+    bossSpecialAttack: 18
+    bossDefense: 15
+    bossSpecialDefense: 15
+    bossSpeed: 5
+    minionCoefficient: 1
+    bossBasicCoefficient: 1
+    bossHeavyCoefficient: 3
+  - level: 5
+    title: "\u5019\u90095\uFF1A\u9B54\u6297\u968F\u4ECE\uFF0B\u76F8\u4F4DBoss"
+    notes: "2026-10-30\u6210\u957F\u6821\u51C6\uFF1A\u539F\u751F\u4E0E\u4E2D\u7B4915\u8BCD\u6761\u9884\u7B97\u4E3A\u5BF9\u7167\u5047\u8BBE\uFF0C\u975E\u83B7\u53D6\u4FDD\u8BC1\u3002\u4FDD\u7559\u53CC\u653B\u3001\u53CC\u9632\u4E0E\u6280\u80FD\u7CFB\u6570\uFF1B\u4E3B\u8981\u538B\u7F29\u751F\u547D\u548C\u8FC7\u5BC6\u884C\u52A8\u3002"
+    hp: 240
+    bossHp: 1200
+    attack: 12
+    specialAttack: 9
+    defense: 8
+    specialDefense: 18
+    speed: 12
+    bossAttack: 20
+    bossSpecialAttack: 19
+    bossDefense: 26
+    bossSpecialDefense: 22
+    bossSpeed: 11
+    minionCoefficient: 1
+    bossBasicCoefficient: 1
+    bossHeavyCoefficient: 3
+  - level: 10
+    title: "\u5019\u900910\uFF1A\u4F4E\u8840\u9AD8\u5A01\u80C1\u968F\u4ECE\uFF0BBoss"
+    notes: "2026-10-30\u6210\u957F\u6821\u51C6\uFF1A\u539F\u751F\u4E0E\u4E2D\u7B4915\u8BCD\u6761\u9884\u7B97\u4E3A\u5BF9\u7167\u5047\u8BBE\uFF0C\u975E\u83B7\u53D6\u4FDD\u8BC1\u3002\u4FDD\u7559\u53CC\u653B\u3001\u53CC\u9632\u4E0E\u6280\u80FD\u7CFB\u6570\uFF1B\u4E3B\u8981\u538B\u7F29\u751F\u547D\u548C\u8FC7\u5BC6\u884C\u52A8\u3002"
+    hp: 360
+    bossHp: 1400
+    attack: 26
+    specialAttack: 20
+    defense: 12
+    specialDefense: 10
+    speed: 19
+    bossAttack: 31
+    bossSpecialAttack: 29
+    bossDefense: 34
+    bossSpecialDefense: 30
+    bossSpeed: 13
+    minionCoefficient: 1.2
+    bossBasicCoefficient: 1
+    bossHeavyCoefficient: 3
+  - level: 15
+    title: "\u5019\u900915\uFF1A\u53CC\u9632\u5206\u5316\u968F\u4ECE\uFF0BBoss"
+    notes: "2026-10-30\u6210\u957F\u6821\u51C6\uFF1A\u539F\u751F\u4E0E\u4E2D\u7B4915\u8BCD\u6761\u9884\u7B97\u4E3A\u5BF9\u7167\u5047\u8BBE\uFF0C\u975E\u83B7\u53D6\u4FDD\u8BC1\u3002\u4FDD\u7559\u53CC\u653B\u3001\u53CC\u9632\u4E0E\u6280\u80FD\u7CFB\u6570\uFF1B\u4E3B\u8981\u538B\u7F29\u751F\u547D\u548C\u8FC7\u5BC6\u884C\u52A8\u3002"
+    hp: 300
+    bossHp: 1500
+    attack: 35
+    specialAttack: 28
+    defense: 30
+    specialDefense: 15
+    speed: 25
+    bossAttack: 42
+    bossSpecialAttack: 40
+    bossDefense: 42
+    bossSpecialDefense: 36
+    bossSpeed: 17
+    minionCoefficient: 1
+    bossBasicCoefficient: 1
+    bossHeavyCoefficient: 3
+  baselinePreserved: 1
+  growthVersion: 2
+  testBuilds:
+  - {fileID: 4900000, guid: 37d2ca41b748d3f41aa9cee009a6ede8, type: 3}
+  - {fileID: 4900000, guid: bc97a234420222f4aadff7b6217b8df0, type: 3}
+  - {fileID: 4900000, guid: 31009614aea5c2f418279ff1d3fc0953, type: 3}
+  - {fileID: 4900000, guid: 3ef954e0def1ce54d8f6c4a8f49f33bb, type: 3}
+  - {fileID: 4900000, guid: 52faa483824e9bd48a0d766e10f32f17, type: 3}
+  - {fileID: 4900000, guid: 8dcac4527975c8e4187450c5c7f17201, type: 3}
+  - {fileID: 4900000, guid: f038ac098dffffd4cb0719ab3bbc9592, type: 3}
+  - {fileID: 4900000, guid: e03b3b0ba7516494da239cb42deac44b, type: 3}
+  - {fileID: 4900000, guid: 5e5c248c63ebc1447835c221558bbc8a, type: 3}
+  - {fileID: 4900000, guid: 51ca6c82ff579c247bb38d177ce7dcc9, type: 3}
+  - {fileID: 4900000, guid: 2af7d1f1a25fcac4ca445ae848ee2715, type: 3}
+  - {fileID: 4900000, guid: 94409acd0b9587c4691acf3586a1dbfb, type: 3}
+  - {fileID: 4900000, guid: 5e25bdc5d79e8c744bf0da7d30c97ef0, type: 3}
+  - {fileID: 4900000, guid: 467eeccacf6747d43ad615bbfa003f27, type: 3}
+  - {fileID: 4900000, guid: 455696437701cba47a7f2524dc5414da, type: 3}
+  - {fileID: 4900000, guid: 8df2ddd7a82c9584dafd06a6453ad2de, type: 3}
+  - {fileID: 4900000, guid: 5d8f105fc7f6ff048a368a5aac01c7c9, type: 3}
+  - {fileID: 4900000, guid: e64957c818c0ed54d820d664cb41d6b5, type: 3}
+  - {fileID: 4900000, guid: 504293102615c4b4fb70e011f6eddae4, type: 3}
+  - {fileID: 4900000, guid: 4f3be7a5259bd4946b4950ec5631de89, type: 3}
+  - {fileID: 4900000, guid: 1373f5e9c80302c49920783545ec2ef0, type: 3}
+  - {fileID: 4900000, guid: 48816bcf9d8fa874c9349afd1f8a9940, type: 3}
+  - {fileID: 4900000, guid: 795be4fdd51bd984ba1c67821056df5b, type: 3}
+  - {fileID: 4900000, guid: 9a8edb5769797ae4abfabcd5813111b1, type: 3}
+  - {fileID: 4900000, guid: da07bc0088cb82b42a02fd066705d54f, type: 3}
+  - {fileID: 4900000, guid: 9b3abdff1da95034a81f6251cd3e7567, type: 3}
+  - {fileID: 4900000, guid: c878d9766be814d4ba61bc93b3414224, type: 3}
+  - {fileID: 4900000, guid: 4ba5b38978eab354084c11893a43e22b, type: 3}
+  - {fileID: 4900000, guid: 1d17ad8f857e7c34d8f1f92cf988d29e, type: 3}
+  - {fileID: 4900000, guid: efbbc86794401a94c90fce4569c76474, type: 3}
+  - {fileID: 4900000, guid: 7b03ce66969f0bf428e3872946c058df, type: 3}
+  - {fileID: 4900000, guid: 80e721306b327724f81c4751e416a1d6, type: 3}
+  - {fileID: 4900000, guid: 0d68104c8c5c35f4ca4251724eb8ac27, type: 3}
+  - {fileID: 4900000, guid: 238b78c2e8dc9084daefc9892486aed3, type: 3}
+  - {fileID: 4900000, guid: a5e5495231a475e499c787a2f7518c69, type: 3}
+  - {fileID: 4900000, guid: 8bef28d85046f1d439a8b4b0e2016ff4, type: 3}
+  - {fileID: 4900000, guid: 8a8b6e1171ea8b64181d4003bcefb2d1, type: 3}
+  - {fileID: 4900000, guid: 33dafc03a14aebd4696c66e9361b800f, type: 3}
+  - {fileID: 4900000, guid: 98f23dabcb10e2740a0c4c3dc020ab03, type: 3}
+  - {fileID: 4900000, guid: d14484efab8360d41acb60dbf5f69420, type: 3}
+  - {fileID: 4900000, guid: 6783850f640034d45b3cf9e2b8aaf33e, type: 3}
+  - {fileID: 4900000, guid: f5ed8b6393a95634f9549fcbd4705ee2, type: 3}
+  - {fileID: 4900000, guid: eb455144d66bc4245a0055495a27e0e4, type: 3}
+  - {fileID: 4900000, guid: 38fab4c4440be2f4b9c3e2e75819493d, type: 3}
+  - {fileID: 4900000, guid: 4ecdc50a74aa52649917495d956070c2, type: 3}
+  - {fileID: 4900000, guid: 9df501b2c220fe140bfdee48ad9462b7, type: 3}
+  - {fileID: 4900000, guid: 7b4be27e2e982b54da6e6cd37ad00456, type: 3}
+  - {fileID: 4900000, guid: 9376d6299a4bf014694e9c82eaaa2120, type: 3}
+  - {fileID: 4900000, guid: 355b71767fd47054b818afdb37cc8065, type: 3}
+  - {fileID: 4900000, guid: 23021a09a5e437a478228e567c901b05, type: 3}
+  - {fileID: 4900000, guid: 6f476afc52031e34e94276bb963d915c, type: 3}
+  - {fileID: 4900000, guid: b54e4ac111508f84da59febe0341ef40, type: 3}
+  - {fileID: 4900000, guid: e8267e5b30dcaa04096089d2a9170cbd, type: 3}
+  - {fileID: 4900000, guid: be7c45e65f5e204438386400f5c75e94, type: 3}
+  - {fileID: 4900000, guid: 55a1f0c9e52a19e44b265d90d2126d65, type: 3}
+  - {fileID: 4900000, guid: 5afd0754adb61894d9d2a5a13642f190, type: 3}
+  - {fileID: 4900000, guid: 7dd8d4dc87b29dd40b55763a2159bf4e, type: 3}
+  - {fileID: 4900000, guid: 40b70ca943c207a45933e6def533aaa8, type: 3}
+  - {fileID: 4900000, guid: c4a223aef2bb64e49b2c077535381d85, type: 3}
+  - {fileID: 4900000, guid: a2b202e9ce8a17d418f7554b210db323, type: 3}
+  - {fileID: 4900000, guid: 630f487f47344a94d803ff3e0ce4134b, type: 3}
+  - {fileID: 4900000, guid: 309618d81497df34497d501422fae6d9, type: 3}
+  - {fileID: 4900000, guid: 59856bae0866db24eb57bb2506752e45, type: 3}
+  - {fileID: 4900000, guid: 118a46ceb2ae9d54cbc40f0fe46fcef1, type: 3}
+  - {fileID: 4900000, guid: 4ebb0d779b9912d4690ce771d5b7f9d8, type: 3}

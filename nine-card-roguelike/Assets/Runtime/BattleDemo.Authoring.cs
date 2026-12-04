@@ -72,15 +72,6 @@ namespace Qiling
                 Icon(row,index++,style?.icon,KindName(state.kind).Substring(0,1),style!=null?style.color:gold);
             }
         }
-        void RefreshTraitIcons(RectTransform row,CardDef card)
-        {
-            if(row==null) return; foreach(Transform child in row) child.gameObject.SetActive(false); int index=0;
-            foreach(var id in card.traits)
-            {
-                var trait=catalog.Trait(id); var style=viewConfig?.traits.Find(s=>s.id==id);
-                Icon(row,index++,trait.icon!=null?trait.icon:style?.icon,trait.title.Substring(0,1),style!=null?style.color:gold);
-            }
-        }
         RectTransform ActionRail => uiPage.transform.Find("Shared Action Rail") as RectTransform;
         RectTransform CreateAuthoredModal(RectTransform page, string title)
         {

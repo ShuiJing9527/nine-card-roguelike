@@ -1,0 +1,45 @@
+{
+  "fps": 24,
+  "canvas": [
+    640,
+    480
+  ],
+  "pivot_bottom_left": [
+    340,
+    85
+  ],
+  "loop": false,
+  "hold_final": false,
+  "frames": [
+    {
+      "png": "attack_00.png",
+      "start_tick": 0,
+      "hold_ticks": 5
+    },
+    {
+      "png": "attack_01.png",
+      "start_tick": 5,
+      "hold_ticks": 8
+    },
+    {
+      "png": "attack_02.png",
+      "start_tick": 13,
+      "hold_ticks": 4
+    },
+    {
+      "png": "attack_03.png",
+      "start_tick": 17,
+      "hold_ticks": 4
+    },
+    {
+      "png": "attack_04.png",
+      "start_tick": 21,
+      "hold_ticks": 7
+    },
+    {
+      "png": "attack_00.png",
+      "start_tick": 28,
+      "hold_ticks": 6
+    }
+  ]
+}

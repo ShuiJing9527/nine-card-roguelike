@@ -1,0 +1,40 @@
+{
+  "fps": 24,
+  "canvas": [
+    640,
+    480
+  ],
+  "pivot_bottom_left": [
+    340,
+    85
+  ],
+  "loop": true,
+  "hold_final": false,
+  "frames": [
+    {
+      "png": "idle_00.png",
+      "start_tick": 0,
+      "hold_ticks": 6
+    },
+    {
+      "png": "idle_01.png",
+      "start_tick": 6,
+      "hold_ticks": 5
+    },
+    {
+      "png": "idle_02.png",
+      "start_tick": 11,
+      "hold_ticks": 5
+    },
+    {
+      "png": "idle_03.png",
+      "start_tick": 16,
+      "hold_ticks": 6
+    },
+    {
+      "png": "idle_02.png",
+      "start_tick": 22,
+      "hold_ticks": 5
+    }
+  ]
+}

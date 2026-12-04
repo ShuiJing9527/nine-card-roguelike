@@ -1,0 +1,8 @@
+{
+  "Assets/Data/BattleCatalog.asset": "ac40f0688fa28fb8f94d563dc7ea2f6b1be3c135642b67bec2ca0a93ac08d54a",
+  "Assets/Data/InitialRules.json": "b66de89b067eecf951a4f1ee4403927a97930ef8c0452273d5c22c3cee5b5f2d",
+  "Assets/Runtime/BattleCatalog.cs": "aba3f39223a6225fb8d16034ce80ff1019ad711d516c19f9292135295f81efc4",
+  "Assets/Runtime/BattleEngine.cs": "ecc4d99a18753521978980e339226876699154459055f2ffb7d2c15164a4dc62",
+  "Assets/Runtime/BattleEngine.Traits.cs": "acb301f4c3b012ad2d07da97643e6116b3ee07d75251254d12c3c7ee1ba3e225",
+  "Assets/Runtime/BattleEngine.Expanded.cs": "d79ea184b0bd53dd83d22e0adae006de8d6dc8c302702e82a31959ebbc61f287"
+}

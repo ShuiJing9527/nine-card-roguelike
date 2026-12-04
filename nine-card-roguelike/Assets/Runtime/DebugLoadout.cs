@@ -6,9 +6,9 @@ namespace Qiling
 {
     [Serializable] public class CardTraits
     {
-        public string cardId;
+        public string cardId,skill;
         public List<string> traits = new List<string>();
-        public CardTraits Copy() => new CardTraits { cardId = cardId, traits = new List<string>(traits) };
+        public CardTraits Copy() => new CardTraits { cardId = cardId,skill=skill, traits = new List<string>(traits) };
     }
     [Serializable] public class DebugLoadout
     {
@@ -16,7 +16,17 @@ namespace Qiling
         public List<CardTraits> cards = new List<CardTraits>();
         public List<string> sequence = new List<string>();
         public string target;
-        public DebugLoadout Copy() => new DebugLoadout { weaponId = weaponId, cards = cards.Select(c => c.Copy()).ToList(), sequence = new List<string>(sequence), target = target };
+        public List<GrowthStep> enhancements=new List<GrowthStep>();
+        public List<string> relics=new List<string>();
+        public string budget="初始原生单词条";
+        public DebugLoadout Copy() => new DebugLoadout { weaponId = weaponId, cards = cards.Select(c => c.Copy()).ToList(), sequence = new List<string>(sequence??new List<string>()), target = target,enhancements=(enhancements??new List<GrowthStep>()).Select(s=>s.Copy()).ToList(),relics=new List<string>(relics??new List<string>()),budget=budget??"旧版未记录预算" };
+        public string Skill(BattleCatalog data,string cardId) => cards.Find(c=>c.cardId==cardId)?.skill is string value && !string.IsNullOrEmpty(value)?value:data.Card(cardId).skill;
+        public string SetSkill(BattleCatalog data,string cardId,string skill)
+        {
+            var definition=data.skills.Find(s=>s.id==skill); if(definition==null || !definition.weapons.Contains(weaponId)) return "该武器不适用此技能";
+            if(cards.Any(c=>c.cardId!=cardId && Skill(data,c.cardId)==skill)) return "同名卡重复编组待定；当前每种主技能限一张。";
+            var card=cards.Find(c=>c.cardId==cardId); if(card==null)return "未知实体卡";card.skill=skill;return null;
+        }
         public static DebugLoadout Initial(BattleCatalog data, string weaponId)
         {
             var weapon = data.weapons.Find(w => w.id == weaponId) ?? throw new ArgumentException("未知武器");
@@ -28,6 +38,7 @@ namespace Qiling
             if (weapon == null || cards == null || cards.Count != 9 || cards.Any(c => c == null) || cards.Select(c => c.cardId).Distinct().Count() != 9 || cards.Any(c => !weapon.cards.Contains(c.cardId))) return "配置必须对应当前武器的九张不同实体卡。";
             foreach (var card in cards)
             {
+                if(!string.IsNullOrEmpty(card.skill) && !data.skills.Any(s=>s.id==card.skill && s.weapons.Contains(weaponId)))return "主技能不适用于本武器："+card.skill;
                 if (card.traits == null || card.traits.Count < 1 || card.traits.Count > 3) return "每张卡必须有1～3条词条。";
                 foreach (var id in card.traits)
                 {
@@ -36,6 +47,8 @@ namespace Qiling
                     if (!TraitSupport.Enabled(trait) && !(trait != null && trait.pending && card.traits.SequenceEqual(data.Card(card.cardId).traits))) return "不能配置词条：" + id + "。" + TraitSupport.Reason(trait);
                 }
             }
+            if(enhancements!=null && (enhancements.Count>15 || enhancements.Any(s=>!s.Valid)))return "成长记录无效；每次须4～5点，生命点按10映射。";
+            if(relics!=null && relics.Count>0)return "本轮未启用奇物，请清空奇物配置。";
             if (sequence == null || sequence.Count > 5 || sequence.Distinct().Count() != sequence.Count || sequence.Any(id => !weapon.cards.Contains(id))) return "排谱必须为该武器的1～5张不同实体卡，或空排谱。";
             return null;
         }
@@ -90,6 +103,7 @@ namespace Qiling
     [Serializable] public class DebugSession
     {
         public int version = 1, selectedWeapon, encounter, seed = 20261020;
+        public bool useCandidateEncounters;
         public List<DebugLoadout> weapons = new List<DebugLoadout>();
         public DebugLoadout ForWeapon(BattleCatalog data, string id)
         {
@@ -124,6 +138,11 @@ namespace Qiling
         public int bypass, bypassHpLost;
         public bool mirror;
         public bool critical, dodged, blocked;
+        public bool direct;
+        public DamageType damageType;
+        public Reach reach;
+        public double shieldMultiplier=1;
+        public int shieldSpent,shieldExtra;
     }
     [Serializable] public class TargetDamageSummary
     {

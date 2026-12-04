@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-30",
+  "unity": "6000.0.66f2",
+  "paired_trials": 10912,
+  "low_budget_verified_trials": 1920,
+  "editmode_passed": 260,
+  "playmode_passed": 5,
+  "builds_preserved": 65,
+  "weapons_and_formulas_preserved": true,
+  "initial_stage_exact_paired_equal": true,
+  "default_candidate_asset": "Assets/Data/TrainingConfig.asset",
+  "low_budget_asset": "Assets/Data/TrainingConfig_LowBudget.asset"
+}

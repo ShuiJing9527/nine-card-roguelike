@@ -1,0 +1,55 @@
+{
+  "action": "defeat",
+  "fps": 24,
+  "size": [
+    720,
+    560
+  ],
+  "pivot_bottom_left": [
+    310,
+    61
+  ],
+  "pivot_normalized": [
+    0.4305555555555556,
+    0.10892857142857143
+  ],
+  "loop": false,
+  "hold_final": true,
+  "events": {
+    "collapse": 3,
+    "settled": 20
+  },
+  "frames": [
+    {
+      "png": "Defeat_00.png",
+      "start_tick": 0,
+      "hold_ticks": 3
+    },
+    {
+      "png": "Defeat_01.png",
+      "start_tick": 3,
+      "hold_ticks": 3
+    },
+    {
+      "png": "Defeat_02.png",
+      "start_tick": 6,
+      "hold_ticks": 4
+    },
+    {
+      "png": "Defeat_03.png",
+      "start_tick": 10,
+      "hold_ticks": 5
+    },
+    {
+      "png": "Defeat_04.png",
+      "start_tick": 15,
+      "hold_ticks": 5
+    },
+    {
+      "png": "Defeat_05.png",
+      "start_tick": 20,
+      "hold_ticks": 12
+    }
+  ],
+  "total_ticks": 32
+}

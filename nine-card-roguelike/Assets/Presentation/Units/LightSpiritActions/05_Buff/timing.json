@@ -1,0 +1,54 @@
+{
+  "action": "buff",
+  "fps": 24,
+  "size": [
+    720,
+    560
+  ],
+  "pivot_bottom_left": [
+    310,
+    61
+  ],
+  "pivot_normalized": [
+    0.4305555555555556,
+    0.10892857142857143
+  ],
+  "loop": false,
+  "hold_final": false,
+  "events": {
+    "applyBuff": 10
+  },
+  "frames": [
+    {
+      "png": "Buff_00.png",
+      "start_tick": 0,
+      "hold_ticks": 3
+    },
+    {
+      "png": "Buff_01.png",
+      "start_tick": 3,
+      "hold_ticks": 3
+    },
+    {
+      "png": "Buff_02.png",
+      "start_tick": 6,
+      "hold_ticks": 4
+    },
+    {
+      "png": "Buff_03.png",
+      "start_tick": 10,
+      "hold_ticks": 5
+    },
+    {
+      "png": "Buff_04.png",
+      "start_tick": 15,
+      "hold_ticks": 4
+    },
+    {
+      "png": "Buff_05.png",
+      "start_tick": 19,
+      "hold_ticks": 4
+    }
+  ],
+  "total_ticks": 23
+}

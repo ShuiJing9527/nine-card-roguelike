@@ -19,7 +19,7 @@ namespace Qiling.Tests
             if(mode==1 || mode==2) Assert.IsNull(profile.SetTrait(data,cards[4],0,"延续"));
             if(mode==2) Assert.IsNull(profile.SetTrait(data,cards[4],1,"连锁反应"));
             if(mode==3) Assert.IsNull(profile.Preset(data,cards,new[]{"延续"}));
-            var e=new BattleEngine(data,123,profile); e.Start(data.weapons.IndexOf(w),0);
+            var e=new BattleEngine(data,123,profile,lockPreparation:false); e.Start(data.weapons.IndexOf(w),0);
             Turn(e,e.Player); return e;
         }
         static void Turn(BattleEngine e,Combatant actor)
@@ -110,7 +110,7 @@ namespace Qiling.Tests
         {
             var w=data.weapons[4]; var cards=new[]{w.cards[8]}.Concat(w.cards.Take(4)).ToArray();
             var profile=DebugLoadout.Initial(data,w.id); profile.Preset(data,cards,new[]{"延续"});
-            var e=new BattleEngine(data,1,profile); e.Start(4,0); Turn(e,e.Player);
+            var e=new BattleEngine(data,1,profile,lockPreparation:false); e.Start(4,0); Turn(e,e.Player);
             Assert.IsNull(e.Confirm(cards,"player")); var s=e.Player.State(EffectKind.ShieldBoost); Assert.AreEqual(13,s.remaining); double value=s.value;
             Turn(e,e.Player); e.EndAction(e.Player); Assert.AreEqual(12,s.remaining);
             Turn(e,e.Player); profile.Preset(data,cards,new[]{"专注"}); e.ApplyLoadout(profile);

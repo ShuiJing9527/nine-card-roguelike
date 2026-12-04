@@ -1,0 +1,772 @@
+{
+  "entries": [
+    {
+      "config": "w0_b0_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w0_b0_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w0_b0_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w0_b0_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w0_b0_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w0_b0_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w0_b0_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w0_b0_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w0_b0_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w0_b0_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w0_b1_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w0_b4_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w0_b4_pre",
+      "scenario": 5,
+      "policy": 6
+    },
+    {
+      "config": "w0_b4_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w0_b4_war",
+      "scenario": 5,
+      "policy": 6
+    },
+    {
+      "config": "w0_b5_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w0_b5_pre",
+      "scenario": 5,
+      "policy": 6
+    },
+    {
+      "config": "w0_b5_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w0_b5_war",
+      "scenario": 5,
+      "policy": 6
+    },
+    {
+      "config": "w1_b0_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w1_b0_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w1_b0_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w1_b0_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w1_b0_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w1_b0_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w1_b0_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w1_b0_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w1_b0_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w1_b0_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_pre",
+      "scenario": 5,
+      "policy": 1
+    },
+    {
+      "config": "w1_b1_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w1_b1_war",
+      "scenario": 5,
+      "policy": 1
+    },
+    {
+      "config": "w1_b5_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w1_b5_pre",
+      "scenario": 5,
+      "policy": 1
+    },
+    {
+      "config": "w1_b5_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w1_b5_war",
+      "scenario": 5,
+      "policy": 1
+    },
+    {
+      "config": "w2_b0_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w2_b0_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w2_b0_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w2_b0_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w2_b0_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w2_b0_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_pre",
+      "scenario": 4,
+      "policy": 3
+    },
+    {
+      "config": "w2_b1_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_pre",
+      "scenario": 5,
+      "policy": 2
+    },
+    {
+      "config": "w2_b1_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w2_b1_war",
+      "scenario": 4,
+      "policy": 3
+    },
+    {
+      "config": "w2_b1_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w2_b2_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w2_b2_pre",
+      "scenario": 1,
+      "policy": 3
+    },
+    {
+      "config": "w2_b2_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w2_b2_pre",
+      "scenario": 4,
+      "policy": 3
+    },
+    {
+      "config": "w2_b2_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w2_b2_war",
+      "scenario": 1,
+      "policy": 3
+    },
+    {
+      "config": "w2_b2_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w2_b2_war",
+      "scenario": 4,
+      "policy": 3
+    },
+    {
+      "config": "w2_b4_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w2_b4_war",
+      "scenario": 5,
+      "policy": 4
+    },
+    {
+      "config": "w2_b5_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w2_b5_pre",
+      "scenario": 5,
+      "policy": 4
+    },
+    {
+      "config": "w2_b6_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w2_b6_war",
+      "scenario": 5,
+      "policy": 4
+    },
+    {
+      "config": "w3_b0_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w3_b0_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w3_b0_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w3_b0_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w3_b0_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w3_b0_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_pre",
+      "scenario": 5,
+      "policy": 2
+    },
+    {
+      "config": "w3_b1_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w3_b1_war",
+      "scenario": 5,
+      "policy": 2
+    },
+    {
+      "config": "w3_b6_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w3_b6_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w3_b6_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w3_b6_pre",
+      "scenario": 5,
+      "policy": 2
+    },
+    {
+      "config": "w3_b6_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w3_b6_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w3_b6_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w3_b6_war",
+      "scenario": 5,
+      "policy": 4
+    },
+    {
+      "config": "w4_b0_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w4_b0_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w4_b0_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w4_b0_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w4_b0_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w4_b0_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w4_b0_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w4_b0_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w4_b0_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w4_b0_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_pre",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_pre",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_pre",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_pre",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_pre",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_war",
+      "scenario": 0,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_war",
+      "scenario": 1,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_war",
+      "scenario": 2,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_war",
+      "scenario": 3,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_war",
+      "scenario": 4,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w4_b1_war",
+      "scenario": 5,
+      "policy": 1
+    },
+    {
+      "config": "w4_b5_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w4_b5_pre",
+      "scenario": 5,
+      "policy": 4
+    },
+    {
+      "config": "w4_b5_war",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w4_b5_war",
+      "scenario": 5,
+      "policy": 4
+    },
+    {
+      "config": "w4_b6_pre",
+      "scenario": 5,
+      "policy": 0
+    },
+    {
+      "config": "w4_b6_pre",
+      "scenario": 5,
+      "policy": 4
+    }
+  ],
+  "seeds": [
+    307,
+    331,
+    353,
+    379,
+    401,
+    433,
+    461,
+    487,
+    509,
+    541,
+    569,
+    593,
+    617,
+    647,
+    673,
+    701
+  ]
+}

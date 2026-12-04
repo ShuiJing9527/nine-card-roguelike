@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ff2216e8d7447e99594cc08396cb366, type: 3}
+  m_Name: Stage
+  m_EditorClassIdentifier: 
+  strips:
+  - key: SacredFire
+    frames:
+    - sprite: {fileID: 21300000, guid: 0feb35f2e8b6d794786c1f20aac154ff, type: 3}
+      seconds: 0.1
+    - sprite: {fileID: 21300000, guid: 6e295274c9718a6499b8507b7ddb0799, type: 3}
+      seconds: 0.115
+    - sprite: {fileID: 21300000, guid: ab5ef1ad725b0dc4e9cb9cf9bfdbf3ee, type: 3}
+      seconds: 0.083
+    - sprite: {fileID: 21300000, guid: ec8f25aa7d42b6746b7731bb9777327c, type: 3}
+      seconds: 0.078
+    - sprite: {fileID: 21300000, guid: b0928e88041312140a76b06ed6b13b0d, type: 3}
+      seconds: 0.1
+    - sprite: {fileID: 21300000, guid: af4780599f3b99144937970e7ec2b165, type: 3}
+      seconds: 0.092
+    launchPoint: {x: 0, y: 0}
+  - key: GrassClump
+    frames:
+    - sprite: {fileID: 21300000, guid: b1350581d9f5efb4cac32ef34df75484, type: 3}
+      seconds: 0.65
+    - sprite: {fileID: 21300000, guid: 582bb4c3ef9252949a4646e0a5e28f97, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: 22b787698a3f80848ac61a4835d3761a, type: 3}
+      seconds: 0.55
+    - sprite: {fileID: 21300000, guid: c292ea9f4cc674c45ab32a07a5cab33d, type: 3}
+      seconds: 0.62
+    - sprite: {fileID: 21300000, guid: 4676a161ae464324a85344dc1395123b, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: b565afb5fe8c1bf46a96907965907b17, type: 3}
+      seconds: 0.47
+    - sprite: {fileID: 21300000, guid: 9a6aebed9632cd8418ed5c9801b40a14, type: 3}
+      seconds: 0.56
+    launchPoint: {x: 0, y: 0}
+  - key: Bellflower
+    frames:
+    - sprite: {fileID: 21300000, guid: 9052c78433a883944961488626115d11, type: 3}
+      seconds: 0.65
+    - sprite: {fileID: 21300000, guid: bf5a31e9047653c419234293911a96a7, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: e5c31e3440c297e41b02e4f855dd2b7a, type: 3}
+      seconds: 0.55
+    - sprite: {fileID: 21300000, guid: fd5a0b2052cbddb41be116d04a2b62a5, type: 3}
+      seconds: 0.62
+    - sprite: {fileID: 21300000, guid: 2d5ea0972a8e5fa41be7a7925955bd87, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: 9173635abeef6f84a8c9d1bfa422293c, type: 3}
+      seconds: 0.47
+    - sprite: {fileID: 21300000, guid: 44f753438ddb3e14eac46955b512b676, type: 3}
+      seconds: 0.56
+    launchPoint: {x: 0, y: 0}
+  - key: Foreground_Bellflower
+    frames:
+    - sprite: {fileID: 21300000, guid: 95d432f1cb3329740a3fab89110d2273, type: 3}
+      seconds: 0.65
+    - sprite: {fileID: 21300000, guid: bef7c1626c3e43749b046178c193760f, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: 60f3f6191f93e6241b59b47956a71dfb, type: 3}
+      seconds: 0.55
+    - sprite: {fileID: 21300000, guid: ca1deff9109647643bba6a2f90c63c6f, type: 3}
+      seconds: 0.62
+    - sprite: {fileID: 21300000, guid: 41fc2ee791f1b5d4bb4015f98a1c7413, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: 72045e757b760b648a6b085f6278d4ec, type: 3}
+      seconds: 0.47
+    - sprite: {fileID: 21300000, guid: 0714b85ee47db3b4891ee3519a60ff2d, type: 3}
+      seconds: 0.56
+    launchPoint: {x: 0, y: 0}
+  - key: Vine
+    frames:
+    - sprite: {fileID: 21300000, guid: f2ca0428ec89fae4e96aaebc5b8a9c22, type: 3}
+      seconds: 0.65
+    - sprite: {fileID: 21300000, guid: 410f64d57f851174e94a13c550ee5111, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: 4ab754c03b796824ba2e53a6e1eb4e4b, type: 3}
+      seconds: 0.55
+    - sprite: {fileID: 21300000, guid: 5a7a765f85fb082458f6aadaff496e3f, type: 3}
+      seconds: 0.62
+    - sprite: {fileID: 21300000, guid: 2df33bd1aa9cecf458cdee456562ebad, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: f4dc54b40c6c7aa45927cbeb0852b8fd, type: 3}
+      seconds: 0.47
+    - sprite: {fileID: 21300000, guid: 1fcb018480f258d4b83a0dcbb147d434, type: 3}
+      seconds: 0.56
+    launchPoint: {x: 0, y: 0}
+  - key: OakCanopy
+    frames:
+    - sprite: {fileID: 21300000, guid: 2941f90ccebb7c3448d125cf6a47d22e, type: 3}
+      seconds: 0.65
+    - sprite: {fileID: 21300000, guid: 52fed35a48e41f048a4978198bbc3d95, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: fb6934c388df4dc40818182dc895b42e, type: 3}
+      seconds: 0.55
+    - sprite: {fileID: 21300000, guid: 4d542c6a04e0368438972fd1c3803d34, type: 3}
+      seconds: 0.62
+    - sprite: {fileID: 21300000, guid: 7f0b6dd2444c6de4294db1375aaef8dd, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: 4d6f2bdc2983d1a4a9fb61369d54bc69, type: 3}
+      seconds: 0.47
+    - sprite: {fileID: 21300000, guid: 3c42e8336fadef3468f56ad9aa5a59a1, type: 3}
+      seconds: 0.56
+    launchPoint: {x: 0, y: 0}
+  - key: WideLeaves
+    frames:
+    - sprite: {fileID: 21300000, guid: dddc859ebb2d44a42b12bb25aa1337ee, type: 3}
+      seconds: 0.65
+    - sprite: {fileID: 21300000, guid: 9321c5f9b47267d43ac9c2aebf0fed1e, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: 554c4a90a30c7b34b9345dab21a76b58, type: 3}
+      seconds: 0.55
+    - sprite: {fileID: 21300000, guid: 3eeb711699dc2ef40b32e398fe5581b1, type: 3}
+      seconds: 0.62
+    - sprite: {fileID: 21300000, guid: ac2f72c74765db342beec855577d71e1, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: f1571deb635d4104595f3604d450c69e, type: 3}
+      seconds: 0.47
+    - sprite: {fileID: 21300000, guid: fde2d9adfbe66ef468b7e6bbcfac87dc, type: 3}
+      seconds: 0.56
+    launchPoint: {x: 0, y: 0}
+  - key: FlowerBush
+    frames:
+    - sprite: {fileID: 21300000, guid: db4fe3d9c8cf639459381521277ea262, type: 3}
+      seconds: 0.65
+    - sprite: {fileID: 21300000, guid: b23e90edc68233949a02ac57187585c1, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: f87cd56196108b246a98ba5513f4ad76, type: 3}
+      seconds: 0.55
+    - sprite: {fileID: 21300000, guid: bfc182d53dfeb8241a7491dbc3042539, type: 3}
+      seconds: 0.62
+    - sprite: {fileID: 21300000, guid: adbb085fbfdf17d49a577b97d46e9d45, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: a74c8ce9ed42ddc47a48ffabbb0d8fc1, type: 3}
+      seconds: 0.47
+    - sprite: {fileID: 21300000, guid: 6595e94716db3a34bb2a7393712f254d, type: 3}
+      seconds: 0.56
+    launchPoint: {x: 0, y: 0}
+  - key: Daisy
+    frames:
+    - sprite: {fileID: 21300000, guid: 48f8682f72d801147b1857626c7b1bb7, type: 3}
+      seconds: 0.65
+    - sprite: {fileID: 21300000, guid: 22086f7a7da3ce240878377c7534f06b, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: 287dc94afd4fad54c8f274fb376b7f34, type: 3}
+      seconds: 0.55
+    - sprite: {fileID: 21300000, guid: 79ccb336a5b09fb429f8513a9b2bb926, type: 3}
+      seconds: 0.62
+    - sprite: {fileID: 21300000, guid: daac2ce5976176e4a8280be8141fffbc, type: 3}
+      seconds: 0.48
+    - sprite: {fileID: 21300000, guid: c733f8420911dee4c901792b809ca570, type: 3}
+      seconds: 0.47
+    - sprite: {fileID: 21300000, guid: 35372917e08cd82408d384cc083e748d, type: 3}
+      seconds: 0.56
+    launchPoint: {x: 0, y: 0}

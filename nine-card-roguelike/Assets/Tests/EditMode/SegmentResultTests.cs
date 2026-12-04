@@ -59,7 +59,8 @@ namespace Qiling.Tests
             var cards=data.weapons[0].cards.Take(5).ToArray(); var profile=DebugLoadout.Initial(data,data.weapons[0].id); profile.Preset(data,cards,new[]{"追击"});
             var e=new BattleEngine(data,42,profile); e.Start(0,0); e.Units[1].hp=e.Units[1].panel.hp=10000; e.Player.progress=100; e.Advance(0); e.Confirm(cards,"enemy0");
             var launches=e.VisualEvents.Where(v=>v.node==VisualNode.Launch).ToArray();
-            CollectionAssert.AreEqual(new[]{7,1,2,3,4,5},launches.GroupBy(v=>v.playbackGroup).Select(g=>g.Count()));
+            CollectionAssert.AreEqual(new[]{2,1,3,2,4,3,5,4,6,5},launches.GroupBy(v=>v.playbackGroup).Select(g=>g.Count()));
+            CollectionAssert.AreEqual(new[]{3,5,7,9,11},launches.GroupBy(v=>v.chainSlot).Select(g=>g.Count()));
             Assert.IsTrue(launches.All(v=>v.playbackGroup>0));
             foreach(var launch in launches)
             {

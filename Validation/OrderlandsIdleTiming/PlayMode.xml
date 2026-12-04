@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 04:31:21Z" end-time="2026-12-01 04:31:32Z" duration="10.556833">
+  <test-suite type="TestSuite" id="1079" name="nine-card-roguelike" fullname="nine-card-roguelike" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-01 04:31:21Z" end-time="2026-12-01 04:31:32Z" duration="10.556833" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1073" name="Qiling.Tests.PlayMode.dll" fullname="C:/YY/Card/nine-card-roguelike/Temp/OrderlandsDaylightUnity/Library/ScriptAssemblies/Qiling.Tests.PlayMode.dll" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-01 04:31:21Z" end-time="2026-12-01 04:31:32Z" duration="10.548372" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28464" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1074" name="Qiling" fullname="Qiling" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-01 04:31:21Z" end-time="2026-12-01 04:31:32Z" duration="10.546013" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1075" name="Tests" fullname="Qiling.Tests" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-01 04:31:21Z" end-time="2026-12-01 04:31:32Z" duration="10.543157" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1069" name="WeightIdleTimingReview" fullname="Qiling.Tests.WeightIdleTimingReview" classname="Qiling.Tests.WeightIdleTimingReview" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-01 04:31:21Z" end-time="2026-12-01 04:31:32Z" duration="10.539815" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1070" name="SixFramesAndOneIdleStringThenActualAttackAndReturn" fullname="Qiling.Tests.WeightIdleTimingReview.SixFramesAndOneIdleStringThenActualAttackAndReturn" methodname="SixFramesAndOneIdleStringThenActualAttackAndReturn" classname="Qiling.Tests.WeightIdleTimingReview" runstate="Runnable" seed="1363289075" result="Passed" start-time="2026-12-01 04:31:21Z" end-time="2026-12-01 04:31:32Z" duration="10.527959" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[IDLE_TIMING_ORDER Idle_00,Idle_01,Idle_02,Idle_04,Idle_05,Idle_00,Idle_01,Idle_02,Idle_04,Idle_05,Idle_00,Idle_01,Idle_02,Idle_03,Idle_04,Idle_05,Idle_00
+Saving results to: C:/Users/student/AppData/LocalLow/DefaultCompany/nine-card-roguelike\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

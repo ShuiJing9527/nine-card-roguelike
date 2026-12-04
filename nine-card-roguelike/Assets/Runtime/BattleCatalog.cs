@@ -8,9 +8,10 @@ namespace Qiling
     public enum DamageType { Physical, Special, Change }
     public enum Reach { None, Melee, Ranged }
     public enum TargetMode { Enemy, FrontRow, AllEnemies, Self, Ally, OtherAlly, AllAllies }
-    public enum Attribute { Attack, SpecialAttack, Defense, SpecialDefense, Speed, MaxHp, LostHp, Shield, BothAttack }
-    public enum Pattern { Single, Multi, Sweep, Bounce, Counter }
-    public enum EffectKind { Shield, Heal, Cleanse, Poison, Burn, Bleed, Weakness, AttackUp, SpecialAttackUp, DefenseUp, SpecialDefenseUp, SpeedUp, DefensePercent, SpecialDefensePercent, SpeedPercent, Evade, CritUp, DebuffImmune, Block, MeleeReduction, Reflect, ShieldBoost, Push, Guard, Freeze, Advance }
+    public enum Attribute { Attack, SpecialAttack, Defense, SpecialDefense, Speed, MaxHp, LostHp, Shield, BothAttack, AttackDefense, AttackSpeed }
+    public enum Pattern { Single, Multi, Sweep, Bounce, Counter, RandomRepeat, RandomVolley, SplitRanks, Charge, Watch }
+    public enum ShieldMode { General, SpecialOnly, MeleeEfficient }
+    public enum EffectKind { Shield, Heal, Cleanse, Poison, Burn, Bleed, Weakness, AttackUp, SpecialAttackUp, DefenseUp, SpecialDefenseUp, SpeedUp, DefensePercent, SpecialDefensePercent, SpeedPercent, Evade, CritUp, DebuffImmune, Block, MeleeReduction, Reflect, ShieldBoost, Push, Guard, Freeze, Advance, NextReduction, DirectReduction, SpecialReduction, SpeedDown, SpecialAttackDown, ArmorBreak, ImmunityCharges, Taunt, EnchantShock, Shock, Resonance, Pressure, Charge, Watch }
     [Serializable] public class Linear
     {
         public double basis, perChain;
@@ -30,9 +31,12 @@ namespace Qiling
         public int duration;
         [Tooltip("基础持续时间＝Duration＋Duration Per Chain×本次实际总连锁数；与词条当前连锁无关。")]
         public int durationPerChain;
-        public int BaseDuration(int totalChain) => duration + durationPerChain * totalChain;
+        public int durationStepEvery;
+        public int BaseDuration(int totalChain) => duration + durationPerChain * totalChain+(durationStepEvery>0?Math.Max(0,totalChain-1)/durationStepEvery:0);
         public bool HasDuration => duration > 0 || durationPerChain > 0;
         public bool onHit, stacking, percent, rangedOnly, negative, pending;
+        public bool toCaster, targetAttribute, undispellable;
+        public int secondaryDurationPerChain;
         public string note;
     }
     [Serializable] public class SkillDef
@@ -40,6 +44,13 @@ namespace Qiling
         public Sprite icon;
         public SkillPresentation presentation;
         public string id, title, description, note;
+        public List<string> weapons = new List<string>();
+        public MatchType match;
+        public bool extension, unblockable, tauntDuration;
+        public ShieldMode shieldMode;
+        public Linear repeatChance=new Linear(),shieldDamageBonus=new Linear(),lifeSteal=new Linear(),resourceHeal=new Linear(),conditionRate=new Linear();
+        public double missingHpCoefficient;
+        public string condition;
         public DamageType damageType;
         public Reach reach;
         public TargetMode target;
@@ -57,6 +68,7 @@ namespace Qiling
     {
         public Sprite icon;
         public string id, title, description, note;
+        public string rarity;
         public MatchType match;
         public double rate;
         [Tooltip("仅压制/终结使用：目标生命比例阈值，严格高于/低于时触发。")]

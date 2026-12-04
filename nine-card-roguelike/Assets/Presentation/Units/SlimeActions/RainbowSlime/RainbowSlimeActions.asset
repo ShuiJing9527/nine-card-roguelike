@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ff2216e8d7447e99594cc08396cb366, type: 3}
+  m_Name: RainbowSlimeActions
+  m_EditorClassIdentifier: 
+  strips:
+  - key: idle
+    frames:
+    - sprite: {fileID: 21300000, guid: c28955277acd4384af36b64975676ce3, type: 3}
+      seconds: 0.291666667
+    - sprite: {fileID: 21300000, guid: 8ad2088643c943aaaf1f9d4d1df606e8, type: 3}
+      seconds: 0.291666667
+    - sprite: {fileID: 21300000, guid: a27b1ee3697c4a41a4be954192c85d8f, type: 3}
+      seconds: 0.25
+    - sprite: {fileID: 21300000, guid: 0c0a5091bf364502ac293a704479b169, type: 3}
+      seconds: 0.333333333
+    - sprite: {fileID: 21300000, guid: a27b1ee3697c4a41a4be954192c85d8f, type: 3}
+      seconds: 0.25
+  - key: attack
+    frames:
+    - sprite: {fileID: 21300000, guid: 57b35a122676400b8f9954b4de47426d, type: 3}
+      seconds: 0.208333333
+    - sprite: {fileID: 21300000, guid: 7d3a9025064c4044be6b036aa5412a2d, type: 3}
+      seconds: 0.333333333
+    - sprite: {fileID: 21300000, guid: 7fe3453db37142cc8a4a99245150105f, type: 3}
+      seconds: 0.166666667
+    - sprite: {fileID: 21300000, guid: 2f5b0d6b383f47fb808047b5a7eae6b5, type: 3}
+      seconds: 0.166666667
+    - sprite: {fileID: 21300000, guid: d723f4f92ff845d6bc43f4e45fc3d07c, type: 3}
+      seconds: 0.291666667
+    - sprite: {fileID: 21300000, guid: 57b35a122676400b8f9954b4de47426d, type: 3}
+      seconds: 0.25
+    landingTime: 0.875
+  - key: hit
+    frames:
+    - sprite: {fileID: 21300000, guid: 63edd53c092148ca92c65a33ca62e5ad, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: 4198d13be57b469aaea563fd5eb9831d, type: 3}
+      seconds: 0.125
+    - sprite: {fileID: 21300000, guid: a091aa7b0f004ab98f47a1dc5bdc78fe, type: 3}
+      seconds: 0.208333333
+    - sprite: {fileID: 21300000, guid: 63edd53c092148ca92c65a33ca62e5ad, type: 3}
+      seconds: 0.333333333
+  - key: defeat
+    frames:
+    - sprite: {fileID: 21300000, guid: c8dfa08181d6456ba749e913eb313566, type: 3}
+      seconds: 0.208333333
+    - sprite: {fileID: 21300000, guid: 76d2a9f0ea4e4d81a9a41c2a83b85932, type: 3}
+      seconds: 0.25
+    - sprite: {fileID: 21300000, guid: 877bd6629c77413b94ec681f099ac6bb, type: 3}
+      seconds: 0.25
+    - sprite: {fileID: 21300000, guid: 487e8e04e3dd490da1ffad66790c7fb1, type: 3}
+      seconds: 0.291666667
+    - sprite: {fileID: 21300000, guid: ed579aec374a4a78b5967fb3dbaa50f7, type: 3}
+      seconds: 1.08333333
+    holdFinal: 1

@@ -1,0 +1,126 @@
+{
+  "atlas": "LightSpirit_Idle_6F_Redrawn.png",
+  "atlas_size": [
+    1344,
+    1024
+  ],
+  "coordinate_origin": "bottom-left",
+  "loop": [
+    {
+      "name": "Idle_00",
+      "rect_xywh": [
+        0,
+        512,
+        448,
+        512
+      ],
+      "pivot_pixels": [
+        201,
+        40
+      ],
+      "pivot_normalized": [
+        0.4486607142857143,
+        0.078125
+      ],
+      "seconds": 0.25
+    },
+    {
+      "name": "Idle_01",
+      "rect_xywh": [
+        448,
+        512,
+        448,
+        512
+      ],
+      "pivot_pixels": [
+        201,
+        40
+      ],
+      "pivot_normalized": [
+        0.4486607142857143,
+        0.078125
+      ],
+      "seconds": 0.25
+    },
+    {
+      "name": "Idle_02",
+      "rect_xywh": [
+        896,
+        512,
+        448,
+        512
+      ],
+      "pivot_pixels": [
+        201,
+        40
+      ],
+      "pivot_normalized": [
+        0.4486607142857143,
+        0.078125
+      ],
+      "seconds": 0.2916666666666667
+    },
+    {
+      "name": "Idle_03",
+      "rect_xywh": [
+        0,
+        0,
+        448,
+        512
+      ],
+      "pivot_pixels": [
+        201,
+        40
+      ],
+      "pivot_normalized": [
+        0.4486607142857143,
+        0.078125
+      ],
+      "seconds": 0.25
+    },
+    {
+      "name": "Idle_04",
+      "rect_xywh": [
+        448,
+        0,
+        448,
+        512
+      ],
+      "pivot_pixels": [
+        201,
+        40
+      ],
+      "pivot_normalized": [
+        0.4486607142857143,
+        0.078125
+      ],
+      "seconds": 0.25
+    },
+    {
+      "name": "Idle_05",
+      "rect_xywh": [
+        896,
+        0,
+        448,
+        512
+      ],
+      "pivot_pixels": [
+        201,
+        40
+      ],
+      "pivot_normalized": [
+        0.4486607142857143,
+        0.078125
+      ],
+      "seconds": 0.20833333333333334
+    }
+  ],
+  "idle_string": {
+    "baked_in_atlas": true,
+    "add_runtime_string": false
+  },
+  "idle_arrow": {
+    "baked_in_atlas": true,
+    "add_runtime_arrow": false
+  }
+}

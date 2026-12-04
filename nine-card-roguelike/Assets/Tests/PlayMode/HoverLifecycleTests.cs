@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -19,7 +19,7 @@ namespace Qiling.Tests
         {
             DebugFiles.RootOverride=Path.GetFullPath("../Validation/DebugTestFiles/"+Guid.NewGuid().ToString("N"));
             SceneManager.LoadScene("BattleDemo"); yield return null; yield return null; demo=UnityEngine.Object.FindFirstObjectByType<BattleDemo>();
-            DemoFlowTests.Find("开始战斗").onClick.Invoke(); yield return null; demo.clockScale=0;
+            DemoFlowTests.Find("开始战斗").onClick.Invoke(); yield return DemoFlowTests.WaitForBook(); demo.clockScale=0;
             var battle=demo.Battle; battle.Waiting.Clear(); battle.ActiveId=null; foreach(var unit in battle.Units) unit.progress=0; battle.Player.progress=100; battle.Advance(0);
             for(int i=0;i<3;i++) Add(i); yield return null;
         }
@@ -66,7 +66,7 @@ namespace Qiling.Tests
         {
             EnterSlot(0); var staleSlot=Slot(0).Changed; var staleHand=Hand(8).Hovered;
             DemoFlowTests.Find("设置").onClick.Invoke(); DemoFlowTests.Find("更换武器").onClick.Invoke(); yield return null; staleSlot(true); staleHand(true); Assert.IsFalse(Popup.activeSelf);
-            string weapon=demo.catalog.weapons[1].title; DemoFlowTests.Find(weapon).onClick.Invoke(); DemoFlowTests.Find("开始战斗").onClick.Invoke(); demo.clockScale=0; yield return null;
+            string weapon=demo.catalog.weapons[1].title; DemoFlowTests.Find(weapon).onClick.Invoke(); DemoFlowTests.Find("开始战斗").onClick.Invoke(); yield return DemoFlowTests.WaitForBook();demo.clockScale=0; yield return null;
             staleSlot(true); staleHand(true); Assert.IsFalse(Popup.activeSelf);
             var hand=Hand(0); hand.OnPointerEnter(new PointerEventData(EventSystem.current)); AssertCard(demo.catalog.weapons[1].cards[0]); hand.gameObject.SetActive(false); yield return null; Assert.IsFalse(Popup.activeSelf);
             LogAssert.NoUnexpectedReceived();

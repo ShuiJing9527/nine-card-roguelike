@@ -1,0 +1,241 @@
+{
+    "id": "w0_b3_pre",
+    "weapon": "猎弓",
+    "deck": "原预组",
+    "build": "全攻暴击",
+    "hash": "a71e5d6858aedf13311ff3e198db043827db684a9ac71d3805f7636275cd9ee8",
+    "loadout": {
+        "weaponId": "猎弓",
+        "cards": [
+            {
+                "cardId": "猎弓_1",
+                "traits": [
+                    "追击",
+                    "专注",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "猎弓_2",
+                "traits": [
+                    "追击",
+                    "专注",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "猎弓_3",
+                "traits": [
+                    "追击",
+                    "专注",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "猎弓_4",
+                "traits": [
+                    "追击",
+                    "专注",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "猎弓_5",
+                "traits": [
+                    "追击",
+                    "专注",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "猎弓_6",
+                "traits": [
+                    "追击",
+                    "专注",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "猎弓_7",
+                "traits": [
+                    "追击",
+                    "专注",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "猎弓_8",
+                "traits": [
+                    "追击",
+                    "专注",
+                    "破势"
+                ]
+            },
+            {
+                "cardId": "猎弓_9",
+                "traits": [
+                    "追击",
+                    "专注",
+                    "破势"
+                ]
+            }
+        ],
+        "sequence": [],
+        "target": ""
+    },
+    "cards": [
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "猎弓_1",
+            "skill": "连射",
+            "match": 0,
+            "traits": [
+                "追击"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "猎弓_2",
+            "skill": "破风箭",
+            "match": 0,
+            "traits": [
+                "锋锐"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "猎弓_3",
+            "skill": "多重扫射",
+            "match": 0,
+            "traits": [
+                "穿甲"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "猎弓_4",
+            "skill": "疾风护盾",
+            "match": 1,
+            "traits": [
+                "壁障"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "猎弓_5",
+            "skill": "灵巧闪避",
+            "match": 1,
+            "traits": [
+                "增幅"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "猎弓_6",
+            "skill": "风之驱散",
+            "match": 1,
+            "traits": [
+                "灵动"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "猎弓_7",
+            "skill": "毒箭矢",
+            "match": 2,
+            "traits": [
+                "深化"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "猎弓_8",
+            "skill": "扰乱射击",
+            "match": 2,
+            "traits": [
+                "延续"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "猎弓_9",
+            "skill": "鹰眼校准",
+            "match": 2,
+            "traits": [
+                "强化"
+            ]
+        }
+    ]
+}

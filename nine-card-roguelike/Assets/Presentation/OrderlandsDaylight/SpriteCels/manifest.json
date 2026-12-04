@@ -1,0 +1,1510 @@
+{
+  "strips": [
+    {
+      "group": "Stage",
+      "key": "SacredFire",
+      "frames": [
+        {
+          "file": "Stage/SacredFire/01.png",
+          "seconds": 0.1,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/SacredFire/02.png",
+          "seconds": 0.115,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/SacredFire/03.png",
+          "seconds": 0.083,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/SacredFire/04.png",
+          "seconds": 0.078,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/SacredFire/05.png",
+          "seconds": 0.1,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/SacredFire/06.png",
+          "seconds": 0.092,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Stage",
+      "key": "GrassClump",
+      "frames": [
+        {
+          "file": "Stage/GrassClump/01.png",
+          "seconds": 0.65,
+          "pivotX": 0.48,
+          "pivotY": 0.03500000000000003,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/GrassClump/02.png",
+          "seconds": 0.48,
+          "pivotX": 0.48,
+          "pivotY": 0.03500000000000003,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/GrassClump/03.png",
+          "seconds": 0.55,
+          "pivotX": 0.48,
+          "pivotY": 0.03500000000000003,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/GrassClump/04.png",
+          "seconds": 0.62,
+          "pivotX": 0.48,
+          "pivotY": 0.03500000000000003,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/GrassClump/05.png",
+          "seconds": 0.48,
+          "pivotX": 0.48,
+          "pivotY": 0.03500000000000003,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/GrassClump/06.png",
+          "seconds": 0.47,
+          "pivotX": 0.48,
+          "pivotY": 0.03500000000000003,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/GrassClump/07.png",
+          "seconds": 0.56,
+          "pivotX": 0.48,
+          "pivotY": 0.03500000000000003,
+          "ppu": 160.0
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Stage",
+      "key": "Bellflower",
+      "frames": [
+        {
+          "file": "Stage/Bellflower/01.png",
+          "seconds": 0.65,
+          "pivotX": 0.261,
+          "pivotY": 0.007000000000000006,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Bellflower/02.png",
+          "seconds": 0.48,
+          "pivotX": 0.261,
+          "pivotY": 0.007000000000000006,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Bellflower/03.png",
+          "seconds": 0.55,
+          "pivotX": 0.261,
+          "pivotY": 0.007000000000000006,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Bellflower/04.png",
+          "seconds": 0.62,
+          "pivotX": 0.261,
+          "pivotY": 0.007000000000000006,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Bellflower/05.png",
+          "seconds": 0.48,
+          "pivotX": 0.261,
+          "pivotY": 0.007000000000000006,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Bellflower/06.png",
+          "seconds": 0.47,
+          "pivotX": 0.261,
+          "pivotY": 0.007000000000000006,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Bellflower/07.png",
+          "seconds": 0.56,
+          "pivotX": 0.261,
+          "pivotY": 0.007000000000000006,
+          "ppu": 160.0
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Stage",
+      "key": "Foreground_Bellflower",
+      "frames": [
+        {
+          "file": "Stage/Foreground_Bellflower/01.png",
+          "seconds": 0.65,
+          "pivotX": 0.384,
+          "pivotY": 0.02200000000000013,
+          "ppu": 256.0
+        },
+        {
+          "file": "Stage/Foreground_Bellflower/02.png",
+          "seconds": 0.48,
+          "pivotX": 0.384,
+          "pivotY": 0.02200000000000013,
+          "ppu": 256.0
+        },
+        {
+          "file": "Stage/Foreground_Bellflower/03.png",
+          "seconds": 0.55,
+          "pivotX": 0.384,
+          "pivotY": 0.02200000000000013,
+          "ppu": 256.0
+        },
+        {
+          "file": "Stage/Foreground_Bellflower/04.png",
+          "seconds": 0.62,
+          "pivotX": 0.384,
+          "pivotY": 0.02200000000000013,
+          "ppu": 256.0
+        },
+        {
+          "file": "Stage/Foreground_Bellflower/05.png",
+          "seconds": 0.48,
+          "pivotX": 0.384,
+          "pivotY": 0.02200000000000013,
+          "ppu": 256.0
+        },
+        {
+          "file": "Stage/Foreground_Bellflower/06.png",
+          "seconds": 0.47,
+          "pivotX": 0.384,
+          "pivotY": 0.02200000000000013,
+          "ppu": 256.0
+        },
+        {
+          "file": "Stage/Foreground_Bellflower/07.png",
+          "seconds": 0.56,
+          "pivotX": 0.384,
+          "pivotY": 0.02200000000000013,
+          "ppu": 256.0
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Stage",
+      "key": "Vine",
+      "frames": [
+        {
+          "file": "Stage/Vine/01.png",
+          "seconds": 0.65,
+          "pivotX": 0.5,
+          "pivotY": 0.96,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Vine/02.png",
+          "seconds": 0.48,
+          "pivotX": 0.5,
+          "pivotY": 0.96,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Vine/03.png",
+          "seconds": 0.55,
+          "pivotX": 0.5,
+          "pivotY": 0.96,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Vine/04.png",
+          "seconds": 0.62,
+          "pivotX": 0.5,
+          "pivotY": 0.96,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Vine/05.png",
+          "seconds": 0.48,
+          "pivotX": 0.5,
+          "pivotY": 0.96,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Vine/06.png",
+          "seconds": 0.47,
+          "pivotX": 0.5,
+          "pivotY": 0.96,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Vine/07.png",
+          "seconds": 0.56,
+          "pivotX": 0.5,
+          "pivotY": 0.96,
+          "ppu": 160.0
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Stage",
+      "key": "OakCanopy",
+      "frames": [
+        {
+          "file": "Stage/OakCanopy/01.png",
+          "seconds": 0.65,
+          "pivotX": 0.04,
+          "pivotY": 0.07999999999999996,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/OakCanopy/02.png",
+          "seconds": 0.48,
+          "pivotX": 0.04,
+          "pivotY": 0.07999999999999996,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/OakCanopy/03.png",
+          "seconds": 0.55,
+          "pivotX": 0.04,
+          "pivotY": 0.07999999999999996,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/OakCanopy/04.png",
+          "seconds": 0.62,
+          "pivotX": 0.04,
+          "pivotY": 0.07999999999999996,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/OakCanopy/05.png",
+          "seconds": 0.48,
+          "pivotX": 0.04,
+          "pivotY": 0.07999999999999996,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/OakCanopy/06.png",
+          "seconds": 0.47,
+          "pivotX": 0.04,
+          "pivotY": 0.07999999999999996,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/OakCanopy/07.png",
+          "seconds": 0.56,
+          "pivotX": 0.04,
+          "pivotY": 0.07999999999999996,
+          "ppu": 160.0
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Stage",
+      "key": "WideLeaves",
+      "frames": [
+        {
+          "file": "Stage/WideLeaves/01.png",
+          "seconds": 0.65,
+          "pivotX": 0.45,
+          "pivotY": 0.026000000000000023,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/WideLeaves/02.png",
+          "seconds": 0.48,
+          "pivotX": 0.45,
+          "pivotY": 0.026000000000000023,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/WideLeaves/03.png",
+          "seconds": 0.55,
+          "pivotX": 0.45,
+          "pivotY": 0.026000000000000023,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/WideLeaves/04.png",
+          "seconds": 0.62,
+          "pivotX": 0.45,
+          "pivotY": 0.026000000000000023,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/WideLeaves/05.png",
+          "seconds": 0.48,
+          "pivotX": 0.45,
+          "pivotY": 0.026000000000000023,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/WideLeaves/06.png",
+          "seconds": 0.47,
+          "pivotX": 0.45,
+          "pivotY": 0.026000000000000023,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/WideLeaves/07.png",
+          "seconds": 0.56,
+          "pivotX": 0.45,
+          "pivotY": 0.026000000000000023,
+          "ppu": 160.0
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Stage",
+      "key": "FlowerBush",
+      "frames": [
+        {
+          "file": "Stage/FlowerBush/01.png",
+          "seconds": 0.65,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/FlowerBush/02.png",
+          "seconds": 0.48,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/FlowerBush/03.png",
+          "seconds": 0.55,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/FlowerBush/04.png",
+          "seconds": 0.62,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/FlowerBush/05.png",
+          "seconds": 0.48,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/FlowerBush/06.png",
+          "seconds": 0.47,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/FlowerBush/07.png",
+          "seconds": 0.56,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Stage",
+      "key": "Daisy",
+      "frames": [
+        {
+          "file": "Stage/Daisy/01.png",
+          "seconds": 0.65,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Daisy/02.png",
+          "seconds": 0.48,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Daisy/03.png",
+          "seconds": 0.55,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Daisy/04.png",
+          "seconds": 0.62,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Daisy/05.png",
+          "seconds": 0.48,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Daisy/06.png",
+          "seconds": 0.47,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        },
+        {
+          "file": "Stage/Daisy/07.png",
+          "seconds": 0.56,
+          "pivotX": 0.5,
+          "pivotY": 0.0,
+          "ppu": 160.0
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "AirGather",
+      "frames": [
+        {
+          "file": "Effects/AirGather/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/AirGather/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/AirGather/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/AirGather/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/AirGather/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/AirGather/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "WardSeal",
+      "frames": [
+        {
+          "file": "Effects/WardSeal/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WardSeal/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WardSeal/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WardSeal/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WardSeal/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WardSeal/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "ShieldChip",
+      "frames": [
+        {
+          "file": "Effects/ShieldChip/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/ShieldChip/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/ShieldChip/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/ShieldChip/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/ShieldChip/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/ShieldChip/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "PoisonMist",
+      "frames": [
+        {
+          "file": "Effects/PoisonMist/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonMist/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonMist/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonMist/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonMist/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonMist/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "PoisonTick",
+      "frames": [
+        {
+          "file": "Effects/PoisonTick/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonTick/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonTick/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonTick/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonTick/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PoisonTick/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "JellyDust",
+      "frames": [
+        {
+          "file": "Effects/JellyDust/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/JellyDust/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/JellyDust/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/JellyDust/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/JellyDust/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/JellyDust/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "PrismThump",
+      "frames": [
+        {
+          "file": "Effects/PrismThump/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PrismThump/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PrismThump/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PrismThump/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PrismThump/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/PrismThump/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "BlueShot",
+      "frames": [
+        {
+          "file": "Effects/BlueShot/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueShot/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueShot/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueShot/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueShot/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueShot/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "BlueTail",
+      "frames": [
+        {
+          "file": "Effects/BlueTail/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueTail/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueTail/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueTail/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueTail/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueTail/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "BlueCrash",
+      "frames": [
+        {
+          "file": "Effects/BlueCrash/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueCrash/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueCrash/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueCrash/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueCrash/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BlueCrash/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "RedGather",
+      "frames": [
+        {
+          "file": "Effects/RedGather/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/RedGather/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/RedGather/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/RedGather/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/RedGather/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/RedGather/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "EyePin",
+      "frames": [
+        {
+          "file": "Effects/EyePin/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/EyePin/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/EyePin/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/EyePin/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/EyePin/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/EyePin/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "FocusReticle",
+      "frames": [
+        {
+          "file": "Effects/FocusReticle/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FocusReticle/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FocusReticle/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FocusReticle/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FocusReticle/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FocusReticle/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "BrokenAim",
+      "frames": [
+        {
+          "file": "Effects/BrokenAim/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BrokenAim/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BrokenAim/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BrokenAim/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BrokenAim/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/BrokenAim/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "DispelWave",
+      "frames": [
+        {
+          "file": "Effects/DispelWave/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/DispelWave/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/DispelWave/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/DispelWave/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/DispelWave/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/DispelWave/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "QuickHit",
+      "frames": [
+        {
+          "file": "Effects/QuickHit/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/QuickHit/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/QuickHit/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/QuickHit/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/QuickHit/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/QuickHit/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "HeavyHit",
+      "frames": [
+        {
+          "file": "Effects/HeavyHit/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/HeavyHit/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/HeavyHit/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/HeavyHit/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/HeavyHit/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/HeavyHit/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "FanHit",
+      "frames": [
+        {
+          "file": "Effects/FanHit/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FanHit/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FanHit/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FanHit/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FanHit/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/FanHit/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "WindPass",
+      "frames": [
+        {
+          "file": "Effects/WindPass/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindPass/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindPass/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindPass/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindPass/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindPass/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    },
+    {
+      "group": "Effects",
+      "key": "WindSlip",
+      "frames": [
+        {
+          "file": "Effects/WindSlip/01.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindSlip/02.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindSlip/03.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindSlip/04.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindSlip/05.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        },
+        {
+          "file": "Effects/WindSlip/06.png",
+          "seconds": 0.06,
+          "pivotX": 0.5,
+          "pivotY": 0.5,
+          "ppu": 240
+        }
+      ],
+      "launchX": 0,
+      "launchY": 0
+    }
+  ]
+}

@@ -40,7 +40,8 @@ namespace Qiling
         {
             if (battle != null) return battle.Card(id);
             var original = catalog.Card(id);
-            return new CardDef { id = original.id, skill = original.skill, match = original.match, traits = new List<string>(CurrentProfile.cards.Find(c => c.cardId == id).traits) };
+            string skill=CurrentProfile.Skill(catalog,id);
+            return new CardDef { id = original.id, skill = skill, match = skill==original.skill?original.match:catalog.Skill(skill).match, traits = new List<string>(CurrentProfile.cards.Find(c => c.cardId == id).traits) };
         }
         void InitializeDebugSession()
         {
@@ -89,7 +90,7 @@ namespace Qiling
         }
         void OpenTraitEditor()
         {
-            if (battle != null && (battle.IsResolving || PresentationBusy)) { message = "正在结算，不能修改词条。"; return; }
+            if (battle != null) { message = "开战后整备/词条已锁定，请返回选择界面修改。"; return; }
             RememberComposition(); traitDraft = CurrentProfile.Copy(); editCard = 0; editPosition = 0; batchPosition = 0; batchReplaceAll = false;
             showTraitEditor = true; editorMessage = "免费调试：只修改词条，不修改主技能。草稿在点击保存/应用后生效；编辑时战斗暂停。"; RenderTraitEditor();
         }
@@ -126,7 +127,7 @@ namespace Qiling
             Label(panel, $"词条库：已实现{catalog.traits.Count(TraitSupport.Enabled)} / 未实现{catalog.traits.Count(t=>!t.pending && !TraitSupport.Enabled(t))} / 待定{catalog.traits.Count(t=>t.pending)}", 1035, 75, 550, 32, 21, gold);
             for (int i = 0; i < 9; i++)
             {
-                int cardIndex = i; var card = traitDraft.cards[i]; var original = catalog.Card(card.cardId); float y = 121 + i * 76;
+                int cardIndex = i; var card = traitDraft.cards[i]; var original = new CardDef {skill=traitDraft.Skill(catalog,card.cardId),match=catalog.Skill(traitDraft.Skill(catalog,card.cardId)).match}; float y = 121 + i * 76;
                 var row = Box(panel, "Trait Card " + i, 20, y, 995, 70, i == editCard ? new Color(.12f, .24f, .3f) : new Color(.065f, .11f, .17f));
                 Choice(row.gameObject,i==editCard);
                 Label(row, $"{i + 1}. {original.skill}\n{MatchName(original.match)}（主技能固定）", 9, 9, 197, 55, 18);
@@ -166,13 +167,13 @@ namespace Qiling
                 int position = i; var option = Button(panel, "第" + (i + 1) + "条", 257 + i * 80, 813, 73, 38, () => { batchPosition = position; RenderTraitEditor(); }, i == batchPosition ? new Color(.25f, .35f, .43f) : (Color?)null, 17); Choice(option.gameObject,i==batchPosition);
             }
             Button(panel, batchReplaceAll ? "覆盖全部：只留所选1条" : "保留其他词条位置", 505, 813, 235, 38, () => { batchReplaceAll = !batchReplaceAll; RenderTraitEditor(); }, null, 17);
-            var fill = Button(panel, "填入所选词条 → 五卡", 750, 813, 260, 38, () => EditorOperation(traitDraft.Batch(catalog, traitDraft.sequence, pickedTrait, batchPosition, batchReplaceAll)), null, 17); fill.interactable = TraitSupport.Enabled(selected);
+            var fill = Button(panel, "填入所选词条 → 五卡", 750, 813, 260, 38, () => EditorOperation(traitDraft.Batch(catalog, BatchCards(), pickedTrait, batchPosition, batchReplaceAll)), null, 17); fill.interactable = TraitSupport.Enabled(selected);
             string[][] presets = { new[] { "追击" }, new[] { "锋锐" }, new[] { "追击", "锋锐" }, new[] { "追击", "锋锐", "穿甲" } };
             for (int i = 0; i < presets.Length; i++)
             {
-                var preset = presets[i]; Button(panel, "五卡：" + string.Join("＋", preset), 25 + i * 248, 863, 237, 42, () => EditorOperation(traitDraft.Preset(catalog, traitDraft.sequence, preset)), null, 17);
+                var preset = presets[i]; Button(panel, "五卡：" + string.Join("＋", preset), 25 + i * 248, 863, 237, 42, () => EditorOperation(traitDraft.Preset(catalog, BatchCards(), preset)), null, 17);
             }
-            Label(panel, "批量覆盖选定五卡的词条，不改变卡序与1号位；不足五张请先在战斗中排谱。", 1035, 863, 540, 50, 17, muted);
+            Label(panel, "批量编辑已保存排谱五卡；不足五张时编辑九卡中的前五张。不改变开战卡序或主技能。", 1035, 863, 540, 50, 17, muted);
             Label(panel, editorMessage, 25, 914, 1550, 31, 18, gold);
             Button(panel, "保存，下次开战生效", 510, 15, 300, 46, () => SaveTraitDraft(false), null, 18);
             var apply = Button(panel, battle == null ? "保存并返回准备界面" : "保存并应用当前排谱", 825, 15, 390, 46, () => SaveTraitDraft(true), new Color(.2f, .39f, .33f), 18);
@@ -181,11 +182,12 @@ namespace Qiling
             Label(panel, "保存和返回位于顶部；返回不保存会放弃本次未保存的草稿。", 25, 952, 985, 34, 19, muted);
             Button(panel, "恢复本武器初始预组词条", 1035, 951, 360, 40, () =>
             {
-                var initial = DebugLoadout.Initial(catalog, traitDraft.weaponId); initial.sequence = new List<string>(traitDraft.sequence); initial.target = traitDraft.target;
-                traitDraft = initial; EditorOperation(null, "草稿已恢复初始预组词条；排谱不变，点击保存后生效。");
+                foreach(var card in traitDraft.cards)card.traits=new List<string>(catalog.Card(card.cardId).traits);
+                EditorOperation(null, "草稿已恢复初始词条；主技能、强化及排谱不变，点击保存后生效。");
             }, null, 18);
             Button(panel, "词条实现状态", 1408, 951, 167, 40, OpenTraitStatus, null, 17);
         }
+        IReadOnlyList<string> BatchCards()=>traitDraft.sequence.Count==5?traitDraft.sequence:traitDraft.cards.Take(5).Select(c=>c.cardId).ToList();
         void EditorOperation(string error, string success = "草稿已修改，点击保存/应用后生效。") { editorMessage = error ?? success; RenderTraitEditor(); }
         void SaveTraitDraft(bool applyNow)
         {
@@ -203,7 +205,7 @@ namespace Qiling
             RememberComposition(); SaveProfiles();
             directory = directory ?? Path.Combine(DebugFiles.Root, "Exports"); Directory.CreateDirectory(directory);
             int seed = battle?.Rng.Seed ?? debugSession.seed;
-            var bundle = new DebugTestBundle { sourceVersion = catalog.sourceVersion, catalogJson = JsonUtility.ToJson(catalog), savedProfiles = debugSession, replay = battle?.Replay, applied = battle?.Loadout, damage = battle?.Damage, presentationNodes = battle?.VisualEvents, targetTotals = battle?.TargetTotals, log = battle?.Log, explanation = "savedProfiles是下次开战配置，applied是当前已应用配置，replay.initial是开战快照。replay.steps依序记录每次成功出招的卡序/目标以及中途应用的词条快照。相同数据、种子与操作顺序可复现；catalogJson保存本次实际数值。" };
+            var bundle = new DebugTestBundle { sourceVersion = catalog.sourceVersion, catalogJson = JsonUtility.ToJson(battle?.Data??catalog), savedProfiles = debugSession, replay = battle?.Replay, applied = battle?.Loadout, damage = battle?.Damage, presentationNodes = battle?.VisualEvents, targetTotals = battle?.TargetTotals, log = battle?.Log, explanation = "savedProfiles是下次开战配置，applied是当前已应用配置（含九卡主技能与逐次成长），replay.initial是开战快照。开战后整备锁定；同数据、种子与操作顺序可复现。catalogJson保存本次实际遭遇数值，含独立成长候选敌人。" };
             string prefix = Path.Combine(directory, "QilingTest_" + seed + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") + "_" + Guid.NewGuid().ToString("N").Substring(0, 6));
             File.WriteAllText(prefix + ".json", JsonUtility.ToJson(bundle, true), new System.Text.UTF8Encoding(false));
             File.WriteAllText(prefix + ".txt", "按目标汇总\n" + (battle?.DamageSummary() ?? "尚未开战") + "\n\n" + string.Join("\n", battle?.Log ?? new List<string>()) + "\n\n待定规则\n" + string.Join("\n", catalog.pending), new System.Text.UTF8Encoding(false));

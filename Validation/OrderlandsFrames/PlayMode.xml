@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 03:09:23Z" end-time="2026-12-01 03:10:41Z" duration="78.139212">
+  <test-suite type="TestSuite" id="1071" name="nine-card-roguelike" fullname="nine-card-roguelike" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-01 03:09:23Z" end-time="2026-12-01 03:10:41Z" duration="78.139212" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1065" name="Qiling.Tests.PlayMode.dll" fullname="C:/YY/Card/nine-card-roguelike/Temp/OrderlandsDaylightUnity/Library/ScriptAssemblies/Qiling.Tests.PlayMode.dll" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-01 03:09:23Z" end-time="2026-12-01 03:10:41Z" duration="78.129572" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7464" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1066" name="Qiling" fullname="Qiling" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-01 03:09:23Z" end-time="2026-12-01 03:10:41Z" duration="78.127705" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1067" name="Tests" fullname="Qiling.Tests" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-01 03:09:23Z" end-time="2026-12-01 03:10:41Z" duration="78.126200" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="BattleLayoutTests" fullname="Qiling.Tests.BattleLayoutTests" classname="Qiling.Tests.BattleLayoutTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 03:09:23Z" end-time="2026-12-01 03:09:30Z" duration="6.408175" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="FanHoverHasStableDistinctClickableBandsAndScrollableDetails" fullname="Qiling.Tests.BattleLayoutTests.FanHoverHasStableDistinctClickableBandsAndScrollableDetails" methodname="FanHoverHasStableDistinctClickableBandsAndScrollableDetails" classname="Qiling.Tests.BattleLayoutTests" runstate="Runnable" seed="215959508" result="Passed" start-time="2026-12-01 03:09:23Z" end-time="2026-12-01 03:09:26Z" duration="2.781289" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="LayoutFitsMultipleAspectRatiosAndModalBlocksBattleInput" fullname="Qiling.Tests.BattleLayoutTests.LayoutFitsMultipleAspectRatiosAndModalBlocksBattleInput" methodname="LayoutFitsMultipleAspectRatiosAndModalBlocksBattleInput" classname="Qiling.Tests.BattleLayoutTests" runstate="Runnable" seed="77110791" result="Passed" start-time="2026-12-01 03:09:26Z" end-time="2026-12-01 03:09:28Z" duration="2.325019" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="SharedRailReadsProgressAndSeparatesCoincidentPortraitsWithoutChangingRules" fullname="Qiling.Tests.BattleLayoutTests.SharedRailReadsProgressAndSeparatesCoincidentPortraitsWithoutChangingRules" methodname="SharedRailReadsProgressAndSeparatesCoincidentPortraitsWithoutChangingRules" classname="Qiling.Tests.BattleLayoutTests" runstate="Runnable" seed="368254797" result="Passed" start-time="2026-12-01 03:09:28Z" end-time="2026-12-01 03:09:30Z" duration="1.282514" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1005" name="DaylightEncounterTests" fullname="Qiling.Tests.DaylightEncounterTests" classname="Qiling.Tests.DaylightEncounterTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 03:09:30Z" end-time="2026-12-01 03:09:52Z" duration="22.487590" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1006" name="BookOpensThenWindAndFireLoopWithPortraitOnlyRailAndFiveSlots" fullname="Qiling.Tests.DaylightEncounterTests.BookOpensThenWindAndFireLoopWithPortraitOnlyRailAndFiveSlots" methodname="BookOpensThenWindAndFireLoopWithPortraitOnlyRailAndFiveSlots" classname="Qiling.Tests.DaylightEncounterTests" runstate="Runnable" seed="1730946411" result="Passed" start-time="2026-12-01 03:09:30Z" end-time="2026-12-01 03:09:32Z" duration="2.284792" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="SingleAndMultipleShotsUseRealDamageAndWardAndFocusHaveDistinctEffects" fullname="Qiling.Tests.DaylightEncounterTests.SingleAndMultipleShotsUseRealDamageAndWardAndFocusHaveDistinctEffects" methodname="SingleAndMultipleShotsUseRealDamageAndWardAndFocusHaveDistinctEffects" classname="Qiling.Tests.DaylightEncounterTests" runstate="Runnable" seed="1777714453" result="Passed" start-time="2026-12-01 03:09:32Z" end-time="2026-12-01 03:09:39Z" duration="6.832912" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="SlimeLiveActionsAndRainbowPhasesResolveThenVictoryDefeatAndRetryRestoreStage" fullname="Qiling.Tests.DaylightEncounterTests.SlimeLiveActionsAndRainbowPhasesResolveThenVictoryDefeatAndRetryRestoreStage" methodname="SlimeLiveActionsAndRainbowPhasesResolveThenVictoryDefeatAndRetryRestoreStage" classname="Qiling.Tests.DaylightEncounterTests" runstate="Runnable" seed="940965049" result="Passed" start-time="2026-12-01 03:09:39Z" end-time="2026-12-01 03:09:52Z" duration="13.354534" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1017" name="FrameStripReview" fullname="Qiling.Tests.FrameStripReview" classname="Qiling.Tests.FrameStripReview" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 03:09:52Z" end-time="2026-12-01 03:10:34Z" duration="42.267346" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1018" name="ArrowSilhouettesShareCameraAndOrderedRealDamage" fullname="Qiling.Tests.FrameStripReview.ArrowSilhouettesShareCameraAndOrderedRealDamage" methodname="ArrowSilhouettesShareCameraAndOrderedRealDamage" classname="Qiling.Tests.FrameStripReview" runstate="Runnable" seed="1583176631" result="Passed" start-time="2026-12-01 03:09:52Z" end-time="2026-12-01 03:10:00Z" duration="7.899374" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="ContactBothHitPosesAndGroundedRainbowReview" fullname="Qiling.Tests.FrameStripReview.ContactBothHitPosesAndGroundedRainbowReview" methodname="ContactBothHitPosesAndGroundedRainbowReview" classname="Qiling.Tests.FrameStripReview" runstate="Runnable" seed="1017610" result="Passed" start-time="2026-12-01 03:10:00Z" end-time="2026-12-01 03:10:12Z" duration="12.250167" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="IdleIsFiveSecondsOfGroundedCels" fullname="Qiling.Tests.FrameStripReview.IdleIsFiveSecondsOfGroundedCels" methodname="IdleIsFiveSecondsOfGroundedCels" classname="Qiling.Tests.FrameStripReview" runstate="Runnable" seed="1440325165" result="Passed" start-time="2026-12-01 03:10:12Z" end-time="2026-12-01 03:10:19Z" duration="6.313788" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="SupportStatusAbsorptionBlockAndDodgeUseTheirOwnCues" fullname="Qiling.Tests.FrameStripReview.SupportStatusAbsorptionBlockAndDodgeUseTheirOwnCues" methodname="SupportStatusAbsorptionBlockAndDodgeUseTheirOwnCues" classname="Qiling.Tests.FrameStripReview" runstate="Runnable" seed="975979240" result="Passed" start-time="2026-12-01 03:10:19Z" end-time="2026-12-01 03:10:34Z" duration="15.786213" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1041" name="PresentationFlowTests" fullname="Qiling.Tests.PresentationFlowTests" classname="Qiling.Tests.PresentationFlowTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 03:10:34Z" end-time="2026-12-01 03:10:41Z" duration="6.958396" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1043" name="ConfiguredProjectileAndImpactPrefabActuallyPlayAndFinish" fullname="Qiling.Tests.PresentationFlowTests.ConfiguredProjectileAndImpactPrefabActuallyPlayAndFinish" methodname="ConfiguredProjectileAndImpactPrefabActuallyPlayAndFinish" classname="Qiling.Tests.PresentationFlowTests" runstate="Runnable" seed="1559875501" result="Passed" start-time="2026-12-01 03:10:34Z" end-time="2026-12-01 03:10:37Z" duration="2.942983" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="MissingAnimationsEffectsAndNullCurvesCannotBlockSegmentPlayback" fullname="Qiling.Tests.PresentationFlowTests.MissingAnimationsEffectsAndNullCurvesCannotBlockSegmentPlayback" methodname="MissingAnimationsEffectsAndNullCurvesCannotBlockSegmentPlayback" classname="Qiling.Tests.PresentationFlowTests" runstate="Runnable" seed="1937785518" result="Passed" start-time="2026-12-01 03:10:37Z" end-time="2026-12-01 03:10:41Z" duration="3.709402" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="SceneEditsSurviveBindingAndRetryAndSingleBossHidesUnusedViews" fullname="Qiling.Tests.PresentationFlowTests.SceneEditsSurviveBindingAndRetryAndSingleBossHidesUnusedViews" methodname="SceneEditsSurviveBindingAndRetryAndSingleBossHidesUnusedViews" classname="Qiling.Tests.PresentationFlowTests" runstate="Runnable" seed="1664818076" result="Passed" start-time="2026-12-01 03:10:41Z" end-time="2026-12-01 03:10:41Z" duration="0.302493" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/student/AppData/LocalLow/DefaultCompany/nine-card-roguelike\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,1643 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="260" result="Passed" total="260" passed="260" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-30 00:55:42Z" end-time="2026-10-30 00:55:45Z" duration="2.7870895">
+  <test-suite type="TestSuite" id="1000" name="nine-card-roguelike" fullname="nine-card-roguelike" runstate="Runnable" testcasecount="268" result="Passed" start-time="2026-10-30 00:55:42Z" end-time="2026-10-30 00:55:45Z" duration="2.787090" total="260" passed="260" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1292" name="Qiling.Tests.EditMode.dll" fullname="C:/YY/Card/nine-card-roguelike/Validation/CalibrationSandbox/UnityProject/Library/ScriptAssemblies/Qiling.Tests.EditMode.dll" runstate="Runnable" testcasecount="268" result="Passed" start-time="2026-10-30 00:55:42Z" end-time="2026-10-30 00:55:45Z" duration="2.777317" total="260" passed="260" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="1792" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1293" name="Qiling" fullname="Qiling" runstate="Runnable" testcasecount="268" result="Passed" start-time="2026-10-30 00:55:42Z" end-time="2026-10-30 00:55:45Z" duration="2.773396" total="260" passed="260" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1294" name="Tests" fullname="Qiling.Tests" runstate="Runnable" testcasecount="268" result="Passed" start-time="2026-10-30 00:55:42Z" end-time="2026-10-30 00:55:45Z" duration="2.768850" total="260" passed="260" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="BattleEngineTests" fullname="Qiling.Tests.BattleEngineTests" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-10-30 00:55:42Z" end-time="2026-10-30 00:55:43Z" duration="0.243002" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1030" name="AmplificationIsRelativeAndDoesNotIncreaseShieldCoefficientsOrNegativeCosts" fullname="Qiling.Tests.BattleEngineTests.AmplificationIsRelativeAndDoesNotIncreaseShieldCoefficientsOrNegativeCosts" methodname="AmplificationIsRelativeAndDoesNotIncreaseShieldCoefficientsOrNegativeCosts" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1022453134" result="Passed" start-time="2026-10-30 00:55:42Z" end-time="2026-10-30 00:55:43Z" duration="0.058682" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="BlockIsPerSegmentRangedOnlyAndPreventsPoisonOnHit" fullname="Qiling.Tests.BattleEngineTests.BlockIsPerSegmentRangedOnlyAndPreventsPoisonOnHit" methodname="BlockIsPerSegmentRangedOnlyAndPreventsPoisonOnHit" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1195956458" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.011439" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="BonusIsSingleShareAcrossNativeSegmentsAndNotCoefficientPoints" fullname="Qiling.Tests.BattleEngineTests.BonusIsSingleShareAcrossNativeSegmentsAndNotCoefficientPoints" methodname="BonusIsSingleShareAcrossNativeSegmentsAndNotCoefficientPoints" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1317978816" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.005212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1034" name="BossCyclesDefensesAndIntentsAfterCompleteActions" fullname="Qiling.Tests.BattleEngineTests.BossCyclesDefensesAndIntentsAfterCompleteActions" methodname="BossCyclesDefensesAndIntentsAfterCompleteActions" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="657832860" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003821" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="BurnTicksOnTargetAndExpiresAfterTwoTargetActions" fullname="Qiling.Tests.BattleEngineTests.BurnTicksOnTargetAndExpiresAfterTwoTargetActions" methodname="BurnTicksOnTargetAndExpiresAfterTwoTargetActions" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="895198726" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003850" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="CounterOnlyOncePerCastAndRespectsFrontRow" fullname="Qiling.Tests.BattleEngineTests.CounterOnlyOncePerCastAndRespectsFrontRow" methodname="CounterOnlyOncePerCastAndRespectsFrontRow" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="198542217" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004074" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="CounterPursuitsUseFixedCoefficientsAndRecordSkillInheritance" fullname="Qiling.Tests.BattleEngineTests.CounterPursuitsUseFixedCoefficientsAndRecordSkillInheritance" methodname="CounterPursuitsUseFixedCoefficientsAndRecordSkillInheritance" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="568172034" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.010584" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="DataHasFiveCorrectPanelsAndNineDistinctEntitiesEach" fullname="Qiling.Tests.BattleEngineTests.DataHasFiveCorrectPanelsAndNineDistinctEntitiesEach" methodname="DataHasFiveCorrectPanelsAndNineDistinctEntitiesEach" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1379098199" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004624" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="DeadTargetTransfersMeleeSegmentsToBackAndReadsNewDefense" fullname="Qiling.Tests.BattleEngineTests.DeadTargetTransfersMeleeSegmentsToBackAndReadsNewDefense" methodname="DeadTargetTransfersMeleeSegmentsToBackAndReadsNewDefense" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1904008053" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003216" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="DodgeHappensBeforeBlockAndConsumesNeitherBlockNorShield" fullname="Qiling.Tests.BattleEngineTests.DodgeHappensBeforeBlockAndConsumesNeitherBlockNorShield" methodname="DodgeHappensBeforeBlockAndConsumesNeitherBlockNorShield" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1273042947" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002632" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="DuplicateAndCrossWeaponEntitiesRejected" fullname="Qiling.Tests.BattleEngineTests.DuplicateAndCrossWeaponEntitiesRejected" methodname="DuplicateAndCrossWeaponEntitiesRejected" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1928574861" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001043" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="DurationExtensionSumsRelativeThenCeilsOnce" fullname="Qiling.Tests.BattleEngineTests.DurationExtensionSumsRelativeThenCeilsOnce" methodname="DurationExtensionSumsRelativeThenCeilsOnce" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1255106892" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000628" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="EveryWeaponCanFinishAllFourEncountersWithoutInfiniteLoop" fullname="Qiling.Tests.BattleEngineTests.EveryWeaponCanFinishAllFourEncountersWithoutInfiniteLoop" methodname="EveryWeaponCanFinishAllFourEncountersWithoutInfiniteLoop" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1278089232" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.052096" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="FivePursuitsAreFifteenSegmentsAnd750PercentRegardlessOfMainSkill" fullname="Qiling.Tests.BattleEngineTests.FivePursuitsAreFifteenSegmentsAnd750PercentRegardlessOfMainSkill" methodname="FivePursuitsAreFifteenSegmentsAnd750PercentRegardlessOfMainSkill" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="344716864" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002798" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="FlyingShieldAlwaysSwitchesAndCanReturnToEarlierTarget" fullname="Qiling.Tests.BattleEngineTests.FlyingShieldAlwaysSwitchesAndCanReturnToEarlierTarget" methodname="FlyingShieldAlwaysSwitchesAndCanReturnToEarlierTarget" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1840981334" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001301" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="FlyingShieldStopsWithOneLegalTarget" fullname="Qiling.Tests.BattleEngineTests.FlyingShieldStopsWithOneLegalTarget" methodname="FlyingShieldStopsWithOneLegalTarget" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="705477628" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000761" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="FreezeResilienceAndSourceNextTurnUnfreezePreserveProgress" fullname="Qiling.Tests.BattleEngineTests.FreezeResilienceAndSourceNextTurnUnfreezePreserveProgress" methodname="FreezeResilienceAndSourceNextTurnUnfreezePreserveProgress" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1888830409" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001198" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="GuardCannotSelectSelfButItsTraitWorksInLaterSlot" fullname="Qiling.Tests.BattleEngineTests.GuardCannotSelectSelfButItsTraitWorksInLaterSlot" methodname="GuardCannotSelectSelfButItsTraitWorksInLaterSlot" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="4579544" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000795" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="HalfUpRoundAndDefenseFormulaArePerSegment" fullname="Qiling.Tests.BattleEngineTests.HalfUpRoundAndDefenseFormulaArePerSegment" methodname="HalfUpRoundAndDefenseFormulaArePerSegment" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1907859352" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000612" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="MainCardsOwnTraitUsesSlotOneAndActualSequenceLength" fullname="Qiling.Tests.BattleEngineTests.MainCardsOwnTraitUsesSlotOneAndActualSequenceLength" methodname="MainCardsOwnTraitUsesSlotOneAndActualSequenceLength" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1445972543" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000430" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="MeleeFrontRestrictionAndRangedBackSelection" fullname="Qiling.Tests.BattleEngineTests.MeleeFrontRestrictionAndRangedBackSelection" methodname="MeleeFrontRestrictionAndRangedBackSelection" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="2127887976" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000548" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="OneMainSkillMismatchOccupiesSlotAndTotalChainUsesAllCards" fullname="Qiling.Tests.BattleEngineTests.OneMainSkillMismatchOccupiesSlotAndTotalChainUsesAllCards" methodname="OneMainSkillMismatchOccupiesSlotAndTotalChainUsesAllCards" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1218413327" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000905" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="PoisonReadsInstantStacksAbsorbsShieldThenLosesOne" fullname="Qiling.Tests.BattleEngineTests.PoisonReadsInstantStacksAbsorbsShieldThenLosesOne" methodname="PoisonReadsInstantStacksAbsorbsShieldThenLosesOne" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1479607718" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000715" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="PreviewUsesSameDamageButNeverMutatesBattleOrRandom" fullname="Qiling.Tests.BattleEngineTests.PreviewUsesSameDamageButNeverMutatesBattleOrRandom" methodname="PreviewUsesSameDamageButNeverMutatesBattleOrRandom" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="731623645" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.010389" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="PursuitCoefficientIsIndependentOfSlotAndCount" fullname="Qiling.Tests.BattleEngineTests.PursuitCoefficientIsIndependentOfSlotAndCount" methodname="PursuitCoefficientIsIndependentOfSlotAndCount" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1128607280" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000659" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="PursuitConstantBaseIsIndependentOfBlockCriticalDefenseAndShield" fullname="Qiling.Tests.BattleEngineTests.PursuitConstantBaseIsIndependentOfBlockCriticalDefenseAndShield" methodname="PursuitConstantBaseIsIndependentOfBlockCriticalDefenseAndShield" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1102942903" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001989" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="PursuitIgnoresNativeCoefficientsAndDuplicateGroupsUseConstantCoefficient" fullname="Qiling.Tests.BattleEngineTests.PursuitIgnoresNativeCoefficientsAndDuplicateGroupsUseConstantCoefficient" methodname="PursuitIgnoresNativeCoefficientsAndDuplicateGroupsUseConstantCoefficient" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="582011802" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004324" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="PursuitReadsMainSkillAttributeIncludingDefenseAndCombinedAttack" fullname="Qiling.Tests.BattleEngineTests.PursuitReadsMainSkillAttributeIncludingDefenseAndCombinedAttack" methodname="PursuitReadsMainSkillAttributeIncludingDefenseAndCombinedAttack" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1911476361" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006129" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="PursuitRetargetReadsNewDefenseWithSameCoefficient" fullname="Qiling.Tests.BattleEngineTests.PursuitRetargetReadsNewDefenseWithSameCoefficient" methodname="PursuitRetargetReadsNewDefenseWithSameCoefficient" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1170367690" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002022" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="ReflectionReadsAbsorbedShieldPlusActualHpAndCannotReflectRecursively" fullname="Qiling.Tests.BattleEngineTests.ReflectionReadsAbsorbedShieldPlusActualHpAndCannotReflectRecursively" methodname="ReflectionReadsAbsorbedShieldPlusActualHpAndCannotReflectRecursively" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="860327425" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001588" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="SelfAppliedDurationSkipsCurrentActionAndOtherUnitsDoNotTickIt" fullname="Qiling.Tests.BattleEngineTests.SelfAppliedDurationSkipsCurrentActionAndOtherUnitsDoNotTickIt" methodname="SelfAppliedDurationSkipsCurrentActionAndOtherUnitsDoNotTickIt" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="265684155" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000752" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="SelfPullSurvivesActionResetAndAlreadyStartedActionIsNotCancelledByPush" fullname="Qiling.Tests.BattleEngineTests.SelfPullSurvivesActionResetAndAlreadyStartedActionIsNotCancelledByPush" methodname="SelfPullSurvivesActionResetAndAlreadyStartedActionIsNotCancelledByPush" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1953109525" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000639" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="SevenNativeSegmentsConsumeFiveBlocksAndEachRemainingSegmentRounds" fullname="Qiling.Tests.BattleEngineTests.SevenNativeSegmentsConsumeFiveBlocksAndEachRemainingSegmentRounds" methodname="SevenNativeSegmentsConsumeFiveBlocksAndEachRemainingSegmentRounds" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1537434884" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000920" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="ShieldBreakConsumesOnceAndNoPursuitResourceBonus" fullname="Qiling.Tests.BattleEngineTests.ShieldBreakConsumesOnceAndNoPursuitResourceBonus" methodname="ShieldBreakConsumesOnceAndNoPursuitResourceBonus" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="880701003" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000769" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="SimultaneousReadyOrderReproducibleAndWaitingPushRemovesQualification" fullname="Qiling.Tests.BattleEngineTests.SimultaneousReadyOrderReproducibleAndWaitingPushRemovesQualification" methodname="SimultaneousReadyOrderReproducibleAndWaitingPushRemovesQualification" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="984280374" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001024" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="SpeedNaturallyDeterminesFirstActor" fullname="Qiling.Tests.BattleEngineTests.SpeedNaturallyDeterminesFirstActor" methodname="SpeedNaturallyDeterminesFirstActor" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="639065781" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000441" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="StackableWeaknessAddsAndRefreshesInsteadOfMultiplyingDuration" fullname="Qiling.Tests.BattleEngineTests.StackableWeaknessAddsAndRefreshesInsteadOfMultiplyingDuration" methodname="StackableWeaknessAddsAndRefreshesInsteadOfMultiplyingDuration" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="1275340347" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000572" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="SweepSplitsBonusAcrossActualNativeTargets" fullname="Qiling.Tests.BattleEngineTests.SweepSplitsBonusAcrossActualNativeTargets" methodname="SweepSplitsBonusAcrossActualNativeTargets" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="2106763227" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000682" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="TimelinePausesWhilePlayerComposesAndPreservesOtherProgress" fullname="Qiling.Tests.BattleEngineTests.TimelinePausesWhilePlayerComposesAndPreservesOtherProgress" methodname="TimelinePausesWhilePlayerComposesAndPreservesOtherProgress" classname="Qiling.Tests.BattleEngineTests" runstate="Runnable" seed="88580681" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001225" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1041" name="BuffDurationTests" fullname="Qiling.Tests.BuffDurationTests" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.043217" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1050" name="AllowedRefreshKeepsLongerRemainderAndSkipsRefreshTurnWhileUndefinedRepeatStaysRestricted" fullname="Qiling.Tests.BuffDurationTests.AllowedRefreshKeepsLongerRemainderAndSkipsRefreshTurnWhileUndefinedRepeatStaysRestricted" methodname="AllowedRefreshKeepsLongerRemainderAndSkipsRefreshTurnWhileUndefinedRepeatStaysRestricted" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" seed="951852411" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006490" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="DuplicateExtensionsUseModifiedChainAndGainBeforeOneFinalCeiling" fullname="Qiling.Tests.BuffDurationTests.DuplicateExtensionsUseModifiedChainAndGainBeforeOneFinalCeiling" methodname="DuplicateExtensionsUseModifiedChainAndGainBeforeOneFinalCeiling" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" seed="836254994" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001928" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="EveryDefinedTimedBuffAndCounterUsesCalculatedDurationAndOwnerClock" fullname="Qiling.Tests.BuffDurationTests.EveryDefinedTimedBuffAndCounterUsesCalculatedDurationAndOwnerClock" methodname="EveryDefinedTimedBuffAndCounterUsesCalculatedDurationAndOwnerClock" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" seed="899843814" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.013652" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Checked timed buff / counter fields: 19
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1046" name="RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick" fullname="Qiling.Tests.BuffDurationTests.RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.016139" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1042" name="RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick(0,5,0)" fullname="Qiling.Tests.BuffDurationTests.RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick(0,5,0)" methodname="RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" seed="179296237" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003991" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1043" name="RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick(1,8,0.5d)" fullname="Qiling.Tests.BuffDurationTests.RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick(1,8,0.5d)" methodname="RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" seed="1171478508" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003552" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1044" name="RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick(2,10,1)" fullname="Qiling.Tests.BuffDurationTests.RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick(2,10,1)" methodname="RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" seed="337663946" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002971" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick(3,13,1.5d)" fullname="Qiling.Tests.BuffDurationTests.RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick(3,13,1.5d)" methodname="RequestedDurationCasesMatchPreviewCastAndEveryOwnerTick" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" seed="272849364" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003147" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1047" name="StrengtheningAffectsAttackPointsButOnlyAmplificationChangesSpeedPercent" fullname="Qiling.Tests.BuffDurationTests.StrengtheningAffectsAttackPointsButOnlyAmplificationChangesSpeedPercent" methodname="StrengtheningAffectsAttackPointsButOnlyAmplificationChangesSpeedPercent" classname="Qiling.Tests.BuffDurationTests" runstate="Runnable" seed="143333254" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001647" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1053" name="ChainGrowthTests" fullname="Qiling.Tests.ChainGrowthTests" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.431345" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1070" name="AllAllyBuffAppliesToEachActualRecipientWithoutTurningIntoEnemyEffect" fullname="Qiling.Tests.ChainGrowthTests.AllAllyBuffAppliesToEachActualRecipientWithoutTurningIntoEnemyEffect" methodname="AllAllyBuffAppliesToEachActualRecipientWithoutTurningIntoEnemyEffect" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1087069173" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006519" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="AllPrebuiltCardsUseOneThreeFiveActualTotalChainAndOneSharedSkillDefinition" fullname="Qiling.Tests.ChainGrowthTests.AllPrebuiltCardsUseOneThreeFiveActualTotalChainAndOneSharedSkillDefinition" methodname="AllPrebuiltCardsUseOneThreeFiveActualTotalChainAndOneSharedSkillDefinition" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1286361513" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.160159" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1068" name="BerserkBenefitsAndDefensePenaltiesExpireTogetherAndDoNotAmplifyCosts" fullname="Qiling.Tests.ChainGrowthTests.BerserkBenefitsAndDefensePenaltiesExpireTogetherAndDoNotAmplifyCosts" methodname="BerserkBenefitsAndDefensePenaltiesExpireTogetherAndDoNotAmplifyCosts" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1291541961" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003290" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1067" name="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" fullname="Qiling.Tests.ChainGrowthTests.EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.225203" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1054" name="ChainDuration_鹰眼校准" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_鹰眼校准" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="330939794" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.008873" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1055" name="ChainDuration_磐石之躯" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_磐石之躯" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="366422770" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.007483" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="ChainDuration_狂战之怒" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_狂战之怒" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1689498727" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.012208" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="ChainDuration_魔力灌注" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_魔力灌注" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1403185168" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.013917" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1058" name="ChainDuration_轻羽术" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_轻羽术" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1776561847" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.019385" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1059" name="ChainDuration_迅攻架势" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_迅攻架势" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="660846999" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.025141" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1060" name="ChainDuration_钢铁意志" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_钢铁意志" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="664213198" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.080410" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1061" name="ChainDuration_护盾强化" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_护盾强化" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1729623273" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.010677" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1062" name="ChainDuration_战意" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_战意" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="192477483" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006124" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1063" name="ChainDuration_护身之风" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_护身之风" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1855535890" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006892" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="ChainDuration_疾风步" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_疾风步" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="740789720" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.009150" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1065" name="ChainDuration_坚岩加护" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_坚岩加护" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="420257813" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.009478" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1066" name="ChainDuration_盾墙号令" fullname="Qiling.Tests.ChainGrowthTests.ChainDuration_盾墙号令" methodname="EveryRegularBuffUsesActualTotalChainThenCombinedContinuation" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1427517661" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.008765" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1071" name="ExcludedSkillsKeepLiteralDurationAndBlockCountDoesNotReadExtension" fullname="Qiling.Tests.ChainGrowthTests.ExcludedSkillsKeepLiteralDurationAndBlockCountDoesNotReadExtension" methodname="ExcludedSkillsKeepLiteralDurationAndBlockCountDoesNotReadExtension" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1223868710" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006220" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1069" name="GaleStepSeparatesPercentageSpeedFromImmediateProgressAndKeepsCap" fullname="Qiling.Tests.ChainGrowthTests.GaleStepSeparatesPercentageSpeedFromImmediateProgressAndKeepsCap" methodname="GaleStepSeparatesPercentageSpeedFromImmediateProgressAndKeepsCap" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1248528853" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.005189" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1073" name="LandingIsARealSecondIndependentRecordAndPursuitRemainsFixedHalf" fullname="Qiling.Tests.ChainGrowthTests.LandingIsARealSecondIndependentRecordAndPursuitRemainsFixedHalf" methodname="LandingIsARealSecondIndependentRecordAndPursuitRemainsFixedHalf" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="1098033059" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.005203" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="MultipleCastsInsideOneActionDoNotTickUntilTheSingleActionEnd" fullname="Qiling.Tests.ChainGrowthTests.MultipleCastsInsideOneActionDoNotTickUntilTheSingleActionEnd" methodname="MultipleCastsInsideOneActionDoNotTickUntilTheSingleActionEnd" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="735121953" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.007414" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1074" name="RuleSnapshotAndInspectorAssetsAgreeOnAllConfirmedGrowthFields" fullname="Qiling.Tests.ChainGrowthTests.RuleSnapshotAndInspectorAssetsAgreeOnAllConfirmedGrowthFields" methodname="RuleSnapshotAndInspectorAssetsAgreeOnAllConfirmedGrowthFields" classname="Qiling.Tests.ChainGrowthTests" runstate="Runnable" seed="337681918" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006630" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1076" name="CompleteTraitTests" fullname="Qiling.Tests.CompleteTraitTests" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.081804" total="29" passed="29" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1077" name="AllDefinedTraitsEquipSaveReadAndRejectOnlyPendingPlaceholder" fullname="Qiling.Tests.CompleteTraitTests.AllDefinedTraitsEquipSaveReadAndRejectOnlyPendingPlaceholder" methodname="AllDefinedTraitsEquipSaveReadAndRejectOnlyPendingPlaceholder" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1071048503" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.018337" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1108" name="AllNewEffectsInPreviewUseCloneAndPreserveFormalRngAndSnapshots" fullname="Qiling.Tests.CompleteTraitTests.AllNewEffectsInPreviewUseCloneAndPreserveFormalRngAndSnapshots" methodname="AllNewEffectsInPreviewUseCloneAndPreserveFormalRngAndSnapshots" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="673084817" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006442" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1080" name="ExecuteChecksStrictThresholdAndNewTargetAfterKill" fullname="Qiling.Tests.CompleteTraitTests.ExecuteChecksStrictThresholdAndNewTargetAfterKill" methodname="ExecuteChecksStrictThresholdAndNewTargetAfterKill" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1904189733" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001823" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1078" name="FocusReallyRaisesAndCapsCriticalRateWithoutChangingCoefficient" fullname="Qiling.Tests.CompleteTraitTests.FocusReallyRaisesAndCapsCriticalRateWithoutChangingCoefficient" methodname="FocusReallyRaisesAndCapsCriticalRateWithoutChangingCoefficient" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1132148020" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002136" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1097" name="GainConditionsUseRevisedChainAndAdjacentMainTypes" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.012087" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1086" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁收益&quot;,3,2)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁收益&quot;,3,2)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="340685694" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001321" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1087" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁收益&quot;,2,1)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁收益&quot;,2,1)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1495858749" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000788" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁蓄势&quot;,3,1.5d)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁蓄势&quot;,3,1.5d)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1246008122" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000792" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁蓄势&quot;,2,1)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁蓄势&quot;,2,1)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="674332527" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000647" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1090" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁协奏&quot;,2,1.75d)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁协奏&quot;,2,1.75d)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1736622936" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000528" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1091" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁协奏&quot;,3,1)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;连锁协奏&quot;,3,1)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="2689530" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000501" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1092" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;同调&quot;,2,1.5d)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;同调&quot;,2,1.5d)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="274350906" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000496" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1093" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;同调&quot;,1,1)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;同调&quot;,1,1)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="226895763" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000559" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;交织&quot;,4,1.5d)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;交织&quot;,4,1.5d)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1423955925" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000548" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1095" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;交织&quot;,1,1)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;交织&quot;,1,1)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1474181118" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000591" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1096" name="GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;交织&quot;,2,1)" fullname="Qiling.Tests.CompleteTraitTests.GainConditionsUseRevisedChainAndAdjacentMainTypes(&quot;交织&quot;,2,1)" methodname="GainConditionsUseRevisedChainAndAdjacentMainTypes" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="659156864" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000734" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1098" name="GainsAddWithoutRecursionAndPursuitCoefficientStaysFiftyPercent" fullname="Qiling.Tests.CompleteTraitTests.GainsAddWithoutRecursionAndPursuitCoefficientStaysFiftyPercent" methodname="GainsAddWithoutRecursionAndPursuitCoefficientStaysFiftyPercent" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="717617296" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001562" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1099" name="HarmonyAndWeavingCannotMakeMismatchedBeneficiaryEffective" fullname="Qiling.Tests.CompleteTraitTests.HarmonyAndWeavingCannotMakeMismatchedBeneficiaryEffective" methodname="HarmonyAndWeavingCannotMakeMismatchedBeneficiaryEffective" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="894235812" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001062" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1107" name="MirrorBounceKeepsNativePathAndNeverGeneratesPursuit" fullname="Qiling.Tests.CompleteTraitTests.MirrorBounceKeepsNativePathAndNeverGeneratesPursuit" methodname="MirrorBounceKeepsNativePathAndNeverGeneratesPursuit" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="877649921" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003324" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1103" name="MirrorCopiesConfirmedHealingAndShieldBase" fullname="Qiling.Tests.CompleteTraitTests.MirrorCopiesConfirmedHealingAndShieldBase" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003948" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1101" name="MirrorCopiesConfirmedHealingAndShieldBase(&quot;治愈术&quot;)" fullname="Qiling.Tests.CompleteTraitTests.MirrorCopiesConfirmedHealingAndShieldBase(&quot;治愈术&quot;)" methodname="MirrorCopiesConfirmedHealingAndShieldBase" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="713274943" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001571" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1102" name="MirrorCopiesConfirmedHealingAndShieldBase(&quot;坚盾&quot;)" fullname="Qiling.Tests.CompleteTraitTests.MirrorCopiesConfirmedHealingAndShieldBase(&quot;坚盾&quot;)" methodname="MirrorCopiesConfirmedHealingAndShieldBase" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="525423053" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000910" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1100" name="MirrorCopiesNativeSegmentsWithoutTraitsPursuitsBonusOrOtherMirrors" fullname="Qiling.Tests.CompleteTraitTests.MirrorCopiesNativeSegmentsWithoutTraitsPursuitsBonusOrOtherMirrors" methodname="MirrorCopiesNativeSegmentsWithoutTraitsPursuitsBonusOrOtherMirrors" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="165345663" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002427" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1106" name="MirrorRejectsOnlyUnconfirmedControlDurationAndFractionalStacks" fullname="Qiling.Tests.CompleteTraitTests.MirrorRejectsOnlyUnconfirmedControlDurationAndFractionalStacks" methodname="MirrorRejectsOnlyUnconfirmedControlDurationAndFractionalStacks" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1887861727" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003104" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1104" name="MirrorRestrictionsOnlyBlockSpecificResourceAndControlCombinations" fullname="Qiling.Tests.CompleteTraitTests.MirrorRestrictionsOnlyBlockSpecificResourceAndControlCombinations" methodname="MirrorRestrictionsOnlyBlockSpecificResourceAndControlCombinations" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="2062971979" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001887" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1105" name="MirrorScalesFractionalDamageAndKeepsIndividualHitsAndLegalRetargets" fullname="Qiling.Tests.CompleteTraitTests.MirrorScalesFractionalDamageAndKeepsIndividualHitsAndLegalRetargets" methodname="MirrorScalesFractionalDamageAndKeepsIndividualHitsAndLegalRetargets" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="490365432" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002506" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1081" name="OpeningDebuffEnablesOpportunityOnlyOnLaterPursuits" fullname="Qiling.Tests.CompleteTraitTests.OpeningDebuffEnablesOpportunityOnlyOnLaterPursuits" methodname="OpeningDebuffEnablesOpportunityOnlyOnLaterPursuits" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="968065977" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002315" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1084" name="RiftOnlyAddsCorrespondingPenetrationOnCriticalSegments" fullname="Qiling.Tests.CompleteTraitTests.RiftOnlyAddsCorrespondingPenetrationOnCriticalSegments" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.005019" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1082" name="RiftOnlyAddsCorrespondingPenetrationOnCriticalSegments(False)" fullname="Qiling.Tests.CompleteTraitTests.RiftOnlyAddsCorrespondingPenetrationOnCriticalSegments(False)" methodname="RiftOnlyAddsCorrespondingPenetrationOnCriticalSegments" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1718241815" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002163" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1083" name="RiftOnlyAddsCorrespondingPenetrationOnCriticalSegments(True)" fullname="Qiling.Tests.CompleteTraitTests.RiftOnlyAddsCorrespondingPenetrationOnCriticalSegments(True)" methodname="RiftOnlyAddsCorrespondingPenetrationOnCriticalSegments" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1585834778" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001032" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1079" name="SuppressionChecksCurrentHpAtEveryNativeHit" fullname="Qiling.Tests.CompleteTraitTests.SuppressionChecksCurrentHpAtEveryNativeHit" methodname="SuppressionChecksCurrentHpAtEveryNativeHit" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="1024639943" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002642" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1085" name="ThroughSplitsCorrectedDamageAndConservesTotalWithShieldAndOverkill" fullname="Qiling.Tests.CompleteTraitTests.ThroughSplitsCorrectedDamageAndConservesTotalWithShieldAndOverkill" methodname="ThroughSplitsCorrectedDamageAndConservesTotalWithShieldAndOverkill" classname="Qiling.Tests.CompleteTraitTests" runstate="Runnable" seed="395548240" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001883" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1109" name="DebugLoadoutTests" fullname="Qiling.Tests.DebugLoadoutTests" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.066453" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1128" name="AppliedSnapshotDoesNotFollowDraftAndRefusesEnemyActionWindow" fullname="Qiling.Tests.DebugLoadoutTests.AppliedSnapshotDoesNotFollowDraftAndRefusesEnemyActionWindow" methodname="AppliedSnapshotDoesNotFollowDraftAndRefusesEnemyActionWindow" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="683088152" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001811" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1120" name="BatchKeepsOtherPositionsAndSequenceAndIsAtomicWhenSlotWouldHaveGap" fullname="Qiling.Tests.DebugLoadoutTests.BatchKeepsOtherPositionsAndSequenceAndIsAtomicWhenSlotWouldHaveGap" methodname="BatchKeepsOtherPositionsAndSequenceAndIsAtomicWhenSlotWouldHaveGap" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="9074620" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001590" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1110" name="CanUseDuplicateAndMismatchedTraitsWithoutChangingSkillOrCatalog" fullname="Qiling.Tests.DebugLoadoutTests.CanUseDuplicateAndMismatchedTraitsWithoutChangingSkillOrCatalog" methodname="CanUseDuplicateAndMismatchedTraitsWithoutChangingSkillOrCatalog" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="594968345" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000893" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1113" name="ChainReactionCanBeEquippedAndThreeCategoriesHaveExplicitReasons" fullname="Qiling.Tests.DebugLoadoutTests.ChainReactionCanBeEquippedAndThreeCategoriesHaveExplicitReasons" methodname="ChainReactionCanBeEquippedAndThreeCategoriesHaveExplicitReasons" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="623311782" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003012" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1118" name="ChainReactionFeedsOtherMatchedTraitsAndStillChecksMainSkillType" fullname="Qiling.Tests.DebugLoadoutTests.ChainReactionFeedsOtherMatchedTraitsAndStillChecksMainSkillType" methodname="ChainReactionFeedsOtherMatchedTraitsAndStillChecksMainSkillType" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="23000357" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002184" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1116" name="ChainReactionResolvesBeforePursuitRegardlessOfTraitOrder" fullname="Qiling.Tests.DebugLoadoutTests.ChainReactionResolvesBeforePursuitRegardlessOfTraitOrder" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.007257" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1114" name="ChainReactionResolvesBeforePursuitRegardlessOfTraitOrder(False)" fullname="Qiling.Tests.DebugLoadoutTests.ChainReactionResolvesBeforePursuitRegardlessOfTraitOrder(False)" methodname="ChainReactionResolvesBeforePursuitRegardlessOfTraitOrder" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="1723363587" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002995" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1115" name="ChainReactionResolvesBeforePursuitRegardlessOfTraitOrder(True)" fullname="Qiling.Tests.DebugLoadoutTests.ChainReactionResolvesBeforePursuitRegardlessOfTraitOrder(True)" methodname="ChainReactionResolvesBeforePursuitRegardlessOfTraitOrder" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="543762358" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002293" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1119" name="CounterKeepsChainReactionFromCastSnapshotWhenDraftChanges" fullname="Qiling.Tests.DebugLoadoutTests.CounterKeepsChainReactionFromCastSnapshotWhenDraftChanges" methodname="CounterKeepsChainReactionFromCastSnapshotWhenDraftChanges" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="356835742" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003124" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1130" name="DetailedTotalsSeparateCalculatedShieldLifeAndOverkillPerTarget" fullname="Qiling.Tests.DebugLoadoutTests.DetailedTotalsSeparateCalculatedShieldLifeAndOverkillPerTarget" methodname="DetailedTotalsSeparateCalculatedShieldLifeAndOverkillPerTarget" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="544263977" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001295" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1117" name="DuplicateChainReactionsAddFromBaseAndCannotBeAmplifiedOrLeakToOtherCards" fullname="Qiling.Tests.DebugLoadoutTests.DuplicateChainReactionsAddFromBaseAndCannotBeAmplifiedOrLeakToOtherCards" methodname="DuplicateChainReactionsAddFromBaseAndCannotBeAmplifiedOrLeakToOtherCards" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="689965605" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002100" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1111" name="EnforcesOneToThreeAndRejectsUnimplementedOrPendingWithoutMutation" fullname="Qiling.Tests.DebugLoadoutTests.EnforcesOneToThreeAndRejectsUnimplementedOrPendingWithoutMutation" methodname="EnforcesOneToThreeAndRejectsUnimplementedOrPendingWithoutMutation" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="632253205" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000851" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1129" name="ExistingCounterRetainsCastTraitsAfterConfigurationApplied" fullname="Qiling.Tests.DebugLoadoutTests.ExistingCounterRetainsCastTraitsAfterConfigurationApplied" methodname="ExistingCounterRetainsCastTraitsAfterConfigurationApplied" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="1699713227" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001501" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1131" name="FivePursuitPreviewNeverChangesRngRecordsOrReplayAndMatchesResolution" fullname="Qiling.Tests.DebugLoadoutTests.FivePursuitPreviewNeverChangesRngRecordsOrReplayAndMatchesResolution" methodname="FivePursuitPreviewNeverChangesRngRecordsOrReplayAndMatchesResolution" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="1802031894" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.008158" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1126" name="FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire" fullname="Qiling.Tests.DebugLoadoutTests.FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.009309" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1122" name="FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire(0,66,15)" fullname="Qiling.Tests.DebugLoadoutTests.FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire(0,66,15)" methodname="FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="86266864" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002583" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1123" name="FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire(1,56,0)" fullname="Qiling.Tests.DebugLoadoutTests.FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire(1,56,0)" methodname="FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="941584844" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000936" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1124" name="FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire(2,146,15)" fullname="Qiling.Tests.DebugLoadoutTests.FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire(2,146,15)" methodname="FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="1196286562" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001761" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1125" name="FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire(3,300,15)" fullname="Qiling.Tests.DebugLoadoutTests.FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire(3,300,15)" methodname="FourBuildsHaveIndependentGoldenDamageWithoutIncreasingRapidFire" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="1696288307" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001837" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1112" name="InitialSpearPlaceholderCanBeRestoredButNeverAssignedToOtherCards" fullname="Qiling.Tests.DebugLoadoutTests.InitialSpearPlaceholderCanBeRestoredButNeverAssignedToOtherCards" methodname="InitialSpearPlaceholderCanBeRestoredButNeverAssignedToOtherCards" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="1259093107" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000762" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1127" name="RepeatedBonusIsOnePoolSharedAcrossSevenNativeHitsOnly" fullname="Qiling.Tests.DebugLoadoutTests.RepeatedBonusIsOnePoolSharedAcrossSevenNativeHitsOnly" methodname="RepeatedBonusIsOnePoolSharedAcrossSevenNativeHitsOnly" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="410202978" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004855" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1132" name="SameSeedAndRecordedActionsReproduceNewRunsIncludingTransferredHits" fullname="Qiling.Tests.DebugLoadoutTests.SameSeedAndRecordedActionsReproduceNewRunsIncludingTransferredHits" methodname="SameSeedAndRecordedActionsReproduceNewRunsIncludingTransferredHits" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="1524394384" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006536" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1121" name="WeaponsAreIndependentAndJsonRoundTripPreservesAllProfiles" fullname="Qiling.Tests.DebugLoadoutTests.WeaponsAreIndependentAndJsonRoundTripPreservesAllProfiles" methodname="WeaponsAreIndependentAndJsonRoundTripPreservesAllProfiles" classname="Qiling.Tests.DebugLoadoutTests" runstate="Runnable" seed="1581705896" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002261" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1137" name="ExpandedCoreTests" fullname="Qiling.Tests.ExpandedCoreTests" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.015957" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1143" name="PreparationLockAndGrowthRecordAreEnforced" fullname="Qiling.Tests.ExpandedCoreTests.PreparationLockAndGrowthRecordAreEnforced" methodname="PreparationLockAndGrowthRecordAreEnforced" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="774976728" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.005784" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1138" name="RecoveryUsesBeneficiaryMaxHpAndShieldSourceAttribute" fullname="Qiling.Tests.ExpandedCoreTests.RecoveryUsesBeneficiaryMaxHpAndShieldSourceAttribute" methodname="RecoveryUsesBeneficiaryMaxHpAndShieldSourceAttribute" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="622747872" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001504" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1142" name="SpecialShieldImmunityAndArmorBreakPendingAreExplicit" fullname="Qiling.Tests.ExpandedCoreTests.SpecialShieldImmunityAndArmorBreakPendingAreExplicit" methodname="SpecialShieldImmunityAndArmorBreakPendingAreExplicit" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="1704436173" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001084" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1139" name="SweepAndVolleyNativeSegmentsAndSelfAdvanceAreNotLost" fullname="Qiling.Tests.ExpandedCoreTests.SweepAndVolleyNativeSegmentsAndSelfAdvanceAreNotLost" methodname="SweepAndVolleyNativeSegmentsAndSelfAdvanceAreNotLost" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="1176143082" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.001841" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1141" name="TypedPoolsRestrictMixingAndMeleeShieldConsumesHalfPoints" fullname="Qiling.Tests.ExpandedCoreTests.TypedPoolsRestrictMixingAndMeleeShieldConsumesHalfPoints" methodname="TypedPoolsRestrictMixingAndMeleeShieldConsumesHalfPoints" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="123891169" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000974" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1140" name="UnblockableAndNextReductionUseTruePerSegmentResolution" fullname="Qiling.Tests.ExpandedCoreTests.UnblockableAndNextReductionUseTruePerSegmentResolution" methodname="UnblockableAndNextReductionUseTruePerSegmentResolution" classname="Qiling.Tests.ExpandedCoreTests" runstate="Runnable" seed="1000995359" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.000982" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1144" name="ExpandedSpecialTests" fullname="Qiling.Tests.ExpandedSpecialTests" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" testcasecount="122" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:44Z" duration="0.677610" total="122" passed="122" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1268" name="AmplificationSupportsEnemyPercentDebuffsButNeverLifeStealOrShieldDamageBonus" fullname="Qiling.Tests.ExpandedSpecialTests.AmplificationSupportsEnemyPercentDebuffsButNeverLifeStealOrShieldDamageBonus" methodname="AmplificationSupportsEnemyPercentDebuffsButNeverLifeStealOrShieldDamageBonus" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="535536863" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.002905" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1260" name="AuthoredExtensionExactlyMatchesExplicitRuleMapping" fullname="Qiling.Tests.ExpandedSpecialTests.AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" testcasecount="54" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:44Z" duration="0.471308" total="54" passed="54" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1206" name="扩展规则资产一致_稳固招架" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_稳固招架" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="960034556" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004020" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1207" name="扩展规则资产一致_应急疗伤" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_应急疗伤" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1579301090" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003371" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1208" name="扩展规则资产一致_乱射" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_乱射" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1274986787" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003301" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1209" name="扩展规则资产一致_漫天箭雨" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_漫天箭雨" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="323728859" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003291" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1210" name="扩展规则资产一致_缝影箭" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_缝影箭" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="88879874" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003172" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1211" name="扩展规则资产一致_火焰箭矢" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_火焰箭矢" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="2032250804" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003321" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1212" name="扩展规则资产一致_蓄力狙击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_蓄力狙击" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="756881444" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004292" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1213" name="扩展规则资产一致_追猎箭" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_追猎箭" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="40376795" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003799" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1214" name="扩展规则资产一致_警戒射击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_警戒射击" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="981437252" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004433" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1215" name="扩展规则资产一致_破障箭" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_破障箭" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1274932520" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004905" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1216" name="扩展规则资产一致_汲取箭" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_汲取箭" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="532964990" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004974" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1217" name="扩展规则资产一致_避厄之风" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_避厄之风" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1003196851" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004856" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1218" name="扩展规则资产一致_风之庇护" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_风之庇护" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1246676438" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004246" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1219" name="扩展规则资产一致_踏风射击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_踏风射击" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1833498554" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004506" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1220" name="扩展规则资产一致_磐石斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_磐石斩" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1635018111" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004432" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1221" name="扩展规则资产一致_蓄力斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_蓄力斩" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="994035328" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.005043" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1222" name="扩展规则资产一致_破甲斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_破甲斩" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1883944867" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003947" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1223" name="扩展规则资产一致_逆境重斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_逆境重斩" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="707272228" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004091" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1224" name="扩展规则资产一致_破阵斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_破阵斩" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="420512931" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004333" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1225" name="扩展规则资产一致_铁壁防御" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_铁壁防御" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="393600073" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004585" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1226" name="扩展规则资产一致_援护" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_援护" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="800513509" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.005201" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1227" name="扩展规则资产一致_挑衅" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_挑衅" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1833471600" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004225" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1228" name="扩展规则资产一致_威压" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_威压" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1365568077" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003910" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1229" name="扩展规则资产一致_火球术" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_火球术" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="981419171" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.003941" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1230" name="扩展规则资产一致_疾风刃" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_疾风刃" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="2011592432" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.004199" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1231" name="扩展规则资产一致_寒冰锥" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_寒冰锥" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1429532340" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:43Z" duration="0.006673" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1232" name="扩展规则资产一致_地刺" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_地刺" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="154826805" result="Passed" start-time="2026-10-30 00:55:43Z" end-time="2026-10-30 00:55:44Z" duration="0.022821" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1233" name="扩展规则资产一致_奥术连弹" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_奥术连弹" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1468705654" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.018539" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1234" name="扩展规则资产一致_疾风加护" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_疾风加护" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="733638189" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.015066" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1235" name="扩展规则资产一致_抗魔屏障" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_抗魔屏障" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="797158735" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.010827" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1236" name="扩展规则资产一致_生命回流" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_生命回流" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1627674838" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.010743" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1237" name="扩展规则资产一致_法术庇护" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_法术庇护" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1764122597" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.008726" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1238" name="扩展规则资产一致_魔力封锁" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_魔力封锁" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1769983159" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.008478" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1239" name="扩展规则资产一致_魔力共鸣" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_魔力共鸣" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="694542845" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.007374" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1240" name="扩展规则资产一致_投矛" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_投矛" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="23721575" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.016257" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1241" name="扩展规则资产一致_奔袭突刺" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_奔袭突刺" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="583355345" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.011483" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1242" name="扩展规则资产一致_破盾刺" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_破盾刺" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="248046046" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.011094" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1243" name="扩展规则资产一致_贯穿投枪" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_贯穿投枪" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1538970650" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.007079" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1244" name="扩展规则资产一致_回旋扫击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_回旋扫击" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1826393066" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.007146" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1245" name="扩展规则资产一致_振矛破缚" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_振矛破缚" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1655065290" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.007262" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1246" name="扩展规则资产一致_固守枪围" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_固守枪围" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1250623924" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.007810" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1247" name="扩展规则资产一致_迟滞刺" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_迟滞刺" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="119040424" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.008871" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1248" name="扩展规则资产一致_雷霆附锋" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_雷霆附锋" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1784659153" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.009873" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1249" name="扩展规则资产一致_牵制架势" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_牵制架势" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1781141513" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.016830" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1250" name="扩展规则资产一致_突进盾击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_突进盾击" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1605647484" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.020343" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1251" name="扩展规则资产一致_震荡盾击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_震荡盾击" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="81227463" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.013528" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1252" name="扩展规则资产一致_反震架势" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_反震架势" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1705094865" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.057391" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1253" name="扩展规则资产一致_抗魔防御" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_抗魔防御" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1203614980" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.004163" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1254" name="扩展规则资产一致_援盾" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_援盾" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="538083993" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.004445" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1255" name="扩展规则资产一致_群体屏障" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_群体屏障" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1128251473" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.004445" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1256" name="扩展规则资产一致_舍盾疗伤" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_舍盾疗伤" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="195170922" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.004907" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1257" name="扩展规则资产一致_震慑怒吼" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_震慑怒吼" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="523597930" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.005173" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1258" name="扩展规则资产一致_迟缓威压" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_迟缓威压" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1502729143" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.004741" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1259" name="扩展规则资产一致_挑战怒吼" fullname="Qiling.Tests.ExpandedSpecialTests.扩展规则资产一致_挑战怒吼" methodname="AuthoredExtensionExactlyMatchesExplicitRuleMapping" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="2045402912" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.004058" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1205" name="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" fullname="Qiling.Tests.ExpandedSpecialTests.DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.173144" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1145" name="扩展实际施放_调息" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_调息" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="346335928" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002636" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1146" name="扩展实际施放_战意" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_战意" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="932298202" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001862" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1147" name="扩展实际施放_护身之风" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_护身之风" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1245868834" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001728" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1148" name="扩展实际施放_疾风步" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_疾风步" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="368699504" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001907" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1149" name="扩展实际施放_坚岩加护" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_坚岩加护" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="641562273" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001634" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1150" name="扩展实际施放_盾墙号令" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_盾墙号令" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="604471612" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002223" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1151" name="扩展实际施放_稳固招架" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_稳固招架" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="323281830" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001851" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1152" name="扩展实际施放_应急疗伤" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_应急疗伤" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="320644476" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001651" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1153" name="扩展实际施放_乱射" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_乱射" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="893730931" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001454" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1154" name="扩展实际施放_漫天箭雨" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_漫天箭雨" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="924545135" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002866" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1155" name="扩展实际施放_缝影箭" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_缝影箭" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="627226046" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001478" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1156" name="扩展实际施放_火焰箭矢" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_火焰箭矢" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="2056451487" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001835" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1157" name="扩展实际施放_蓄力狙击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_蓄力狙击" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="699666883" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001966" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1158" name="扩展实际施放_追猎箭" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_追猎箭" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="938486302" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001285" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1159" name="扩展实际施放_警戒射击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_警戒射击" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1493586129" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002277" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1160" name="扩展实际施放_破障箭" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_破障箭" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1225424362" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001774" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1161" name="扩展实际施放_汲取箭" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_汲取箭" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="864801638" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002181" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1162" name="扩展实际施放_避厄之风" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_避厄之风" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1341191624" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001983" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1163" name="扩展实际施放_风之庇护" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_风之庇护" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="88743066" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002176" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1164" name="扩展实际施放_踏风射击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_踏风射击" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1912709956" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002162" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1165" name="扩展实际施放_磐石斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_磐石斩" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1687693587" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002485" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1166" name="扩展实际施放_蓄力斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_蓄力斩" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1803977044" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002306" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1167" name="扩展实际施放_破甲斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_破甲斩" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="111431803" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002919" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1168" name="扩展实际施放_逆境重斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_逆境重斩" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1534275624" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002576" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1169" name="扩展实际施放_破阵斩" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_破阵斩" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1613981508" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002464" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1170" name="扩展实际施放_铁壁防御" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_铁壁防御" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1101852290" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002266" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1171" name="扩展实际施放_援护" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_援护" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="977765412" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002588" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1172" name="扩展实际施放_挑衅" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_挑衅" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="2013255025" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002558" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1173" name="扩展实际施放_威压" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_威压" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="2027454212" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002354" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1174" name="扩展实际施放_火球术" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_火球术" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="527531638" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002494" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1175" name="扩展实际施放_疾风刃" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_疾风刃" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1802852962" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002574" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1176" name="扩展实际施放_寒冰锥" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_寒冰锥" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="151901469" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002619" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1177" name="扩展实际施放_地刺" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_地刺" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1470696405" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002576" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1178" name="扩展实际施放_奥术连弹" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_奥术连弹" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1066028220" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.003931" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1179" name="扩展实际施放_疾风加护" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_疾风加护" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1974324515" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002383" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1180" name="扩展实际施放_抗魔屏障" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_抗魔屏障" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1518907640" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001859" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1181" name="扩展实际施放_生命回流" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_生命回流" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="477391185" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001843" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1182" name="扩展实际施放_法术庇护" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_法术庇护" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="285867669" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002490" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1183" name="扩展实际施放_魔力封锁" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_魔力封锁" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="461901099" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002207" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1184" name="扩展实际施放_魔力共鸣" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_魔力共鸣" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1250114116" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001873" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1185" name="扩展实际施放_投矛" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_投矛" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1820308249" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001951" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1186" name="扩展实际施放_奔袭突刺" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_奔袭突刺" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="903222616" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.003079" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1187" name="扩展实际施放_破盾刺" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_破盾刺" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="322221807" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002611" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1188" name="扩展实际施放_贯穿投枪" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_贯穿投枪" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="964682451" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.003844" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1189" name="扩展实际施放_回旋扫击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_回旋扫击" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="708862163" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.003077" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1190" name="扩展实际施放_振矛破缚" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_振矛破缚" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1419428284" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002897" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1191" name="扩展实际施放_固守枪围" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_固守枪围" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1623047045" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002726" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1192" name="扩展实际施放_迟滞刺" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_迟滞刺" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1308290072" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002941" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1193" name="扩展实际施放_雷霆附锋" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_雷霆附锋" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1388357350" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002749" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1194" name="扩展实际施放_牵制架势" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_牵制架势" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="2060278607" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002696" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1195" name="扩展实际施放_突进盾击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_突进盾击" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1331080429" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.003085" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1196" name="扩展实际施放_震荡盾击" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_震荡盾击" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1933107040" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.003064" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1197" name="扩展实际施放_反震架势" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_反震架势" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="2074323824" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.003018" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1198" name="扩展实际施放_抗魔防御" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_抗魔防御" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="906036606" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002950" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1199" name="扩展实际施放_援盾" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_援盾" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1734222145" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002781" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1200" name="扩展实际施放_群体屏障" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_群体屏障" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="689842531" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002567" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1201" name="扩展实际施放_舍盾疗伤" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_舍盾疗伤" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="820866399" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002787" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1202" name="扩展实际施放_震慑怒吼" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_震慑怒吼" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1859076857" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002423" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1203" name="扩展实际施放_迟缓威压" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_迟缓威压" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="902201643" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002475" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1204" name="扩展实际施放_挑战怒吼" fullname="Qiling.Tests.ExpandedSpecialTests.扩展实际施放_挑战怒吼" methodname="DefinedExtensionHasAnActualEffectAndPreviewDoesNotSpendRng" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1687193630" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002276" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1267" name="GroupStatusesReachEachLegalEnemyAndEachAllyGetsOwnShieldBoost" fullname="Qiling.Tests.ExpandedSpecialTests.GroupStatusesReachEachLegalEnemyAndEachAllyGetsOwnShieldBoost" methodname="GroupStatusesReachEachLegalEnemyAndEachAllyGetsOwnShieldBoost" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="632374209" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.004231" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1264" name="GuardAndTauntPreserveLegalTargetsAndOwnerTiming" fullname="Qiling.Tests.ExpandedSpecialTests.GuardAndTauntPreserveLegalTargetsAndOwnerTiming" methodname="GuardAndTauntPreserveLegalTargetsAndOwnerTiming" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="196655075" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.003279" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1266" name="PreparedMainSkillAndAdjacentTypeMatchingUseOverrides" fullname="Qiling.Tests.ExpandedSpecialTests.PreparedMainSkillAndAdjacentTypeMatchingUseOverrides" methodname="PreparedMainSkillAndAdjacentTypeMatchingUseOverrides" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="616356144" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001160" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1265" name="PressureTriggersOncePerCastAndResonanceOncePerSpecialCast" fullname="Qiling.Tests.ExpandedSpecialTests.PressureTriggersOncePerCastAndResonanceOncePerSpecialCast" methodname="PressureTriggersOncePerCastAndResonanceOncePerSpecialCast" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="132250666" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.003215" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1261" name="ShieldBonusOnlyAmplifiesShieldAndLifeStealUsesOnlyActualHp" fullname="Qiling.Tests.ExpandedSpecialTests.ShieldBonusOnlyAmplifiesShieldAndLifeStealUsesOnlyActualHp" methodname="ShieldBonusOnlyAmplifiesShieldAndLifeStealUsesOnlyActualHp" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1726421862" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.001807" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1262" name="ShockIsNotRetroactiveAndExistingShockCanContinueThroughShield" fullname="Qiling.Tests.ExpandedSpecialTests.ShockIsNotRetroactiveAndExistingShockCanContinueThroughShield" methodname="ShockIsNotRetroactiveAndExistingShockCanContinueThroughShield" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1757507321" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.002861" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1263" name="VolleyAndSplitRanksHaveSeparateTargetsAndTrueSegmentRecords" fullname="Qiling.Tests.ExpandedSpecialTests.VolleyAndSplitRanksHaveSeparateTargetsAndTrueSegmentRecords" methodname="VolleyAndSplitRanksHaveSeparateTargetsAndTrueSegmentRecords" classname="Qiling.Tests.ExpandedSpecialTests" runstate="Runnable" seed="1246164239" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:44Z" duration="0.004668" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1275" name="PresentationAssetTests" fullname="Qiling.Tests.PresentationAssetTests" classname="Qiling.Tests.PresentationAssetTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:45Z" duration="0.633427" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1277" name="PrefabLayoutAndStyleRoundTripOutsidePlay" fullname="Qiling.Tests.PresentationAssetTests.PrefabLayoutAndStyleRoundTripOutsidePlay" methodname="PrefabLayoutAndStyleRoundTripOutsidePlay" classname="Qiling.Tests.PresentationAssetTests" runstate="Runnable" seed="1292421598" result="Passed" start-time="2026-10-30 00:55:44Z" end-time="2026-10-30 00:55:45Z" duration="0.600994" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1279" name="PreviewDoesNotAppendVisualNodesOrConsumeCombatRandom" fullname="Qiling.Tests.PresentationAssetTests.PreviewDoesNotAppendVisualNodesOrConsumeCombatRandom" methodname="PreviewDoesNotAppendVisualNodesOrConsumeCombatRandom" classname="Qiling.Tests.PresentationAssetTests" runstate="Runnable" seed="2145299561" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.001483" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1276" name="TemplatesAndReusablePartsAreSavedAssets" fullname="Qiling.Tests.PresentationAssetTests.TemplatesAndReusablePartsAreSavedAssets" methodname="TemplatesAndReusablePartsAreSavedAssets" classname="Qiling.Tests.PresentationAssetTests" runstate="Runnable" seed="487910936" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.011190" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1278" name="VisualNodesTrackActualSegmentsPursuitsAndRetargetWithoutChangingRules" fullname="Qiling.Tests.PresentationAssetTests.VisualNodesTrackActualSegmentsPursuitsAndRetargetWithoutChangingRules" methodname="VisualNodesTrackActualSegmentsPursuitsAndRetargetWithoutChangingRules" classname="Qiling.Tests.PresentationAssetTests" runstate="Runnable" seed="718862027" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.015302" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1280" name="RecommendedEnemyAssetTests" fullname="Qiling.Tests.RecommendedEnemyAssetTests" classname="Qiling.Tests.RecommendedEnemyAssetTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.543515" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1284" name="AllSixtyFivePlayableSnapshotsKeepTheirFrozenBuildsAndUseCurrentEnemies" fullname="Qiling.Tests.RecommendedEnemyAssetTests.AllSixtyFivePlayableSnapshotsKeepTheirFrozenBuildsAndUseCurrentEnemies" methodname="AllSixtyFivePlayableSnapshotsKeepTheirFrozenBuildsAndUseCurrentEnemies" classname="Qiling.Tests.RecommendedEnemyAssetTests" runstate="Runnable" seed="86683109" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.526781" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1283" name="InitialEncounterAndPursuitRemainOriginal" fullname="Qiling.Tests.RecommendedEnemyAssetTests.InitialEncounterAndPursuitRemainOriginal" methodname="InitialEncounterAndPursuitRemainOriginal" classname="Qiling.Tests.RecommendedEnemyAssetTests" runstate="Runnable" seed="1784535390" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.003123" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1281" name="LowBudgetAssetIsExplicitAndKeepsTheSameInitialEnemyAndGrowth" fullname="Qiling.Tests.RecommendedEnemyAssetTests.LowBudgetAssetIsExplicitAndKeepsTheSameInitialEnemyAndGrowth" methodname="LowBudgetAssetIsExplicitAndKeepsTheSameInitialEnemyAndGrowth" classname="Qiling.Tests.RecommendedEnemyAssetTests" runstate="Runnable" seed="2145243967" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.004493" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1282" name="SavedRecommendedCandidatesAndDefaultsMatchTheValidatedPlan" fullname="Qiling.Tests.RecommendedEnemyAssetTests.SavedRecommendedCandidatesAndDefaultsMatchTheValidatedPlan" methodname="SavedRecommendedCandidatesAndDefaultsMatchTheValidatedPlan" classname="Qiling.Tests.RecommendedEnemyAssetTests" runstate="Runnable" seed="1237953412" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.002334" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1285" name="SegmentResultTests" fullname="Qiling.Tests.SegmentResultTests" classname="Qiling.Tests.SegmentResultTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.022818" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1288" name="BouncePathStartsAtPreviousActualTargetAndChangesTargetEveryTime" fullname="Qiling.Tests.SegmentResultTests.BouncePathStartsAtPreviousActualTargetAndChangesTargetEveryTime" methodname="BouncePathStartsAtPreviousActualTargetAndChangesTargetEveryTime" classname="Qiling.Tests.SegmentResultTests" runstate="Runnable" seed="2136816661" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.002440" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1289" name="HealingAndShieldHaveDedicatedActualValueEvents" fullname="Qiling.Tests.SegmentResultTests.HealingAndShieldHaveDedicatedActualValueEvents" methodname="HealingAndShieldHaveDedicatedActualValueEvents" classname="Qiling.Tests.SegmentResultTests" runstate="Runnable" seed="1660791110" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.002132" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1287" name="LethalRetargetUsesRealPerSegmentResultsAndDoesNotMoveOverkill" fullname="Qiling.Tests.SegmentResultTests.LethalRetargetUsesRealPerSegmentResultsAndDoesNotMoveOverkill" methodname="LethalRetargetUsesRealPerSegmentResultsAndDoesNotMoveOverkill" classname="Qiling.Tests.SegmentResultTests" runstate="Runnable" seed="1072920540" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.001616" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1286" name="MixedResultsCarryIndependentHpShieldAndImmutableStateFrames" fullname="Qiling.Tests.SegmentResultTests.MixedResultsCarryIndependentHpShieldAndImmutableStateFrames" methodname="MixedResultsCarryIndependentHpShieldAndImmutableStateFrames" classname="Qiling.Tests.SegmentResultTests" runstate="Runnable" seed="432660915" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.003060" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1290" name="PresentationGroupsSeparateNativeAndEveryPursuitWithoutChangingDamageRecords" fullname="Qiling.Tests.SegmentResultTests.PresentationGroupsSeparateNativeAndEveryPursuitWithoutChangingDamageRecords" methodname="PresentationGroupsSeparateNativeAndEveryPursuitWithoutChangingDamageRecords" classname="Qiling.Tests.SegmentResultTests" runstate="Runnable" seed="1307235496" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.004273" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1291" name="StabNativeAndPursuitEachHaveTheirOwnDamageIndex" fullname="Qiling.Tests.SegmentResultTests.StabNativeAndPursuitEachHaveTheirOwnDamageIndex" methodname="StabNativeAndPursuitEachHaveTheirOwnDamageIndex" classname="Qiling.Tests.SegmentResultTests" runstate="Runnable" seed="862814296" result="Passed" start-time="2026-10-30 00:55:45Z" end-time="2026-10-30 00:55:45Z" duration="0.005377" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/student/AppData/LocalLow/DefaultCompany/nine-card-roguelike\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,176 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 312b60917fed0c84bb79e3c0501b5273, type: 3}
+  m_Name: PaperDisruptionMotion
+  m_EditorClassIdentifier: 
+  attackState: Attack
+  hitState: Hit
+  deathState: Death
+  idleState: Idle
+  attackClip: {fileID: 0}
+  hitClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  windup: 0.29
+  travel: 0.18
+  hitDuration: 0.12
+  recovery: 0.23
+  deathDuration: 0.32
+  effectLifetime: 0.42
+  segmentInterval: 0.025
+  projectileSpeed: 27
+  minimumTravel: 0.22
+  maximumTravel: 0.42
+  simultaneousSegments: 0
+  segmentsPerBatch: 8
+  batchInterval: 0.065
+  sequentialTimingScale: 0.72
+  batchProjectileSpacing: 0.1
+  meleeProjectile: 0
+  alignProjectileToScreenPath: 1
+  moveCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  projectileCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  segmentMotionDistance: 0.06
+  segmentSwing: 5
+  attackSwing: -2.6
+  lungeDistance: -0.06
+  hitDistance: 0.11
+  hitScale: 0.9
+  projectileArc: 0.32
+  projectileScale: {x: 1.15, y: 1.42, z: 1}
+  effectScale: {x: 1.2, y: 1.2, z: 1}
+  projectileRotation: {x: 0, y: 0, z: 0}
+  deathScale: {x: 0, y: 0, z: 0}
+  hitShakeFrequency: 19
+  hitCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  healTint: {r: 0.3, g: 1, b: 0.5, a: 1}
+  shieldTint: {r: 0.3, g: 0.75, b: 1, a: 1}
+  dodgeTint: {r: 0.75, g: 0.85, b: 1, a: 1}
+  blockTint: {r: 0.6, g: 0.8, b: 1, a: 1}
+  healEffect: {fileID: 0}
+  shieldEffect: {fileID: 0}
+  dodgeEffect: {fileID: 0}
+  blockEffect: {fileID: 0}
+  healSound: {fileID: 0}
+  shieldSound: {fileID: 0}
+  dodgeSound: {fileID: 0}
+  blockSound: {fileID: 0}
+  placeholderProjectile: {r: 1, g: 0.75, b: 0.3, a: 1}
+  hitTint: {r: 1, g: 0.79, b: 0.57, a: 1}
+  castEffect: {fileID: 0}
+  projectile: {fileID: 1001, guid: 869ecfa8989e5ec6b5e6ac3cbf96143b, type: 3}
+  impactEffect: {fileID: 1001, guid: 2bf1730aaff85379986f87ada316e520, type: 3}
+  endEffect: {fileID: 0}
+  castSound: {fileID: 0}
+  launchSound: {fileID: 0}
+  impactSound: {fileID: 0}
+  endSound: {fileID: 0}
+  volume: 0.6
+  shakeAmplitude: 0
+  shakeDuration: 0.08
+  shakeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  deathEffect: {fileID: 1001, guid: feb203fc058e500fad1c9425e525aff3, type: 3}
+  windupSquash: 0.065
+  followupDraw: 0.145
+  projectileTint: {r: 1, g: 0.70, b: 0.96, a: 1}
+  impactTint: {r: 1, g: 0.62, b: 0.98, a: 1}

@@ -1,0 +1,241 @@
+{
+    "id": "w2_b2_war",
+    "weapon": "法杖",
+    "deck": "战意合法替换组",
+    "build": "全攻双锋",
+    "hash": "113bd16d379a40656e99926a8c70b8a00cc397e97b96f02739bc8f767a766926",
+    "loadout": {
+        "weaponId": "法杖",
+        "cards": [
+            {
+                "cardId": "法杖_1",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "法杖_2",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "法杖_3",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "法杖_4",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "法杖_5",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "扩展_法杖_战意",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "法杖_7",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "法杖_8",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            },
+            {
+                "cardId": "法杖_9",
+                "traits": [
+                    "追击",
+                    "锋锐",
+                    "锋锐"
+                ]
+            }
+        ],
+        "sequence": [],
+        "target": ""
+    },
+    "cards": [
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "法杖_1",
+            "skill": "魔力飞弹",
+            "match": 0,
+            "traits": [
+                "锋锐"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "法杖_2",
+            "skill": "魔力震荡",
+            "match": 0,
+            "traits": [
+                "破魔"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "法杖_3",
+            "skill": "附魔杖击",
+            "match": 0,
+            "traits": [
+                "破势"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "法杖_4",
+            "skill": "魔力屏障",
+            "match": 1,
+            "traits": [
+                "壁障"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "法杖_5",
+            "skill": "治愈术",
+            "match": 1,
+            "traits": [
+                "顽强"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "扩展_法杖_战意",
+            "skill": "战意",
+            "match": 2,
+            "traits": [
+                "破势"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "法杖_7",
+            "skill": "魔力灌注",
+            "match": 2,
+            "traits": [
+                "强化"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "法杖_8",
+            "skill": "威慑",
+            "match": 2,
+            "traits": [
+                "深化"
+            ]
+        },
+        {
+            "frame": {
+                "instanceID": 0
+            },
+            "art": {
+                "instanceID": 0
+            },
+            "typeIcon": {
+                "instanceID": 0
+            },
+            "id": "法杖_9",
+            "skill": "轻羽术",
+            "match": 2,
+            "traits": [
+                "增幅"
+            ]
+        }
+    ]
+}

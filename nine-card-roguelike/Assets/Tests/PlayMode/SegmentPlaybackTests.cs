@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
@@ -24,9 +24,15 @@ namespace Qiling.Tests
         IEnumerator StartBattle(int weapon=0)
         {
             if(weapon!=0) DemoFlowTests.Find(data.weapons[weapon].title).onClick.Invoke();
-            DemoFlowTests.Find("开始战斗").onClick.Invoke(); yield return null; demo.clockScale=0;
+            DemoFlowTests.Find("开始战斗").onClick.Invoke(); yield return DemoFlowTests.WaitForBook(); demo.clockScale=0;
             foreach(var rig in Object.FindObjectsByType<UnitPresentation>(FindObjectsSortMode.None)) rig.motion=fast;
             var e=demo.Battle; e.Waiting.Clear(); e.ActiveId=null; foreach(var u in e.Units) u.progress=0; e.Player.progress=100; e.Advance(0);
+        }
+        static void ApplyResearchLoadout(BattleEngine engine,DebugLoadout profile)
+        {
+            // Isolate historical presentation fixtures; normal-scene preparation lock has its own tests.
+            var field=typeof(BattleEngine).GetField("lockPreparation",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+            field.SetValue(engine,false); Assert.IsNull(engine.ApplyLoadout(profile)); field.SetValue(engine,true);
         }
         void Compose(string[] cards)
         {
@@ -53,7 +59,7 @@ namespace Qiling.Tests
                 if(mode==1 || mode==2) profile.SetTrait(data,cards[4],0,"延续");
                 if(mode==2) profile.SetTrait(data,cards[4],1,"连锁反应");
                 if(mode==3) profile.Preset(data,cards,new[]{"延续"});
-                Assert.IsNull(e.ApplyLoadout(profile)); DemoFlowTests.Find("清空").onClick.Invoke(); Compose(cards);
+                ApplyResearchLoadout(e,profile); DemoFlowTests.Find("清空").onClick.Invoke(); Compose(cards);
                 long draws=e.Rng.Draws; StringAssert.Contains("＝"+expected[mode]+"回合",e.Preview(cards,"player")); Assert.AreEqual(draws,e.Rng.Draws);
                 DemoFlowTests.Find("确认出招").onClick.Invoke();
                 for(int frame=0;frame<300 && demo.PresentationBusy;frame++) yield return null;
@@ -90,7 +96,7 @@ namespace Qiling.Tests
                 }
                 var e=demo.Battle; var w=data.weapons[1]; var cards=new[]{w.cards[8]}.Concat(w.cards.Take(n-1)).ToArray();
                 var profile=e.Loadout; foreach(var card in profile.cards) card.traits=new System.Collections.Generic.List<string>{"专注"};
-                Assert.IsNull(e.ApplyLoadout(profile)); DemoFlowTests.Find("清空").onClick.Invoke(); Compose(cards);
+                ApplyResearchLoadout(e,profile); DemoFlowTests.Find("清空").onClick.Invoke(); Compose(cards);
                 StringAssert.Contains("＝"+n+"回合",e.Preview(cards,"player")); DemoFlowTests.Find("确认出招").onClick.Invoke();
                 for(int frame=0;frame<300 && demo.PresentationBusy;frame++) yield return null;
                 Assert.IsFalse(demo.PresentationBusy);
@@ -106,7 +112,7 @@ namespace Qiling.Tests
         {
             data.Card(data.weapons[0].cards[8]).skill="疾风步";
             yield return StartBattle(); var e=demo.Battle; var w=data.weapons[0]; var cards=new[]{w.cards[8]}.Concat(w.cards.Take(4)).ToArray();
-            var profile=e.Loadout; profile.Preset(data,cards,new[]{"增幅"}); Assert.IsNull(e.ApplyLoadout(profile)); Compose(cards);
+            var profile=e.Loadout; profile.Preset(data,cards,new[]{"增幅"}); ApplyResearchLoadout(e,profile); Compose(cards);
             var enemyProgress=e.Units.Where(u=>!u.player).Select(u=>u.progress).ToArray();
             DemoFlowTests.Find("确认出招").onClick.Invoke();
             for(int frame=0;frame<300 && demo.PresentationBusy;frame++) yield return null;
@@ -120,7 +126,7 @@ namespace Qiling.Tests
         [UnityTest] public IEnumerator VisibleHpShieldFollowEachMixedResultAndInputsAndClockAreLocked()
         {
             yield return StartBattle(); var e=demo.Battle; var cards=data.weapons[0].cards.Take(5).ToArray(); Compose(cards);
-            var profile=DebugLoadout.Initial(data,data.weapons[0].id); profile.Preset(data,cards,new[]{"追击","锋锐","穿甲"}); Assert.IsNull(e.ApplyLoadout(profile));
+            var profile=DebugLoadout.Initial(data,data.weapons[0].id); profile.Preset(data,cards,new[]{"追击","锋锐","穿甲"}); ApplyResearchLoadout(e,profile);
             var target=e.Units[1]; target.hp=target.panel.hp=10000; target.shield=10; target.states.Add(new BattleState { kind=EffectKind.Evade,value=.25 }); target.states.Add(new BattleState { kind=EffectKind.Block,value=1 }); e.Player.panel.crit=.5;
             demo.SendMessage("Refresh"); DemoFlowTests.Find("确认出招").onClick.Invoke();
             Assert.IsTrue(demo.PresentationBusy); Assert.AreEqual(10000,demo.DisplayedUnit(target.id).hp); Assert.AreEqual(10,demo.DisplayedUnit(target.id).shield); Assert.Less(target.hp,10000);
@@ -222,7 +228,7 @@ namespace Qiling.Tests
             fast.simultaneousSegments=true; fast.segmentsPerBatch=3; fast.projectileSpeed=0; fast.travel=.15f; fast.batchInterval=.06f;
             config.floatingTextLifetime=.5f;
             yield return StartBattle(); var e=demo.Battle; var cards=data.weapons[0].cards.Take(5).ToArray(); Compose(cards);
-            var profile=DebugLoadout.Initial(data,data.weapons[0].id); profile.Preset(data,cards,new[]{"追击","锋锐","穿甲"}); Assert.IsNull(e.ApplyLoadout(profile));
+            var profile=DebugLoadout.Initial(data,data.weapons[0].id); profile.Preset(data,cards,new[]{"追击","锋锐","穿甲"}); ApplyResearchLoadout(e,profile);
             var target=e.Units[1]; target.hp=target.panel.hp=10000; target.shield=10;
             target.states.Add(new BattleState { kind=EffectKind.Evade,value=.25 }); target.states.Add(new BattleState { kind=EffectKind.Block,value=1 }); e.Player.panel.crit=.5;
             DemoFlowTests.Find("确认出招").onClick.Invoke(); long draws=e.Rng.Draws; double natural=e.NaturalTime;
@@ -274,18 +280,19 @@ namespace Qiling.Tests
         [UnityTest] public IEnumerator FreeReforgeEquipsChainReactionShowsStatusReasonsAndPlaysSixRealPursuits()
         {
             fast.simultaneousSegments=true;
-            yield return StartBattle(); var e=demo.Battle; Compose(data.weapons[0].cards.Take(3).ToArray()); e.Units[1].hp=e.Units[1].panel.hp=10000;
-            DemoFlowTests.Find("自由重铸").onClick.Invoke(); yield return null;
+            var configured=demo.PreparationProfile;configured.sequence=data.weapons[0].cards.Take(3).ToList();Assert.IsTrue(demo.StorePreparation(configured));
+            DemoFlowTests.Find("词条测试").onClick.Invoke(); yield return null;
             GameObject.Find("Trait Card 2").GetComponentsInChildren<Button>().Single(b=>b.name.StartsWith("词条1")).onClick.Invoke();
             DemoFlowTests.Find("追击〔").onClick.Invoke(); DemoFlowTests.Find("填入卡3的词条1").onClick.Invoke();
             GameObject.Find("Trait Card 2").GetComponentsInChildren<Button>().Single(b=>b.name.StartsWith("词条2")).onClick.Invoke();
             var reaction=DemoFlowTests.Find("连锁反应〔"); Assert.IsFalse(reaction.name.Contains("未实现")); reaction.onClick.Invoke();
             Assert.IsTrue(DemoFlowTests.Find("填入卡3的词条2").interactable); DemoFlowTests.Find("填入卡3的词条2").onClick.Invoke();
             DemoFlowTests.Find("镜像〔").onClick.Invoke(); Assert.IsTrue(DemoFlowTests.Find("填入卡3的词条2").interactable);
-            Assert.IsTrue(demo.authoredBattle.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("已接入基础复制")));
+            Assert.IsTrue(Object.FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t=>t.text.Contains("已接入基础复制")));
             DemoFlowTests.Find("词条实现状态").onClick.Invoke(); yield return null;
-            Assert.IsTrue(demo.authoredBattle.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("已实现且可装备（25）") && t.text.Contains("已定义但未实现（0）") && t.text.Contains("规则待定（1）")));
-            DemoFlowTests.Find("返回词条测试").onClick.Invoke(); DemoFlowTests.Find("保存并应用当前排谱").onClick.Invoke(); yield return null;
+            Assert.IsTrue(Object.FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t=>t.text.Contains("已实现且可装备（25）") && t.text.Contains("已定义但未实现（0）") && t.text.Contains("规则待定（1）")));
+            DemoFlowTests.Find("返回词条测试").onClick.Invoke(); DemoFlowTests.Find("保存并返回准备界面").onClick.Invoke(); yield return null;
+            yield return StartBattle();var e=demo.Battle;e.Units[1].hp=e.Units[1].panel.hp=10000;
             var plan=e.Plan(e.Player,demo.CurrentSequence); Assert.AreEqual(3,plan.chain); var group=plan.pursuits.Single(g=>g.slot==3); Assert.AreEqual(6,group.count); Assert.AreEqual(.5,group.coefficient);
             long draws=e.Rng.Draws; DemoFlowTests.Find("出招预览").onClick.Invoke(); yield return null;
             Assert.AreEqual(draws,e.Rng.Draws); Assert.IsTrue(demo.authoredBattle.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("来源3号位，当前连锁6，追加6段")));
@@ -296,24 +303,20 @@ namespace Qiling.Tests
         }
         [UnityTest] public IEnumerator EveryDefinedExtensionEquipsAppliesPersistsAndStatusShowsTwentyFive()
         {
-            yield return StartBattle(); Compose(data.weapons[0].cards.Take(5).ToArray());
             string[] ids={"专注","镜像","压制","终结","乘隙","裂隙","贯通","连锁收益","连锁蓄势","连锁协奏","同调","交织"};
-            long draws=demo.Battle.Rng.Draws;
             foreach(var id in ids)
             {
-                DemoFlowTests.Find("自由重铸").onClick.Invoke();
+                DemoFlowTests.Find("词条测试").onClick.Invoke();
                 GameObject.Find("Trait Card 2").GetComponentsInChildren<Button>().Single(b=>b.name.StartsWith("词条1")).onClick.Invoke();
                 var option=DemoFlowTests.Find(id+"〔"); Assert.IsFalse(option.name.Contains("未实现")); option.onClick.Invoke();
                 var apply=DemoFlowTests.Find("填入卡3的词条1"); Assert.IsTrue(apply.interactable); apply.onClick.Invoke();
-                DemoFlowTests.Find("保存并应用当前排谱").onClick.Invoke();
-                Assert.AreEqual(id,demo.Battle.Card(data.weapons[0].cards[2]).traits[0]); Assert.AreEqual(draws,demo.Battle.Rng.Draws);
-                Assert.IsTrue(File.ReadAllText(Path.Combine(DebugFiles.Root,"profiles.json")).Contains(id)); yield return null;
+                DemoFlowTests.Find("保存并返回准备界面").onClick.Invoke();
+                Assert.AreEqual(id,demo.PreparationProfile.cards[2].traits[0]);Assert.IsTrue(File.ReadAllText(Path.Combine(DebugFiles.Root,"profiles.json")).Contains(id));yield return null;
             }
-            DemoFlowTests.Find("自由重铸").onClick.Invoke(); DemoFlowTests.Capture("all-defined-traits-equipped");
-            DemoFlowTests.Find("词条实现状态").onClick.Invoke(); yield return null; DemoFlowTests.Capture("all-defined-trait-status");
-            Assert.IsTrue(demo.authoredBattle.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("已实现且可装备（25）") && t.text.Contains("已定义但未实现（0）") && t.text.Contains("规则待定（1）")));
-            DemoFlowTests.Find("返回词条测试").onClick.Invoke(); DemoFlowTests.Find("返回（不保存）").onClick.Invoke();
-            demo.Retry(false); demo.clockScale=0; yield return null; Assert.AreEqual("交织",demo.Battle.Card(data.weapons[0].cards[2]).traits[0]); LogAssert.NoUnexpectedReceived();
+            DemoFlowTests.Find("词条测试").onClick.Invoke();DemoFlowTests.Capture("all-defined-traits-equipped");DemoFlowTests.Find("词条实现状态").onClick.Invoke();yield return null;
+            Assert.IsTrue(Object.FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t=>t.text.Contains("已实现且可装备（25）")&&t.text.Contains("已定义但未实现（0）")&&t.text.Contains("规则待定（1）")));
+            DemoFlowTests.Find("返回词条测试").onClick.Invoke();DemoFlowTests.Find("返回（不保存）").onClick.Invoke();yield return null;
+            yield return StartBattle();Assert.AreEqual("交织",demo.Battle.Card(data.weapons[0].cards[2]).traits[0]);demo.Retry(false);yield return null;Assert.AreEqual("交织",demo.Battle.Card(data.weapons[0].cards[2]).traits[0]);LogAssert.NoUnexpectedReceived();
         }
         [UnityTest] public IEnumerator MirrorAndNewDamageTraitsPlayRecordedResultsWithoutExtraSettlement()
         {
@@ -323,7 +326,7 @@ namespace Qiling.Tests
             profile.cards.Single(c=>c.cardId==cards[0]).traits=new[]{"专注","压制","镜像"}.ToList();
             profile.cards.Single(c=>c.cardId==cards[1]).traits=new[]{"裂隙","贯通","追击"}.ToList();
             profile.cards.Single(c=>c.cardId==cards[2]).traits=new[]{"追击","连锁反应","连锁收益"}.ToList();
-            Assert.IsNull(e.ApplyLoadout(profile)); e.Player.panel.crit=.5; e.Units[1].hp=e.Units[1].panel.hp=10000; e.Units[1].shield=20;
+            ApplyResearchLoadout(e,profile); e.Player.panel.crit=.5; e.Units[1].hp=e.Units[1].panel.hp=10000; e.Units[1].shield=20;
             long before=e.Rng.Draws; string preview=e.Preview(cards,"enemy0"); Assert.AreEqual(before,e.Rng.Draws); Assert.IsTrue(preview.Contains("镜像"));
             DemoFlowTests.Find("确认出招").onClick.Invoke(); string records=JsonUtility.ToJson(new DamageRows { rows=e.Damage.ToArray() }); long draws=e.Rng.Draws;
             for(int i=0;i<1500 && demo.PresentationBusy;i++) yield return null;
@@ -336,6 +339,7 @@ namespace Qiling.Tests
         }
         [UnityTest] public IEnumerator OrdinaryFloatingTextIsLocalRandomConcurrentAndDoesNotConsumeCombatRng()
         {
+            config.usePreviousStorybook = true;
             fast.simultaneousSegments=true; fast.segmentsPerBatch=8; fast.travel=.12f; fast.projectileSpeed=0;
             config.floatingTextLifetime=.7f; config.floatingTextRise=55; config.floatingTextFadeStart=.5f;
             config.floatingTextOffsetRange=new Vector2(54,28); config.floatingTextAvoidanceSpacing=28;

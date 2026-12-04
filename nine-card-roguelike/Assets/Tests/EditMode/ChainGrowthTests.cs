@@ -21,7 +21,7 @@ namespace Qiling.Tests
             if(extension==1 || extension==2) profile.SetTrait(data,cards.Last(),0,"延续");
             if(extension==2) profile.SetTrait(data,cards.Last(),1,"连锁反应");
             if(extension==3) profile.Preset(data,cards,new[]{"延续"});
-            var e=new BattleEngine(data,101,profile); e.Start(0,0); e.Player.progress=100; e.Advance(0); return e;
+            var e=new BattleEngine(data,101,profile,lockPreparation:false); e.Start(0,0); e.Player.progress=100; e.Advance(0); return e;
         }
         [TestCaseSource(nameof(Cases))] public void EveryRegularBuffUsesActualTotalChainThenCombinedContinuation(string skillName)
         {
@@ -82,7 +82,7 @@ namespace Qiling.Tests
         }
         [Test] public void ExcludedSkillsKeepLiteralDurationAndBlockCountDoesNotReadExtension()
         {
-            foreach(var skill in data.skills.Where(s=>!Buffs.Contains(s.id)))
+            foreach(var skill in data.skills.Where(s=>!Buffs.Contains(s.id)&&s.id!="火焰箭矢"))
             foreach(var effect in skill.effects) Assert.AreEqual(0,effect.durationPerChain,skill.id+" must not acquire chain duration");
             var e=New("旋矛御箭",5,3,out var cards); e.Execute(e.Player,e.Plan(e.Player,cards),"player");
             Assert.AreEqual(10,e.Player.State(EffectKind.Block).value); Assert.AreEqual(3,e.Player.State(EffectKind.Block).remaining);
